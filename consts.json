@@ -1,0 +1,4194 @@
+{
+"APP_TITLE": "OpenRadioGram Ver 1.51",
+"DB_FILE_NAME": "arrl_radiograms.db",
+"BASE_PRECEDENCES": [
+"R",
+"C",
+"W",
+"P",
+"EMERGENCY"
+],
+"PRECEDENCES": [
+"R",
+"C",
+"W",
+"P",
+"EMERGENCY",
+"TEST R",
+"TEST C",
+"TEST W",
+"TEST P",
+"TEST EMERGENCY"
+],
+"PRECEDENCE_INFO": {
+"__dict__": [
+[
+"R",
+"R - Routine: Most traffic. Handled in normal order, after all higher precedences."
+],
+[
+"C",
+"C - Certified: A 'fast telegram' for a unique personal or organizational message (a birthday greeting, an event notice, an award) that should be delivered reliably and on time. Handled after Welfare and before Routine. Target: delivered within 48 hours of the time of origin (give it in UTC). Delivered in person, by phone or voicemail, or by email / text, never by mail. Only when the originator has a prior relationship or transaction with the addressee and knows the address and phone are current (not taken from online directories); never for bulk traffic, form letters or unsolicited promotion or recruiting."
+],
+[
+"W",
+"W - Welfare: An inquiry about, or a report on, the health and welfare of a person in a disaster area. Handled only after all emergency and priority traffic has cleared."
+],
+[
+"P",
+"P - Priority: Important messages with a time limit, official messages that are not emergencies, press dispatches, and notices of death or critical illness or injury."
+],
+[
+"EMERGENCY",
+"EMERGENCY - Anything with life-and-death urgency to a person or group, sent when regular commercial facilities are unavailable. Always written out in full. Highest precedence, handled before all other traffic. The 25-word limit on the message text does not apply."
+]
+]
+},
+"WORD_LIMIT": 25,
+"HX_NEEDS_DETAIL": [
+"HXA",
+"HXB",
+"HXF",
+"HXT"
+],
+"HX_MAX": 3,
+"SEL_ORANGE": "#ff9900",
+"HX_CODES": {
+"__dict__": [
+[
+"",
+"No handling code."
+],
+[
+"HXA",
+"HXA: Delivery by email and/or text message preferred."
+],
+[
+"HXB",
+"HXB (number): Cancel message if not delivered within ___ hours of filing time; service originating station."
+],
+[
+"HXC",
+"HXC: Delivering station report date and time of delivery (TOD) to originating station. If received directly on the air by the addressee, then the addressee is responsible for the reply."
+],
+[
+"HXD",
+"HXD: All stations handling this message report to originating station the identity of station from which received, plus date and time. Report identity of station to which relayed, plus date and time, or if delivered report date, time and method of delivery. During disasters or periods of high demand on circuit capacity, avoid using this instruction."
+],
+[
+"HXE",
+"HXE: Delivering station get reply from addressee, originate message back. If received directly on the air by the addressee, then the addressee is responsible for the reply."
+],
+[
+"HXF",
+"HXF (date): Hold delivery until ___ (date)."
+],
+[
+"HXG",
+"HXG: If postage or other expense involved, may cancel message and service originating station."
+],
+[
+"HXI",
+"HXI: Please deliver as a radiogram-ICS-213 message."
+],
+[
+"HXR",
+"HXR: Please confirm that the addressee has read the message and reply to originator. Reserved for Emergency, Priority and Certified precedence messages."
+],
+[
+"HXT",
+"HXT (ID): Special traffic test message, ID ___."
+]
+]
+},
+"HX_LETTERS": "ABCDEFGIRT",
+"COLUMNS": [
+"number",
+"precedence",
+"hx_code",
+"hx_value",
+"station_origin",
+"check_text",
+"place_origin",
+"time_filed",
+"date_filed",
+"to_name",
+"to_street",
+"to_city",
+"to_phone",
+"to_email",
+"handling",
+"body",
+"signature",
+"rcvd_from",
+"rcvd_dt",
+"sent_to",
+"sent_dt",
+"rx_station",
+"rx_phone",
+"rx_name",
+"rx_email",
+"rx_street",
+"rx_city",
+"exception",
+"sig_op_note",
+"rcvd_net",
+"sent_net",
+"orig_name",
+"orig_street",
+"orig_city",
+"orig_phone",
+"orig_dt",
+"dlvd_name",
+"dlvd_street",
+"dlvd_city",
+"dlvd_phone",
+"dlvd_dt",
+"locked",
+"dlvd_method",
+"dlvd_confirmed",
+"book_id"
+],
+"KEY_IF_FILLED": [
+"sig_op_note",
+"rcvd_net",
+"sent_net",
+"orig_name",
+"orig_street",
+"orig_city",
+"orig_phone",
+"orig_dt",
+"dlvd_name",
+"dlvd_street",
+"dlvd_city",
+"dlvd_phone",
+"dlvd_dt",
+"dlvd_method",
+"dlvd_confirmed"
+],
+"ARRL_ADDR_KEYS": [
+"station_origin",
+"place_origin",
+"to_name",
+"to_street",
+"to_city",
+"signature",
+"rcvd_from",
+"sent_to",
+"rcvd_net",
+"sent_net",
+"rx_station",
+"rx_name",
+"rx_street",
+"rx_city",
+"orig_name",
+"orig_street",
+"orig_city",
+"dlvd_name",
+"dlvd_street",
+"dlvd_city"
+],
+"ARRL_PHONE_KEYS": [
+"to_phone",
+"rx_phone",
+"orig_phone",
+"dlvd_phone"
+],
+"ARRL_STATE_KEYS": [
+"place_origin",
+"to_city",
+"rx_city",
+"orig_city",
+"dlvd_city"
+],
+"ARRL_EMAIL_KEYS": [
+"to_email",
+"rx_email"
+],
+"ARRL_TEXT_KEYS": [
+"sig_op_note",
+"handling"
+],
+"DIRECTIONS": {
+"__dict__": [
+[
+"N",
+"NORTH"
+],
+[
+"S",
+"SOUTH"
+],
+[
+"E",
+"EAST"
+],
+[
+"W",
+"WEST"
+]
+]
+},
+"PLACE_CODES": [
+"AB",
+"AK",
+"AL",
+"AR",
+"AZ",
+"BC",
+"CA",
+"CO",
+"CT",
+"DC",
+"DE",
+"FL",
+"GA",
+"HI",
+"IA",
+"ID",
+"IL",
+"IN",
+"KS",
+"KY",
+"LA",
+"MA",
+"MB",
+"MD",
+"ME",
+"MI",
+"MN",
+"MO",
+"MS",
+"MT",
+"NB",
+"NC",
+"ND",
+"NE",
+"NH",
+"NJ",
+"NL",
+"NM",
+"NS",
+"NT",
+"NU",
+"NV",
+"NY",
+"OH",
+"OK",
+"ON",
+"OR",
+"PA",
+"PE",
+"PR",
+"QC",
+"RI",
+"SC",
+"SD",
+"SK",
+"TN",
+"TX",
+"UT",
+"VA",
+"VT",
+"WA",
+"WI",
+"WV",
+"WY",
+"YT"
+],
+"RX_KEYS": [
+"rx_station",
+"rx_phone",
+"rx_name",
+"rx_email",
+"rx_street",
+"rx_city"
+],
+"TEXT_COLUMNS": [
+"body"
+],
+"LOG_SPLIT": {
+"__dict__": [
+[
+"rcvd_dt",
+[
+"rcvd_date",
+"rcvd_time"
+]
+],
+[
+"sent_dt",
+[
+"sent_date",
+"sent_time"
+]
+]
+]
+},
+"VAR_KEYS": [
+"number",
+"precedence",
+"hx_code",
+"hx_value",
+"station_origin",
+"check_text",
+"place_origin",
+"time_filed",
+"date_filed",
+"to_name",
+"to_street",
+"to_city",
+"to_phone",
+"to_email",
+"handling",
+"signature",
+"rcvd_from",
+"rcvd_dt",
+"sent_to",
+"sent_dt",
+"rx_station",
+"rx_phone",
+"rx_name",
+"rx_email",
+"rx_street",
+"rx_city",
+"exception",
+"sig_op_note",
+"rcvd_net",
+"sent_net",
+"orig_name",
+"orig_street",
+"orig_city",
+"orig_phone",
+"orig_dt",
+"dlvd_name",
+"dlvd_street",
+"dlvd_city",
+"dlvd_phone",
+"dlvd_dt",
+"locked",
+"dlvd_method",
+"dlvd_confirmed",
+"book_id"
+],
+"ICS_COLUMNS": [
+"number",
+"precedence",
+"msg_check",
+"reply_check",
+"incident_name",
+"to_name",
+"to_position",
+"from_name",
+"from_position",
+"subject",
+"date_filed",
+"time_filed",
+"message",
+"approved_name",
+"approved_sig",
+"approved_position",
+"msg_sent",
+"reply",
+"replied_name",
+"replied_position",
+"replied_sig",
+"replied_dt",
+"exception",
+"reply_exception",
+"locked"
+],
+"ICS_WORD_COLUMNS": [
+"message",
+"reply"
+],
+"ICS_TEXT_KEYS": [
+"incident_name",
+"to_name",
+"to_position",
+"from_name",
+"from_position",
+"subject",
+"approved_name",
+"approved_sig",
+"approved_position",
+"replied_name",
+"replied_position",
+"replied_sig"
+],
+"ICS_VAR_KEYS": [
+"number",
+"precedence",
+"msg_check",
+"reply_check",
+"incident_name",
+"to_name",
+"to_position",
+"from_name",
+"from_position",
+"subject",
+"date_filed",
+"time_filed",
+"approved_name",
+"approved_sig",
+"approved_position",
+"msg_sent",
+"replied_name",
+"replied_position",
+"replied_sig",
+"replied_dt",
+"exception",
+"reply_exception",
+"locked"
+],
+"ICS_SPLIT_KEYS": [
+"replied_date",
+"replied_time"
+],
+"NOT_IN_KEY": [
+"exception",
+"reply_exception",
+"locked",
+"book_id"
+],
+"PUNCT_WORDS": {
+"__dict__": [
+[
+",",
+"COMMA"
+],
+[
+"?",
+"QUERY"
+],
+[
+"-",
+"DASH"
+],
+[
+"_",
+"UNDERSCORE"
+],
+[
+":",
+"COLON"
+],
+[
+"~",
+"TILDE"
+],
+[
+"+",
+"PLUSSIGN"
+],
+[
+"(",
+"OPENPAREN"
+],
+[
+")",
+"CLOSEPAREN"
+],
+[
+"%",
+"PERCENTSIGN"
+],
+[
+"!",
+"EXCLAMATION"
+],
+[
+"'",
+"APOSTROPHE"
+],
+[
+"’",
+"APOSTROPHE"
+],
+[
+"\"",
+"QUOTE"
+],
+[
+"“",
+"QUOTE"
+],
+[
+"”",
+"QUOTE"
+]
+]
+},
+"EMAIL_WORDS": {
+"__dict__": [
+[
+"/",
+"SLASH"
+],
+[
+"\\",
+"BACKSLASH"
+],
+[
+"#",
+"POUNDSIGN"
+]
+]
+},
+"LIST_COLUMNS": [
+[
+"num",
+"No.",
+45,
+"number"
+],
+[
+"date",
+"Date",
+65,
+"date_filed"
+],
+[
+"time",
+"Time",
+50,
+"time_filed"
+],
+[
+"prec",
+"Prec",
+50,
+"precedence"
+],
+[
+"to",
+"To",
+150,
+"to_place"
+],
+[
+"due",
+"Due",
+60,
+"due"
+],
+[
+"book",
+"Book",
+55,
+"book_label"
+]
+],
+"MONTHS": [
+"JAN",
+"FEB",
+"MAR",
+"APR",
+"MAY",
+"JUN",
+"JUL",
+"AUG",
+"SEP",
+"OCT",
+"NOV",
+"DEC"
+],
+"PRECEDENCE_TEST_NOTE": "TEST R, TEST C, TEST W, TEST P, TEST EMERGENCY - for exercise messages (type T for TEST). Put TEST MESSAGE or EXERCISE in the text too.",
+"PRECEDENCE_TIP": "Precedence\n\nR - Routine: Most traffic. Handled in normal order, after all higher precedences.\n\nC - Certified: A 'fast telegram' for a unique personal or organizational message (a birthday greeting, an event notice, an award) that should be delivered reliably and on time. Handled after Welfare and before Routine. Target: delivered within 48 hours of the time of origin (give it in UTC). Delivered in person, by phone or voicemail, or by email / text, never by mail. Only when the originator has a prior relationship or transaction with the addressee and knows the address and phone are current (not taken from online directories); never for bulk traffic, form letters or unsolicited promotion or recruiting.\n\nW - Welfare: An inquiry about, or a report on, the health and welfare of a person in a disaster area. Handled only after all emergency and priority traffic has cleared.\n\nP - Priority: Important messages with a time limit, official messages that are not emergencies, press dispatches, and notices of death or critical illness or injury.\n\nEMERGENCY - Anything with life-and-death urgency to a person or group, sent when regular commercial facilities are unavailable. Always written out in full. Highest precedence, handled before all other traffic. The 25-word limit on the message text does not apply.\n\nTEST R, TEST C, TEST W, TEST P, TEST EMERGENCY - for exercise messages (type T for TEST). Put TEST MESSAGE or EXERCISE in the text too.",
+"HX_TIP_INTRO": "HX handling instructions (NTS list revised November 16, 2025): up to three codes, each followed by its number when it takes one, e.g. HXB24 HXC HXF25 (or just B24 C F25). HXB takes a number of hours, HXF the day to hold delivery until, HXT the test ID; these blanks must be filled. Hover here or see Help > HX Codes for the codes.",
+"HX_TIP": "HX handling instructions (NTS list revised November 16, 2025): up to three codes, each followed by its number when it takes one, e.g. HXB24 HXC HXF25 (or just B24 C F25). HXB takes a number of hours, HXF the day to hold delivery until, HXT the test ID; these blanks must be filled. Hover here or see Help > HX Codes for the codes.\n\nHXA: Delivery by email and/or text message preferred.\nHXB (number): Cancel message if not delivered within ___ hours of filing time; service originating station.\nHXC: Delivering station report date and time of delivery (TOD) to originating station. If received directly on the air by the addressee, then the addressee is responsible for the reply.\nHXD: All stations handling this message report to originating station the identity of station from which received, plus date and time. Report identity of station to which relayed, plus date and time, or if delivered report date, time and method of delivery. During disasters or periods of high demand on circuit capacity, avoid using this instruction.\nHXE: Delivering station get reply from addressee, originate message back. If received directly on the air by the addressee, then the addressee is responsible for the reply.\nHXF (date): Hold delivery until ___ (date).\nHXG: If postage or other expense involved, may cancel message and service originating station.\nHXI: Please deliver as a radiogram-ICS-213 message.\nHXR: Please confirm that the addressee has read the message and reply to originator. Reserved for Emergency, Priority and Certified precedence messages.\nHXT (ID): Special traffic test message, ID ___.",
+"TIME_ZONES": {
+"__dict__": [
+[
+"UTC",
+[
+0,
+false,
+"UTC",
+"UTC"
+]
+],
+[
+"Newfoundland (UTC-3:30)",
+[
+-3.5,
+true,
+"NST",
+"NDT"
+]
+],
+[
+"Atlantic (UTC-4)",
+[
+-4,
+true,
+"AST",
+"ADT"
+]
+],
+[
+"Eastern (UTC-5)",
+[
+-5,
+true,
+"EST",
+"EDT"
+]
+],
+[
+"Central (UTC-6)",
+[
+-6,
+true,
+"CST",
+"CDT"
+]
+],
+[
+"Mountain (UTC-7)",
+[
+-7,
+true,
+"MST",
+"MDT"
+]
+],
+[
+"Arizona (UTC-7, no daylight time)",
+[
+-7,
+false,
+"MST",
+"MST"
+]
+],
+[
+"Pacific (UTC-8)",
+[
+-8,
+true,
+"PST",
+"PDT"
+]
+],
+[
+"Alaska (UTC-9)",
+[
+-9,
+true,
+"AKST",
+"AKDT"
+]
+],
+[
+"Hawaii (UTC-10, no daylight time)",
+[
+-10,
+false,
+"HST",
+"HST"
+]
+]
+]
+},
+"SYSTEM_ZONE": "System",
+"AUTO_BACKUP_KEEP": 10,
+"DARK": {
+"__dict__": [
+[
+"bg",
+"#2b2b2b"
+],
+[
+"fg",
+"#e6e6e6"
+],
+[
+"field",
+"#3c3f41"
+],
+[
+"button",
+"#3a3d40"
+],
+[
+"active",
+"#4a4d50"
+],
+[
+"select",
+"#4b6eaf"
+],
+[
+"border",
+"#555555"
+],
+[
+"dim",
+"#a8a8a8"
+]
+]
+},
+"DIM_COLOURS": [
+"#666",
+"#666666",
+"#555",
+"#555555"
+],
+"FONT_CHOICES": [
+"Helvetica",
+"Courier",
+"Times"
+],
+"UI_NAMED_FONTS": [
+"TkDefaultFont",
+"TkTextFont",
+"TkHeadingFont",
+"TkMenuFont",
+"TkTooltipFont",
+"TkCaptionFont",
+"TkSmallCaptionFont",
+"TkIconFont"
+],
+"FIXED_NAMED_FONTS": [
+"TkFixedFont"
+],
+"SPELLED_WORDS": [
+"APOSTROPHE",
+"ATSIGN",
+"BACKSLASH",
+"CLOSEPAREN",
+"COLON",
+"COMMA",
+"DASH",
+"DOT",
+"EXCLAMATION",
+"OPENPAREN",
+"PERCENTSIGN",
+"PLUSSIGN",
+"POUNDSIGN",
+"QUERY",
+"QUOTE",
+"SIGN",
+"SLASH",
+"TILDE",
+"UNDERSCORE",
+"X"
+],
+"ARL_DATA": "\n1|Everyone safe here. Please don't worry.\n2|Coming home as soon as possible.\n3|Am in _____ hospital. Receiving excellent care and recovering fine.\n4|Only slight property damage here. Do not be concerned about disaster reports.\n5|Am moving to new location. Send no further mail or communication. Will inform you of new address when relocated. Will contact you as soon as possible.\n6|Will contact you as soon as possible.\n7|Please reply by Amateur Radio through the amateur delivering this message. This is a free public service.\n8|Need additional _____ mobile or portable equipment for immediate emergency use.\n9|Additional _____ radio operators needed to assist with emergency at this location.\n10|Please contact _____. Advise to standby and provide further emergency information, instructions or assistance.\n11|Establish Amateur Radio emergency communications with _____ on _____ MHz.\n12|Anxious to hear from you. No word in some time. Please contact me as soon as possible.\n13|Medical emergency situation exists here.\n14|Situation here becoming critical. Losses and damage from _____ increasing.\n15|Please advise your condition and what help is needed.\n16|Property damage very severe in this area.\n17|REACT communications services also available. Establish REACT communication with _____ on channel _____.\n18|Please contact me as soon as possible at _____.\n19|Request health and welfare report on _____. (State name, address and telephone number)\n20|Temporarily stranded. Will need some assistance. Please contact me at _____.\n21|Search and rescue assistance is needed by local authorities here. Advise availability.\n22|Need accurate information on the extent and type of conditions now existing at your location. Please furnish this information and reply without delay.\n23|Report at once the accessibility and best way to reach your location.\n24|Evacuation of residents from this area urgently needed. Advise plans for help.\n25|Furnish as soon as possible the weather conditions at your location.\n26|Help and care for evacuation of sick and injured from this location needed at once.\n27|I am safe and well.\n28|Household safe and well.\n29|Currently at shelter.\n30|Currently at home.\n31|Currently at family/friend's house.\n32|Currently at hotel.\n33|Safe but moving to a safer location.\n34|Evacuating to a shelter.\n35|Evacuating to family member / friend's house.\n36|Evacuating and safe.\n37|At home and plan to remain here.\n38|Will contact you when able.\n39|All communications are down.\n40|Share this message with others.\n41|\n42|\n43|\n44|\n45|\n46|Greetings on your birthday and best wishes for many more to come.\n47|Reference your message number _____ to _____ delivered on _____ at _____ UTC.\n48|Reference your message number _____ to _____ not delivered. Telephone _____ (insert number as received) inoperative. Please give better address.\n49|Reference your message number _____ to _____. Unable to contact addressee or receive confirmation of delivery.\n50|Greetings by Amateur Radio.\n51|Greetings by Amateur Radio. This message is sent as a free public service by ham radio operators at _____. Am having a wonderful time.\n52|Really enjoyed being with you. Looking forward to getting together again.\n53|Received your _____. It's appreciated; many thanks.\n54|Many thanks for your good wishes.\n55|Good news is always welcome. Very delighted to hear about yours.\n56|Congratulations on your _____, a most worthy and deserved achievement.\n57|Wish we could be together.\n58|Have a wonderful time. Let us know when you return.\n59|Congratulations on the new arrival. Hope mother and child are well.\n60|Wishing you the best of everything on _____.\n61|Wishing you a very Merry Christmas and a Happy New Year.\n62|Greetings and best wishes to you for a pleasant _____ holiday season.\n63|Victory or defeat, our best wishes are with you. Hope you win.\n64|Arrived safely at _____.\n65|Arriving _____ on _____. Please arrange to meet me there.\n66|DX QSLs are on hand for you at the _____ QSL Bureau. Send _____ self addressed envelopes.\n67|Your message number _____ undeliverable because of _____. Please advise.\n68|Sorry to hear you are ill. Best wishes for a speedy recovery.\n69|Welcome to the _____. We are glad to have you with us and hope you will enjoy the fun and fellowship of the organization.\n70|Thank you for the QSO on _____ (frequency/band) _____ (mode) at _____ (time) _____ (date).\n71|Order wire net established on _____ (frequency) to coordinate and prioritize access to _____ (digital network name) on _____ (frequency) _____ (mode).\n72|Establish communications with _____ (name of EmComm group) on _____ frequency _____ mode.\n73|Establish communications with _____ agency on channel _____ (spell channel number) _____ mode.\n74|Establish communications with _____ agency on _____ (frequency) _____ (mode).\n75|Priority entry point frequencies established on _____ (list frequencies and modes).\n76|Point to point circuit established on _____ (frequency) _____ (mode). Please establish liaison.\n77|\n78|SITREP messages requested every _____ (spell number) hours your location. Transmit to station _____ (call sign) in _____ (state/section).\n79|WXOBS messages requested every _____ (spell number) hours your location. Transmit to station _____ (call sign) in _____ (state/section).\n80|OPRED messages requested your station. Update when changes occur. Transmit to station _____ (call sign) in _____ (state/section).\n81|\n82|Digital Traffic Station connect/download frequency at _____ (spell number) minute intervals requested in support of disaster operations.\n83|RRI Winlink gateway connect/download frequency at _____ (spell number) minute intervals requested in support of disaster operations.\n84|Request activate _____ Region Net until further notice.\n85|Request activate _____ Area Net until further notice.\n86|Advise frequency and mode of _____ state/section nets.\n87|Request assistance with establishment of a temporary message center at _____ (address and/or agency).\n88|Welfare traffic being originated on _____ (frequency/mode). Request assistance with NTS/RRI liaison.\n89|Priority and/or emergency traffic being originated on _____ (frequency/mode). Request assistance with NTS/RRI liaison.\n90|Please provide a list of stations operational on National SOS Radio Network.\n91|Widespread disruptions to cellular data and public switched telephone network this location.\n92|Widespread disruptions to Internet service this location.\n93|The following broadcast stations are off-air in this area (list call sign, frequency/channel).\n94|Received your message _____ (number) for _____ (addressee) from _____ (station) on _____ (date) _____ (time). Relayed / delivered to _____ (station) on _____ (date) _____ (time) via _____ (net/method). [Note: for use with handling instruction HXD]\n95|\n96|\n97|\n98|\n99|\n",
+"_ONES": [
+"",
+"ONE",
+"TWO",
+"THREE",
+"FOUR",
+"FIVE",
+"SIX",
+"SEVEN",
+"EIGHT",
+"NINE",
+"TEN",
+"ELEVEN",
+"TWELVE",
+"THIRTEEN",
+"FOURTEEN",
+"FIFTEEN",
+"SIXTEEN",
+"SEVENTEEN",
+"EIGHTEEN",
+"NINETEEN"
+],
+"_TENS": [
+"",
+"",
+"TWENTY",
+"THIRTY",
+"FORTY",
+"FIFTY",
+"SIXTY",
+"SEVENTY",
+"EIGHTY",
+"NINETY"
+],
+"ARL_RETIRED": {
+"__dict__": [
+[
+41,
+"Received your message _____ (number) for _____ (addressee) from _____ (station) on _____ (date) _____ (time). Relayed / delivered to _____ (station) on _____ (date) _____ (time) via _____ (net/method)."
+]
+]
+},
+"ARL_RETIRED_NOTE": {
+"__dict__": [
+[
+41,
+"(Reserved for future use. Until October 2025 this was the HXD relay / delivery report, now ARL 94.)"
+]
+]
+},
+"PLAIN_SYMBOLS": {
+"__dict__": [
+[
+"X",
+[
+".",
+true,
+false
+]
+],
+[
+"QUERY",
+[
+"?",
+true,
+false
+]
+],
+[
+"COMMA",
+[
+",",
+true,
+false
+]
+],
+[
+"COLON",
+[
+":",
+true,
+false
+]
+],
+[
+"EXCLAMATION",
+[
+"!",
+true,
+false
+]
+],
+[
+"PERCENTSIGN",
+[
+"%",
+true,
+false
+]
+],
+[
+"CLOSEPAREN",
+[
+")",
+true,
+false
+]
+],
+[
+"OPENPAREN",
+[
+"(",
+false,
+true
+]
+],
+[
+"DASH",
+[
+"-",
+true,
+true
+]
+],
+[
+"SLANT",
+[
+"/",
+true,
+true
+]
+],
+[
+"SLASH",
+[
+"/",
+true,
+true
+]
+],
+[
+"BACKSLASH",
+[
+"\\",
+true,
+true
+]
+],
+[
+"POUNDSIGN",
+[
+"#",
+true,
+true
+]
+],
+[
+"UNDERSCORE",
+[
+"_",
+true,
+true
+]
+],
+[
+"TILDE",
+[
+"~",
+true,
+true
+]
+],
+[
+"PLUSSIGN",
+[
+"+",
+true,
+true
+]
+],
+[
+"APOSTROPHE",
+[
+"'",
+true,
+true
+]
+]
+]
+},
+"PREVIEW_WIDTH": 72,
+"RECORD_FIELDS": [
+[
+"name",
+"Name"
+],
+[
+"street",
+"Street"
+],
+[
+"city",
+"City, State, ZIP"
+],
+[
+"phone",
+"Telephone"
+],
+[
+"dt",
+"Date / time"
+]
+],
+"_HELV_WIDTHS": {
+"__dict__": [
+[
+32,
+278
+],
+[
+33,
+278
+],
+[
+34,
+355
+],
+[
+35,
+556
+],
+[
+36,
+556
+],
+[
+37,
+889
+],
+[
+38,
+667
+],
+[
+39,
+191
+],
+[
+40,
+333
+],
+[
+41,
+333
+],
+[
+42,
+389
+],
+[
+43,
+584
+],
+[
+44,
+278
+],
+[
+45,
+333
+],
+[
+46,
+278
+],
+[
+47,
+278
+],
+[
+48,
+556
+],
+[
+49,
+556
+],
+[
+50,
+556
+],
+[
+51,
+556
+],
+[
+52,
+556
+],
+[
+53,
+556
+],
+[
+54,
+556
+],
+[
+55,
+556
+],
+[
+56,
+556
+],
+[
+57,
+556
+],
+[
+58,
+278
+],
+[
+59,
+278
+],
+[
+60,
+584
+],
+[
+61,
+584
+],
+[
+62,
+584
+],
+[
+63,
+556
+],
+[
+64,
+1015
+],
+[
+65,
+667
+],
+[
+66,
+667
+],
+[
+67,
+722
+],
+[
+68,
+722
+],
+[
+69,
+667
+],
+[
+70,
+611
+],
+[
+71,
+778
+],
+[
+72,
+722
+],
+[
+73,
+278
+],
+[
+74,
+500
+],
+[
+75,
+667
+],
+[
+76,
+556
+],
+[
+77,
+833
+],
+[
+78,
+722
+],
+[
+79,
+778
+],
+[
+80,
+667
+],
+[
+81,
+778
+],
+[
+82,
+722
+],
+[
+83,
+667
+],
+[
+84,
+611
+],
+[
+85,
+722
+],
+[
+86,
+667
+],
+[
+87,
+944
+],
+[
+88,
+667
+],
+[
+89,
+667
+],
+[
+90,
+611
+],
+[
+91,
+278
+],
+[
+92,
+278
+],
+[
+93,
+278
+],
+[
+94,
+469
+],
+[
+95,
+556
+],
+[
+96,
+333
+],
+[
+97,
+556
+],
+[
+98,
+556
+],
+[
+99,
+500
+],
+[
+100,
+556
+],
+[
+101,
+556
+],
+[
+102,
+278
+],
+[
+103,
+556
+],
+[
+104,
+556
+],
+[
+105,
+222
+],
+[
+106,
+222
+],
+[
+107,
+500
+],
+[
+108,
+222
+],
+[
+109,
+833
+],
+[
+110,
+556
+],
+[
+111,
+556
+],
+[
+112,
+556
+],
+[
+113,
+556
+],
+[
+114,
+333
+],
+[
+115,
+500
+],
+[
+116,
+278
+],
+[
+117,
+556
+],
+[
+118,
+500
+],
+[
+119,
+722
+],
+[
+120,
+500
+],
+[
+121,
+500
+],
+[
+122,
+500
+],
+[
+123,
+334
+],
+[
+124,
+260
+],
+[
+125,
+334
+],
+[
+126,
+584
+]
+]
+},
+"_TIMES_WIDTHS": {
+"__dict__": [
+[
+32,
+250
+],
+[
+33,
+333
+],
+[
+34,
+408
+],
+[
+35,
+500
+],
+[
+36,
+500
+],
+[
+37,
+833
+],
+[
+38,
+778
+],
+[
+39,
+333
+],
+[
+40,
+333
+],
+[
+41,
+333
+],
+[
+42,
+500
+],
+[
+43,
+564
+],
+[
+44,
+250
+],
+[
+45,
+333
+],
+[
+46,
+250
+],
+[
+47,
+278
+],
+[
+48,
+500
+],
+[
+49,
+500
+],
+[
+50,
+500
+],
+[
+51,
+500
+],
+[
+52,
+500
+],
+[
+53,
+500
+],
+[
+54,
+500
+],
+[
+55,
+500
+],
+[
+56,
+500
+],
+[
+57,
+500
+],
+[
+58,
+278
+],
+[
+59,
+278
+],
+[
+60,
+564
+],
+[
+61,
+564
+],
+[
+62,
+564
+],
+[
+63,
+444
+],
+[
+64,
+921
+],
+[
+65,
+722
+],
+[
+66,
+667
+],
+[
+67,
+667
+],
+[
+68,
+722
+],
+[
+69,
+611
+],
+[
+70,
+556
+],
+[
+71,
+722
+],
+[
+72,
+722
+],
+[
+73,
+333
+],
+[
+74,
+389
+],
+[
+75,
+722
+],
+[
+76,
+611
+],
+[
+77,
+889
+],
+[
+78,
+722
+],
+[
+79,
+722
+],
+[
+80,
+556
+],
+[
+81,
+722
+],
+[
+82,
+667
+],
+[
+83,
+556
+],
+[
+84,
+611
+],
+[
+85,
+722
+],
+[
+86,
+722
+],
+[
+87,
+944
+],
+[
+88,
+722
+],
+[
+89,
+722
+],
+[
+90,
+611
+],
+[
+91,
+333
+],
+[
+92,
+278
+],
+[
+93,
+333
+],
+[
+94,
+469
+],
+[
+95,
+500
+],
+[
+96,
+333
+],
+[
+97,
+444
+],
+[
+98,
+500
+],
+[
+99,
+444
+],
+[
+100,
+500
+],
+[
+101,
+444
+],
+[
+102,
+333
+],
+[
+103,
+500
+],
+[
+104,
+500
+],
+[
+105,
+278
+],
+[
+106,
+278
+],
+[
+107,
+500
+],
+[
+108,
+278
+],
+[
+109,
+778
+],
+[
+110,
+500
+],
+[
+111,
+500
+],
+[
+112,
+500
+],
+[
+113,
+500
+],
+[
+114,
+333
+],
+[
+115,
+389
+],
+[
+116,
+278
+],
+[
+117,
+500
+],
+[
+118,
+500
+],
+[
+119,
+722
+],
+[
+120,
+500
+],
+[
+121,
+500
+],
+[
+122,
+444
+],
+[
+123,
+480
+],
+[
+124,
+200
+],
+[
+125,
+480
+],
+[
+126,
+541
+]
+]
+},
+"_TIMESB_WIDTHS": {
+"__dict__": [
+[
+32,
+250
+],
+[
+33,
+333
+],
+[
+34,
+555
+],
+[
+35,
+500
+],
+[
+36,
+500
+],
+[
+37,
+1000
+],
+[
+38,
+833
+],
+[
+39,
+333
+],
+[
+40,
+333
+],
+[
+41,
+333
+],
+[
+42,
+500
+],
+[
+43,
+570
+],
+[
+44,
+250
+],
+[
+45,
+333
+],
+[
+46,
+250
+],
+[
+47,
+278
+],
+[
+48,
+500
+],
+[
+49,
+500
+],
+[
+50,
+500
+],
+[
+51,
+500
+],
+[
+52,
+500
+],
+[
+53,
+500
+],
+[
+54,
+500
+],
+[
+55,
+500
+],
+[
+56,
+500
+],
+[
+57,
+500
+],
+[
+58,
+333
+],
+[
+59,
+333
+],
+[
+60,
+570
+],
+[
+61,
+570
+],
+[
+62,
+570
+],
+[
+63,
+500
+],
+[
+64,
+930
+],
+[
+65,
+722
+],
+[
+66,
+667
+],
+[
+67,
+722
+],
+[
+68,
+722
+],
+[
+69,
+667
+],
+[
+70,
+611
+],
+[
+71,
+778
+],
+[
+72,
+778
+],
+[
+73,
+389
+],
+[
+74,
+500
+],
+[
+75,
+778
+],
+[
+76,
+667
+],
+[
+77,
+944
+],
+[
+78,
+722
+],
+[
+79,
+778
+],
+[
+80,
+611
+],
+[
+81,
+778
+],
+[
+82,
+722
+],
+[
+83,
+556
+],
+[
+84,
+667
+],
+[
+85,
+722
+],
+[
+86,
+722
+],
+[
+87,
+1000
+],
+[
+88,
+722
+],
+[
+89,
+722
+],
+[
+90,
+667
+],
+[
+91,
+333
+],
+[
+92,
+278
+],
+[
+93,
+333
+],
+[
+94,
+581
+],
+[
+95,
+500
+],
+[
+96,
+333
+],
+[
+97,
+500
+],
+[
+98,
+556
+],
+[
+99,
+444
+],
+[
+100,
+556
+],
+[
+101,
+444
+],
+[
+102,
+333
+],
+[
+103,
+500
+],
+[
+104,
+556
+],
+[
+105,
+278
+],
+[
+106,
+333
+],
+[
+107,
+556
+],
+[
+108,
+278
+],
+[
+109,
+833
+],
+[
+110,
+556
+],
+[
+111,
+500
+],
+[
+112,
+556
+],
+[
+113,
+556
+],
+[
+114,
+444
+],
+[
+115,
+389
+],
+[
+116,
+333
+],
+[
+117,
+556
+],
+[
+118,
+500
+],
+[
+119,
+722
+],
+[
+120,
+500
+],
+[
+121,
+500
+],
+[
+122,
+444
+],
+[
+123,
+394
+],
+[
+124,
+220
+],
+[
+125,
+394
+],
+[
+126,
+520
+]
+]
+},
+"PDF_FAMILIES": {
+"__dict__": [
+[
+"Helvetica",
+[
+"Helvetica",
+"Helvetica-Bold"
+]
+],
+[
+"Times",
+[
+"Times-Roman",
+"Times-Bold"
+]
+],
+[
+"Courier",
+[
+"Courier",
+"Courier-Bold"
+]
+]
+]
+},
+"PDF_FONT": {
+"__dict__": [
+[
+"family",
+"Helvetica"
+]
+]
+},
+"WINLINK_WIDTH": 78,
+"RRI_REGIONS": {
+"__dict__": [
+[
+"1",
+"CT MA ME NH RI VT"
+],
+[
+"2",
+"NJ NY"
+],
+[
+"3",
+"DC DE MD PA"
+],
+[
+"4",
+"FL GA NC SC VA PR VI"
+],
+[
+"5",
+"AL AR LA MS OK TN TX"
+],
+[
+"6",
+"CA NV"
+],
+[
+"7",
+"AK ID MT OR WA AB BC"
+],
+[
+"8",
+"MI OH WV"
+],
+[
+"9",
+"IL IN KY WI"
+],
+[
+"10",
+"IA KS MN MO ND NE SD MB SK"
+],
+[
+"11",
+"NB NS ON PQ QC"
+],
+[
+"HI",
+"HI"
+]
+]
+},
+"RRI_REGION_OF": {
+"__dict__": [
+[
+"CT",
+"1"
+],
+[
+"MA",
+"1"
+],
+[
+"ME",
+"1"
+],
+[
+"NH",
+"1"
+],
+[
+"RI",
+"1"
+],
+[
+"VT",
+"1"
+],
+[
+"NJ",
+"2"
+],
+[
+"NY",
+"2"
+],
+[
+"DC",
+"3"
+],
+[
+"DE",
+"3"
+],
+[
+"MD",
+"3"
+],
+[
+"PA",
+"3"
+],
+[
+"FL",
+"4"
+],
+[
+"GA",
+"4"
+],
+[
+"NC",
+"4"
+],
+[
+"SC",
+"4"
+],
+[
+"VA",
+"4"
+],
+[
+"PR",
+"4"
+],
+[
+"VI",
+"4"
+],
+[
+"AL",
+"5"
+],
+[
+"AR",
+"5"
+],
+[
+"LA",
+"5"
+],
+[
+"MS",
+"5"
+],
+[
+"OK",
+"5"
+],
+[
+"TN",
+"5"
+],
+[
+"TX",
+"5"
+],
+[
+"CA",
+"6"
+],
+[
+"NV",
+"6"
+],
+[
+"AK",
+"7"
+],
+[
+"ID",
+"7"
+],
+[
+"MT",
+"7"
+],
+[
+"OR",
+"7"
+],
+[
+"WA",
+"7"
+],
+[
+"AB",
+"7"
+],
+[
+"BC",
+"7"
+],
+[
+"MI",
+"8"
+],
+[
+"OH",
+"8"
+],
+[
+"WV",
+"8"
+],
+[
+"IL",
+"9"
+],
+[
+"IN",
+"9"
+],
+[
+"KY",
+"9"
+],
+[
+"WI",
+"9"
+],
+[
+"IA",
+"10"
+],
+[
+"KS",
+"10"
+],
+[
+"MN",
+"10"
+],
+[
+"MO",
+"10"
+],
+[
+"ND",
+"10"
+],
+[
+"NE",
+"10"
+],
+[
+"SD",
+"10"
+],
+[
+"MB",
+"10"
+],
+[
+"SK",
+"10"
+],
+[
+"NB",
+"11"
+],
+[
+"NS",
+"11"
+],
+[
+"ON",
+"11"
+],
+[
+"PQ",
+"11"
+],
+[
+"QC",
+"11"
+],
+[
+"HI",
+"HI"
+]
+]
+},
+"_ZIP3": "\n005 NY|006-007 PR|008 VI|009 PR|010-027 MA|028-029 RI|030-038 NH|039-049 ME|050-054 VT\n055 MA|056-059 VT|060-069 CT|070-089 NJ|090-099 AE|100-149 NY|150-196 PA|197-199 DE\n200 DC|201 VA|202-205 DC|206-219 MD|220-246 VA|247-268 WV|270-289 NC|290-299 SC\n300-319 GA|320-339 FL|340 AA|341-349 FL|350-369 AL|370-385 TN|386-397 MS|398-399 GA\n400-427 KY|430-459 OH|460-479 IN|480-499 MI|500-528 IA|530-549 WI|550-567 MN|569 DC\n570-577 SD|580-588 ND|590-599 MT|600-629 IL|630-658 MO|660-679 KS|680-693 NE\n700-714 LA|716-729 AR|730-731 OK|733 TX|734-749 OK|750-799 TX|800-816 CO|820-831 WY\n832-838 ID|840-847 UT|850-865 AZ|870-884 NM|885 TX|889-898 NV|900-961 CA|962-966 AP\n967-968 HI|969 GU|970-979 OR|980-994 WA|995-999 AK\n",
+"ZIP3_STATE": {
+"__dict__": []
+},
+"ZIP3_ALSO": {
+"__dict__": [
+[
+"969",
+[
+"AS",
+"FM",
+"GU",
+"MH",
+"MP",
+"PW"
+]
+],
+[
+"733",
+[
+"TX"
+]
+]
+]
+},
+"CANADA": [
+"AB",
+"BC",
+"MB",
+"NB",
+"NL",
+"NS",
+"NT",
+"NU",
+"ON",
+"PE",
+"PQ",
+"QC",
+"SK",
+"YT"
+],
+"TDS_HOURS": {
+"__dict__": [
+[
+"EMERGENCY",
+[
+0.5,
+0.5
+]
+],
+[
+"P",
+[
+2,
+2
+]
+],
+[
+"W",
+[
+24,
+24
+]
+],
+[
+"C",
+[
+48,
+48
+]
+],
+[
+"R",
+[
+120,
+72
+]
+]
+]
+},
+"TDS_NAMES": {
+"__dict__": [
+[
+"EMERGENCY",
+"EMERGENCY"
+],
+[
+"P",
+"Priority"
+],
+[
+"W",
+"Welfare"
+],
+[
+"C",
+"Certified"
+],
+[
+"R",
+"Routine"
+]
+]
+},
+"DELIVERY_METHODS": [
+"IN PERSON OR LIVE PHONE",
+"VOICEMAIL",
+"VOICEMAIL NAME CONFIRMED",
+"EMAIL OR TEXT",
+"EMAIL OR TEXT REPLY CONFIRMED",
+"USPS MAIL"
+],
+"DELIVERY_ALLOWED": {
+"__dict__": [
+[
+"R",
+[
+"EMAIL OR TEXT",
+"EMAIL OR TEXT REPLY CONFIRMED",
+"IN PERSON OR LIVE PHONE",
+"USPS MAIL",
+"VOICEMAIL",
+"VOICEMAIL NAME CONFIRMED"
+]
+],
+[
+"C",
+[
+"EMAIL OR TEXT REPLY CONFIRMED",
+"IN PERSON OR LIVE PHONE",
+"VOICEMAIL NAME CONFIRMED"
+]
+],
+[
+"W",
+[
+"EMAIL OR TEXT REPLY CONFIRMED",
+"IN PERSON OR LIVE PHONE",
+"VOICEMAIL NAME CONFIRMED"
+]
+],
+[
+"P",
+[
+"EMAIL OR TEXT REPLY CONFIRMED",
+"IN PERSON OR LIVE PHONE"
+]
+],
+[
+"EMERGENCY",
+[
+"IN PERSON OR LIVE PHONE"
+]
+]
+]
+},
+"DELIVERY_RULES": {
+"__dict__": [
+[
+"R",
+"Routine: in person, live phone, voicemail, email / text or USPS mail."
+],
+[
+"C",
+"Certified: in person or live phone, voicemail that confirms the addressee's name, or email / text with a reply confirming it. Never USPS mail."
+],
+[
+"W",
+"Welfare: in person or live phone, voicemail only if the greeting confirms the addressee's name, or email / text only if the addressee replies to confirm. Never USPS mail."
+],
+[
+"P",
+"Priority: in person or live phone, or email / text only if the addressee or a designee replies to confirm. No USPS mail or voicemail; receipt must be confirmed by the addressee or a designee."
+],
+[
+"EMERGENCY",
+"EMERGENCY: in person or live phone only (real-time two-way contact), with receipt confirmed by the addressee or a designee."
+]
+]
+},
+"SERVICE_KINDS": [
+[
+"undeliverable",
+"Undeliverable (ARL SIXTY SEVEN)"
+],
+[
+"delivered",
+"Delivery report for HXC (ARL FORTY SEVEN)"
+],
+[
+"relayed",
+"Relay / delivery report for HXD (ARL NINETY FOUR)"
+]
+],
+"PHONETIC": {
+"__dict__": [
+[
+"A",
+"ALPHA"
+],
+[
+"B",
+"BRAVO"
+],
+[
+"C",
+"CHARLIE"
+],
+[
+"D",
+"DELTA"
+],
+[
+"E",
+"ECHO"
+],
+[
+"F",
+"FOXTROT"
+],
+[
+"G",
+"GOLF"
+],
+[
+"H",
+"HOTEL"
+],
+[
+"I",
+"INDIA"
+],
+[
+"J",
+"JULIETT"
+],
+[
+"K",
+"KILO"
+],
+[
+"L",
+"LIMA"
+],
+[
+"M",
+"MIKE"
+],
+[
+"N",
+"NOVEMBER"
+],
+[
+"O",
+"OSCAR"
+],
+[
+"P",
+"PAPA"
+],
+[
+"Q",
+"QUEBEC"
+],
+[
+"R",
+"ROMEO"
+],
+[
+"S",
+"SIERRA"
+],
+[
+"T",
+"TANGO"
+],
+[
+"U",
+"UNIFORM"
+],
+[
+"V",
+"VICTOR"
+],
+[
+"W",
+"WHISKEY"
+],
+[
+"X",
+"X-RAY"
+],
+[
+"Y",
+"YANKEE"
+],
+[
+"Z",
+"ZULU"
+],
+[
+"0",
+"ZERO"
+],
+[
+"1",
+"ONE"
+],
+[
+"2",
+"TWO"
+],
+[
+"3",
+"TREE"
+],
+[
+"4",
+"FOUR"
+],
+[
+"5",
+"FIFE"
+],
+[
+"6",
+"SIX"
+],
+[
+"7",
+"SEVEN"
+],
+[
+"8",
+"EIGHT"
+],
+[
+"9",
+"NINER"
+],
+[
+"/",
+"SLASH"
+],
+[
+"-",
+"DASH"
+],
+[
+".",
+"DOT"
+]
+]
+},
+"PRECEDENCE_VOICE": {
+"__dict__": [
+[
+"R",
+"ROUTINE"
+],
+[
+"C",
+"CERTIFIED"
+],
+[
+"W",
+"WELFARE"
+],
+[
+"P",
+"PRIORITY"
+],
+[
+"EMERGENCY",
+"EMERGENCY"
+]
+]
+},
+"MONTH_NAMES": [
+"JANUARY",
+"FEBRUARY",
+"MARCH",
+"APRIL",
+"MAY",
+"JUNE",
+"JULY",
+"AUGUST",
+"SEPTEMBER",
+"OCTOBER",
+"NOVEMBER",
+"DECEMBER"
+],
+"STATES": {
+"__dict__": [
+[
+"AL",
+"ALABAMA"
+],
+[
+"AK",
+"ALASKA"
+],
+[
+"AZ",
+"ARIZONA"
+],
+[
+"AR",
+"ARKANSAS"
+],
+[
+"CA",
+"CALIFORNIA"
+],
+[
+"CO",
+"COLORADO"
+],
+[
+"CT",
+"CONNECTICUT"
+],
+[
+"DE",
+"DELAWARE"
+],
+[
+"FL",
+"FLORIDA"
+],
+[
+"GA",
+"GEORGIA"
+],
+[
+"HI",
+"HAWAII"
+],
+[
+"ID",
+"IDAHO"
+],
+[
+"IL",
+"ILLINOIS"
+],
+[
+"IN",
+"INDIANA"
+],
+[
+"IA",
+"IOWA"
+],
+[
+"KS",
+"KANSAS"
+],
+[
+"KY",
+"KENTUCKY"
+],
+[
+"LA",
+"LOUISIANA"
+],
+[
+"ME",
+"MAINE"
+],
+[
+"MD",
+"MARYLAND"
+],
+[
+"MA",
+"MASSACHUSETTS"
+],
+[
+"MI",
+"MICHIGAN"
+],
+[
+"MN",
+"MINNESOTA"
+],
+[
+"MS",
+"MISSISSIPPI"
+],
+[
+"MO",
+"MISSOURI"
+],
+[
+"MT",
+"MONTANA"
+],
+[
+"NE",
+"NEBRASKA"
+],
+[
+"NV",
+"NEVADA"
+],
+[
+"NH",
+"NEW HAMPSHIRE"
+],
+[
+"NJ",
+"NEW JERSEY"
+],
+[
+"NM",
+"NEW MEXICO"
+],
+[
+"NY",
+"NEW YORK"
+],
+[
+"NC",
+"NORTH CAROLINA"
+],
+[
+"ND",
+"NORTH DAKOTA"
+],
+[
+"OH",
+"OHIO"
+],
+[
+"OK",
+"OKLAHOMA"
+],
+[
+"OR",
+"OREGON"
+],
+[
+"PA",
+"PENNSYLVANIA"
+],
+[
+"RI",
+"RHODE ISLAND"
+],
+[
+"SC",
+"SOUTH CAROLINA"
+],
+[
+"SD",
+"SOUTH DAKOTA"
+],
+[
+"TN",
+"TENNESSEE"
+],
+[
+"TX",
+"TEXAS"
+],
+[
+"UT",
+"UTAH"
+],
+[
+"VT",
+"VERMONT"
+],
+[
+"VA",
+"VIRGINIA"
+],
+[
+"WA",
+"WASHINGTON"
+],
+[
+"WV",
+"WEST VIRGINIA"
+],
+[
+"WI",
+"WISCONSIN"
+],
+[
+"WY",
+"WYOMING"
+],
+[
+"DC",
+"DISTRICT OF COLUMBIA"
+],
+[
+"PR",
+"PUERTO RICO"
+]
+]
+},
+"STATE_NAMES": [
+"ALABAMA",
+"ALASKA",
+"ARIZONA",
+"ARKANSAS",
+"CALIFORNIA",
+"COLORADO",
+"CONNECTICUT",
+"DELAWARE",
+"DISTRICT OF COLUMBIA",
+"FLORIDA",
+"GEORGIA",
+"HAWAII",
+"IDAHO",
+"ILLINOIS",
+"INDIANA",
+"IOWA",
+"KANSAS",
+"KENTUCKY",
+"LOUISIANA",
+"MAINE",
+"MARYLAND",
+"MASSACHUSETTS",
+"MICHIGAN",
+"MINNESOTA",
+"MISSISSIPPI",
+"MISSOURI",
+"MONTANA",
+"NEBRASKA",
+"NEVADA",
+"NEW HAMPSHIRE",
+"NEW JERSEY",
+"NEW MEXICO",
+"NEW YORK",
+"NORTH CAROLINA",
+"NORTH DAKOTA",
+"OHIO",
+"OKLAHOMA",
+"OREGON",
+"PENNSYLVANIA",
+"PUERTO RICO",
+"RHODE ISLAND",
+"SOUTH CAROLINA",
+"SOUTH DAKOTA",
+"TENNESSEE",
+"TEXAS",
+"UTAH",
+"VERMONT",
+"VIRGINIA",
+"WASHINGTON",
+"WEST VIRGINIA",
+"WISCONSIN",
+"WYOMING"
+],
+"NUMBER_WORDS": [
+"EIGHT",
+"EIGHTEEN",
+"EIGHTY",
+"ELEVEN",
+"FIFTEEN",
+"FIFTY",
+"FIVE",
+"FORTY",
+"FOUR",
+"FOURTEEN",
+"HUNDRED",
+"NINE",
+"NINETEEN",
+"NINETY",
+"ONE",
+"SEVEN",
+"SEVENTEEN",
+"SEVENTY",
+"SIX",
+"SIXTEEN",
+"SIXTY",
+"TEN",
+"THIRTEEN",
+"THIRTY",
+"THOUSAND",
+"THREE",
+"TWELVE",
+"TWENTY",
+"TWO",
+"ZERO"
+],
+"STREET_ABBREVS": [
+"APT",
+"AV",
+"AVE",
+"BLVD",
+"CIR",
+"CT",
+"DR",
+"HWY",
+"LN",
+"NE",
+"NW",
+"PKWY",
+"PL",
+"RD",
+"RT",
+"RTE",
+"SE",
+"ST",
+"STE",
+"SW",
+"TER",
+"TRL"
+],
+"STREET_WORDS": [
+"APARTMENT",
+"AVENUE",
+"BOULEVARD",
+"BOX",
+"CIRCLE",
+"COURT",
+"DRIVE",
+"EAST",
+"HIGHWAY",
+"LANE",
+"NORTH",
+"PARKWAY",
+"PLACE",
+"PO",
+"ROAD",
+"ROUTE",
+"SOUTH",
+"STREET",
+"SUITE",
+"TERRACE",
+"TRAIL",
+"UNIT",
+"WAY",
+"WEST"
+],
+"STATE_ABBREVS": {
+"__dict__": [
+[
+"ALABAMA",
+"AL"
+],
+[
+"ALASKA",
+"AK"
+],
+[
+"ARIZONA",
+"AZ"
+],
+[
+"ARKANSAS",
+"AR"
+],
+[
+"CALIFORNIA",
+"CA"
+],
+[
+"COLORADO",
+"CO"
+],
+[
+"CONNECTICUT",
+"CT"
+],
+[
+"DELAWARE",
+"DE"
+],
+[
+"FLORIDA",
+"FL"
+],
+[
+"GEORGIA",
+"GA"
+],
+[
+"HAWAII",
+"HI"
+],
+[
+"IDAHO",
+"ID"
+],
+[
+"ILLINOIS",
+"IL"
+],
+[
+"INDIANA",
+"IN"
+],
+[
+"IOWA",
+"IA"
+],
+[
+"KANSAS",
+"KS"
+],
+[
+"KENTUCKY",
+"KY"
+],
+[
+"LOUISIANA",
+"LA"
+],
+[
+"MAINE",
+"ME"
+],
+[
+"MARYLAND",
+"MD"
+],
+[
+"MASSACHUSETTS",
+"MA"
+],
+[
+"MICHIGAN",
+"MI"
+],
+[
+"MINNESOTA",
+"MN"
+],
+[
+"MISSISSIPPI",
+"MS"
+],
+[
+"MISSOURI",
+"MO"
+],
+[
+"MONTANA",
+"MT"
+],
+[
+"NEBRASKA",
+"NE"
+],
+[
+"NEVADA",
+"NV"
+],
+[
+"NEW HAMPSHIRE",
+"NH"
+],
+[
+"NEW JERSEY",
+"NJ"
+],
+[
+"NEW MEXICO",
+"NM"
+],
+[
+"NEW YORK",
+"NY"
+],
+[
+"NORTH CAROLINA",
+"NC"
+],
+[
+"NORTH DAKOTA",
+"ND"
+],
+[
+"OHIO",
+"OH"
+],
+[
+"OKLAHOMA",
+"OK"
+],
+[
+"OREGON",
+"OR"
+],
+[
+"PENNSYLVANIA",
+"PA"
+],
+[
+"RHODE ISLAND",
+"RI"
+],
+[
+"SOUTH CAROLINA",
+"SC"
+],
+[
+"SOUTH DAKOTA",
+"SD"
+],
+[
+"TENNESSEE",
+"TN"
+],
+[
+"TEXAS",
+"TX"
+],
+[
+"UTAH",
+"UT"
+],
+[
+"VERMONT",
+"VT"
+],
+[
+"VIRGINIA",
+"VA"
+],
+[
+"WASHINGTON",
+"WA"
+],
+[
+"WEST VIRGINIA",
+"WV"
+],
+[
+"WISCONSIN",
+"WI"
+],
+[
+"WYOMING",
+"WY"
+],
+[
+"DISTRICT OF COLUMBIA",
+"DC"
+],
+[
+"PUERTO RICO",
+"PR"
+]
+]
+},
+"VOICE_ENDINGS": [
+[
+"END NO MORE",
+"No more"
+],
+[
+"END MORE",
+"More"
+],
+[
+"END ONE MORE",
+"One more"
+]
+],
+"PREAMBLE_ITEMS": [
+[
+"precedence"
+],
+[
+"hx_code",
+"hx_value"
+],
+[
+"station_origin"
+],
+[
+"check_text"
+],
+[
+"place_origin"
+],
+[
+"time_filed"
+],
+[
+"date_filed"
+]
+],
+"BOOK_PARTS": [
+[
+"address",
+[
+"to_name",
+"to_street",
+"to_city",
+"to_phone",
+"to_email",
+"handling"
+]
+],
+[
+"text",
+[
+"body"
+]
+],
+[
+"signature",
+[
+"signature",
+"sig_op_note"
+]
+]
+],
+"BOOK_ITEM_NAMES": {
+"__dict__": [
+[
+"precedence",
+"precedence"
+],
+[
+"hx_code",
+"HX"
+],
+[
+"station_origin",
+"station of origin"
+],
+[
+"check_text",
+"check"
+],
+[
+"place_origin",
+"place of origin"
+],
+[
+"time_filed",
+"time filed"
+],
+[
+"date_filed",
+"date"
+]
+]
+},
+"HELP_CREDIT": "Created by David M Peterson (AD8MP) with assistance from Claude.",
+"FUTURE_INTRO": "Ideas for later versions of OpenRadioGram, from the ARRL NTS Methods and Practices Guidelines, the NTS 2.0 standards, Radio Relay International and the FEMA ICS forms.",
+"FUTURE_ITEMS": [
+"Books with blanks: a common text with blanks (BLANK or XXX) filled in for each message, with the check moved into each message's own part (MPG 2.3.4, Examples 4 and 5).",
+"Activity report (SAR): count ORIG, RCVD, SENT, DLVD and the new UNDELIVERABLE for a month, in the NTS 2.0 form O/# S/# R/# D/# U/# T/# (T = the total of the others).",
+"More service messages: late delivery (service the origin with the date and time of relay or delivery), incorrect or insufficient address, and an OP NOTE for a malformed radiogram (NTS 2.0 Traffic Delivery Standard).",
+"HXR on EMERGENCY: suggest HXR when an EMERGENCY radiogram is saved without it (the delivery standard recommends it).",
+"HXT test report: the received / sent dates, times and call signs of an HXT test message ready to paste at nts2.arrl.org/test.",
+"Welfare forms: the RRI \"I Am Safe\" radiogram and the Quick Welfare Message as quick templates on the RadioGram.",
+"Delivery call script: a Deliver by phone window with the NTS Radiogram Call Script Guide filled in from the radiogram.",
+"Expiry warnings: flag radiograms with HXB (cancel after so many hours) or HXF (hold until a date) that are due or overdue.",
+"Mark undeliverable: an action for the NTS 2.0 delivery standard that starts the service message back to the originator after best-effort attempts.",
+"ICS 213 reply as a radiogram: encode a reply as its own radiogram (fields 4, 9 and 10) with the reference of the original message (NTS 2.0 form encoding rules).",
+"RRI Radiogram-ICS213 PDF: a second ICS 213 PDF layout following RRI Form 1703-ICS (radiogram preamble and full address above the ICS 213 fields).",
+"HICS 213 (hospital) form: the hospital version of the ICS 213, with its own form identifier when encoded in a radiogram.",
+"ICS 213RR Resource Request Message: the FEMA resource-request form as another tab.",
+"ICS 213 copies: print the three parts of the form (originator, recipient, Documentation Unit) with their labels.",
+"flmsg / NBEMS: save radiograms and ICS 213 messages in the flmsg formats to send them by fldigi digital modes.",
+"Incoming messages: enter a radiogram copied off the air with a read-back of the check, or paste WinLink / flmsg text to fill the form.",
+"Templates: saved text for common messages, such as the ARRL / RRI holiday radiograms and special-event greetings."
+],
+"HELP_GUIDE": [
+[
+"1. Getting started",
+[
+[
+"About this program",
+"OpenRadioGram writes, stores and sends ARRL radiograms, ICS 213 General Messages and notes, and turns each into a PDF, plain text, WinLink text or a voice script.\n\n**Running it.** This is the C++ edition: run `OpenRadioGram.exe` (one file, nothing to install). The opening picture is built in and shows for 5 seconds as the program opens (click it to close it sooner). Your messages are kept in one data file, `arrl_radiograms.db`, in the program's folder unless you choose another (see Notes, data files and backup)."
+],
+[
+"The window",
+"- **Form (left):** the open tab. Tabs: RadioGram (orange), Service Message, ICS 213 (light blue), ICS 213 Radiogram and Notes (yellow). Click a tab's name to open it.\n- **List (right):** the saved items for the open tab. Type in the search box to filter it, click a column title to sort (click again to reverse), and click a row to open that item.\n- **Row colours:** on the RadioGrams list a radiogram not yet sent (no Sent to and no DLVD date) is always green, locked or not; once sent it is blue, and red if it is also locked; the selected row is orange. On the ICS 213 list, a message is green until Msg Sent is ticked, blue once it is ticked, and red while it is locked. On the Notes list, a locked note is red.\n- **Status bar (bottom):** says what just happened. A `*` after the window title means something is not saved yet.\n\nSection 2 names every part of the screen."
+],
+[
+"The toolbar",
+"The toolbar acts on whichever tab is open. Hover over a button to see what it does.\n\n| Button | What it does |\n| New (Ctrl+N) | Start an empty item; asks first if the current one is not saved |\n| Clear (Ctrl+C) | Empty every field. With text selected, Ctrl+C only copies |\n| Duplicate | Copy the current item into a new one (number and station log left blank) |\n| Delete | Delete the current item, after asking |\n| Save (Ctrl+S) | Check the item and save it |\n| Clock | Local and UTC date and time, e.g. Local: DEC 2 0849 / UTC: DEC 2 1349Z |\n| Text | The item as plain text in a window with a Copy button |\n| PDF | Make a PDF and open it (kept in a PDFs folder next to the data file) |\n| WinLink | Plain text, lines of 78 characters or fewer, ready to paste into WinLink |\n| Send | The words to say to send the message by voice |"
+],
+[
+"Menus",
+"**Files** holds the data-file commands, and **Import** and **Export** for RadioGrams, ICS 213 Messages and Notes (see Notes, data files and backup).\n\n**View > Tabs** lists every tab (RadioGram, Service Message, ICS 213, ICS 213 Radiogram, Notes): untick one to hide its tab, tick it to show it again. **Show All Tabs** turns them all back on. At least one tab stays on, and your choice is remembered for next time. A hidden tab comes back by itself if a command needs it (for example Open as a new radiogram on the RadioGram).\n\n**View > Fonts** starts with **Use Defaults**, ticked while every choice is the starting one (System, System, Arial); tick it to put them all back. Below it are three lists, each its own submenu: **Screen text** (labels, boxes, menus and lists), **Word blocks and text windows** (the message text blocks and the Text, WinLink and Send windows) and **PDF files** (the PDFs you make from then on). All three offer the same fonts in the same order: the fonts that come with Windows 10 and 11, from Arial to Verdana in alphabetical order (Calibri, Consolas, Georgia, Segoe UI, Times New Roman and so on), showing only those installed on your computer. Screen text and Word blocks also start with **System** (your computer's own font, named in brackets; the starting choice). Sizes stay the same, the change shows at once, and it is remembered for next time. The boxes are sized in characters, so they grow or shrink with the font; the list columns are widened or narrowed to match, and the window is made larger (and the divider moved) if the form no longer fits.\n\nThe PDF font is **Arial** to start with. The font you pick is carried inside each PDF (only the letters used), so the PDF looks the same on any computer; text that would not fit its box is still made smaller to fit. A choice made with an older version (Helvetica, Times or Courier) becomes Arial, Times New Roman or Courier New.\n\n**View > Theme** switches the look between **Light** (your computer's usual look; the start) and **Dark**. It changes at once and is remembered for next time.\n\n**RadioGram** shows only the commands for the open tab: RadioGram Text (or ICS 213 Text), Export .txt, Create PDF, WinLink text and Send by Voice, plus Service Message (RadioGram) or ICS 213 Radiogram (HXI) (ICS 213), which open those tabs, and on the RadioGram Book..., Add to Book and Receive Book... (see section 10, Books).\n\n**Logs** holds the ICS 309 Communications Log. **Options** holds the Now button's time, the time zone, My Station and Auto Backup.\n\n**Help** holds this User Guide (with a search box; the Instructions buttons in the book windows open it at the right place), the ProWords list, the ARL Numbered Texts list (with a search box), and the Precedence and HX Codes notes (the same as their pop-ups).\n\n**Tabs:** RadioGram, Service Message, ICS 213, ICS 213 Radiogram and Notes. The Service Message tab works with the RadioGrams list and the ICS 213 Radiogram tab with the ICS 213 list; on them the toolbar acts on the RadioGram or the ICS 213."
+]
+]
+],
+[
+"2. Screen layout and terms",
+[
+[
+"The parts of the window",
+"These are the names this guide uses for the parts of the screen, from the top down:\n\n| Name | What it is |\n| Menu bar | The menus across the top: Files, View, RadioGram, Logs, Options and Help. The RadioGram menu shows only the commands for the open tab |\n| Toolbar | The row of buttons under the menu bar: New, Clear, Duplicate, Delete, Save, the clock, Text, PDF, WinLink and Send. It acts on whichever tab is open |\n| Clock | On the toolbar after Save: local and UTC time, e.g. Local: DEC 2 0849 / UTC: DEC 2 1349Z |\n| Tab bar | The coloured tab names above the form: RadioGram (orange), Service Message, ICS 213 (light blue), ICS 213 Radiogram and Notes (yellow). View > Tabs turns each tab on or off |\n| Form | The left (larger) part of the window: the open tab, divided into blocks |\n| List | The right part of the window: the saved RadioGrams (or ICS 213 messages, or notes), with a search box above it. Drag the line between the form and the list to change their widths |\n| Status bar | The sunken line along the bottom: says what just happened, e.g. Saved |"
+],
+[
+"Inside the form",
+"| Name | What it is | Examples |\n| Block | A framed part of a tab with its title on the frame | Preamble, To (address), This radio message was received at, Op Note, Message text, Signature, Station log |\n| Box | A one-line place to type | the Number box, the City, State, ZIP box |\n| Word blocks | The grid of one-word boxes for a message text, five across | Message text; the ICS 213 Message and Reply; the texts in Receive Book |\n| Check box | A small square to tick | Lock Record, Auto Check, ARL, Exception, Fixed Message, Msg Sent |\n| Button | Click to do something | Now, Use my station, Save as my station, Records... |\n| Tooltip | A note that appears when the mouse rests on a box, button or block title | Precedence, HX code, the ICS 213 block titles |\n| Hover panel | A larger pop-up shown while the mouse rests on a box | the list of ARL texts on the ARL box |\n| Line under a block | Notes about what was typed, in red when something needs fixing | the HX meanings under the preamble, the delivery standard under the station log, a ZIP warning |"
+],
+[
+"The list",
+"- **Columns** across the top (RadioGrams list): No., Date, Time, Prec, To (the City and State of the To block), Due and Book. The Date column shows the year, e.g. `DEC 5 2025`, and sorts by year, then month and day.\n- **Not Sent** (the check box at the far right, beside Search for RadioGrams): while it is ticked (the start), radiograms not yet sent (no Sent to) and not delivered (no DLVD date) stay at the top of the RadioGrams list, and sorting by a column sorts each part. Untick it to sort the whole list by the column only; the choice is remembered. Click a column title to sort by it; click again to reverse.\n- **Rows:** one for each saved item. Click a row to open it on the form.\n- **Row colours** (RadioGrams list): green while not sent (no Sent to, no DLVD date), blue once sent, red when sent and locked; the selected row is orange. On the ICS 213 list: green until Msg Sent is ticked, blue once it is, red while locked. On the Notes list: red while locked.\n- **Search box:** type to show only the rows that contain those words. On the RadioGrams list a year, e.g. `2025`, finds the radiograms of that year."
+],
+[
+"Pop-up windows",
+"Some commands open a window of their own beside the main window. Each opens once; using its command again brings it forward. Esc closes most of them.\n\n| Window | Opened by |\n| Text / WinLink | Text and WinLink buttons |\n| Send by Voice | Send button, Send Book by Voice |\n| Records | Records... in the station log (ORIG and DLVD records) |\n| Book | RadioGram > Book... |\n| Receive Book | RadioGram > Receive Book... |\n| My Station, Auto Backup | Options menu |\n| ICS 309 Communications Log | Logs menu |\n| User Guide, ProWords, ARL Numbered Texts | Help menu, and the Instructions buttons in the book windows |"
+],
+[
+"Dates and years",
+"Every date box keeps a year, but shows only the month and day: `DEC 5` on the RadioGram, `12/05` on the ICS 213. Rest the mouse on a date box to see the whole date with its year, e.g. `Friday, December 5, 2025`.\n\n- **Typing a year:** type it with the date, e.g. `DEC 5 2025`, `5 DEC 2025` or `12/5/2025` (or `12/5/25`). The year is kept and taken off the box when you leave it.\n- **No year typed:** this year is used. Changing the month or day without a year puts this year back; leaving the box with the same day keeps the year it had.\n- **Now** buttons fill in this year.\n- **Radiograms saved before years were kept** are given the year they were saved in (a date well after that, such as DEC 30 saved in January, the year before).\n\nThis covers the RadioGram Date, the station log Rec'd and Sent Dates, the ICS 213 Date and Replied by Date, and the dates in the Book and Receive Book windows. The radiogram itself (text, PDF, WinLink and voice) still gives the date as month and day only, as the ARRL format asks; the ICS 213 PDF and text give mm/dd/yyyy. The ICS 309 log uses the years kept."
+]
+]
+],
+[
+"3. The preamble (RadioGram)",
+[
+[
+"The preamble boxes",
+"The preamble is the top row of the RadioGram tab. Fill it left to right; everything is put in capitals as you type. The rules come from the ARRL Message Format guide (NTS MPG 1.04A, section 1.1).\n\n| Box | What to enter | What the program does |\n| Number | Your message number, figures only, e.g. `207`. A service message: `SVC 12` | Save warns about letters, leading zeros or dashes |\n| Precedence | Typed (no list): `R` Routine, `C` Certified, `W` Welfare, `P` Priority, or `E` for EMERGENCY. Exercises: `T` then the letter, e.g. `TEST R` | E becomes EMERGENCY when you leave the box. EMERGENCY lifts the 25-word limit |\n| HX code | Up to three codes, each followed by its number when it takes one: `HXB24 HXC HXF25`, or just `B24 C F25` | Tidied when you leave the box; turns red if HXB, HXF or HXT has no number |\n| Station of origin | Call sign of the station that put the message into the system, e.g. `W1AW` | Required on Save |\n| Check | Number of groups in the text, e.g. `12`; `ARL 12` if the text holds an ARL text | Tick Auto Check to keep it counted for you. Required on Save |\n| Place of origin | City and two-letter state of the person who signed the message, e.g. `NEWINGTON CT` | Periods and commas are dropped; a state written in full becomes its code. Save warns if no state code |\n| Time filed (optional) | 24-hour time with its zone: `1830Z` (UTC) or `1830L` (local) | `18:30z` is tidied to `1830Z`; Save warns if there is no zone letter |\n| Date | Month (3 letters) and day: `JUL 1` (add a year for another year: `JUL 1 2025`) | `7/1` or `JUL 01` becomes `JUL 1`. The year is kept but not shown; hover over the box to see it (see Dates and years). Required on Save |"
+],
+[
+"Precedence (pop-up notes)",
+"The notes shown when you hover over Precedence:\n\n- R - Routine: Most traffic. Handled in normal order, after all higher precedences.\n- C - Certified: A 'fast telegram' for a unique personal or organizational message (a birthday greeting, an event notice, an award) that should be delivered reliably and on time. Handled after Welfare and before Routine. Target: delivered within 48 hours of the time of origin (give it in UTC). Delivered in person, by phone or voicemail, or by email / text, never by mail. Only when the originator has a prior relationship or transaction with the addressee and knows the address and phone are current (not taken from online directories); never for bulk traffic, form letters or unsolicited promotion or recruiting.\n- W - Welfare: An inquiry about, or a report on, the health and welfare of a person in a disaster area. Handled only after all emergency and priority traffic has cleared.\n- P - Priority: Important messages with a time limit, official messages that are not emergencies, press dispatches, and notices of death or critical illness or injury.\n- EMERGENCY - Anything with life-and-death urgency to a person or group, sent when regular commercial facilities are unavailable. Always written out in full. Highest precedence, handled before all other traffic. The 25-word limit on the message text does not apply.\n- TEST R, TEST C, TEST W, TEST P, TEST EMERGENCY - for exercise messages (type T for TEST). Put TEST MESSAGE or EXERCISE in the text too."
+],
+[
+"HX codes (pop-up notes)",
+"The notes shown when you hover over HX code:\n\nHX handling instructions (NTS list revised November 16, 2025): up to three codes, each followed by its number when it takes one, e.g. HXB24 HXC HXF25 (or just B24 C F25). HXB takes a number of hours, HXF the day to hold delivery until, HXT the test ID; these blanks must be filled. Hover here or see Help > HX Codes for the codes.\n\n- HXA: Delivery by email and/or text message preferred.\n- HXB (number): Cancel message if not delivered within ___ hours of filing time; service originating station.\n- HXC: Delivering station report date and time of delivery (TOD) to originating station. If received directly on the air by the addressee, then the addressee is responsible for the reply.\n- HXD: All stations handling this message report to originating station the identity of station from which received, plus date and time. Report identity of station to which relayed, plus date and time, or if delivered report date, time and method of delivery. During disasters or periods of high demand on circuit capacity, avoid using this instruction.\n- HXE: Delivering station get reply from addressee, originate message back. If received directly on the air by the addressee, then the addressee is responsible for the reply.\n- HXF (date): Hold delivery until ___ (date).\n- HXG: If postage or other expense involved, may cancel message and service originating station.\n- HXI: Please deliver as a radiogram-ICS-213 message.\n- HXR: Please confirm that the addressee has read the message and reply to originator. Reserved for Emergency, Priority and Certified precedence messages.\n- HXT (ID): Special traffic test message, ID ___."
+],
+[
+"Now button and clock",
+"Click **Now** (after Date) to fill Time filed and Date with the current time: UTC by default, e.g. `1349Z` and `DEC 2`, or local time marked L, e.g. `0849L` and `DEC 2`, if you choose that under Options. The clock on the toolbar shows local and UTC time side by side. The station log has a **Now** button after each Date box (Rec'd from and Sent to) that fills its Time and Date the same way, e.g. `1420Z` and `DEC 2`. If a date or time is already there, every Now button asks before replacing it."
+],
+[
+"Certified precedence",
+"**Certified** (`C`) is a precedence adopted under NTS 2.0 with Radio Relay International. It ranks below Welfare and above Routine: EMERGENCY, P, W, C, R. It is a \"fast telegram\" for a unique personal or organizational message (a birthday greeting, an event notice, an award) that should arrive reliably and on time. Send says CERTIFIED; for an exercise use `TEST C`.\n\n- **48 hours:** the target is delivery within 48 hours of the time of origin, so give Time filed in UTC (e.g. `1420Z`). Save asks if it is not.\n- **Delivery:** in person, by phone or voicemail, or by email / text, never by mail. The To block must have a phone number or an email address: Save will not save a Certified radiogram without one. Save asks before using HXG with it.\n- **Who may use it:** only an originator with a prior relationship or transaction with the addressee, whose address and phone are known to be current (not taken from online directories). Never for bulk traffic, form letters or unsolicited promotion or recruiting. Save asks you to confirm this the first time a Certified radiogram is saved.\n- HXR (confirm the addressee has read it) may be used with Certified."
+],
+[
+"HX codes",
+"The codes follow the NTS handling instructions as revised November 16, 2025 (ARRL NTS2 and Radio Relay International). Type up to three codes in the one HX code box, each followed by its number when it takes one: `HXB24 HXC HXF25` (or `B24 C F25`). In the preamble the number follows the code with no space, as MPG 1.1.3 requires; codes with no numbers are joined (`HXCE`).\n\n- HXB takes the hours before the message is cancelled, HXF the day to hold delivery until, and HXT the test ID. These blanks must be filled in.\n- HXA (delivery by email and/or text preferred), HXC, HXD, HXE, HXG, HXI (deliver as a radiogram-ICS-213) and HXR (confirm the addressee has read it) take no number.\n- HXR is reserved for Emergency, Priority and Certified (C) precedence: Save asks before using it with R or W. HXD should be avoided in disasters: Save asks before using it on an EMERGENCY message.\n- A radiogram saved before November 2025 with HXA and a number (HXA50) keeps it; its meaning is shown as the older one (collect landline delivery within 50 miles).\n\nType the codes; there is no drop-down list (Help > HX Codes lists them). The line under the preamble explains each code, with its number filled in."
+],
+[
+"Lock Record",
+"Tick **Lock Record** (above Auto Check) to protect a finished radiogram from being changed or deleted by mistake.\n\n- A radiogram not yet saved (or with unsaved changes) is saved first, with your OK.\n- While it is locked, every box (preamble, address, received at, handling, message text, signature and its Op Note, station log and Records) can be read and copied but not changed. Now, Use my station, Auto Check, ARL and Exception are switched off, and Delete is refused.\n- Text, PDF, WinLink and Send all work as usual; Duplicate makes an unlocked copy.\n- Untick Lock Record to change it again; the program asks if you are sure first.\n\nThe lock is kept with the radiogram in the data file and does not change its key. The ICS 213 and Notes tabs have a Lock Record box too."
+],
+[
+"The ARL box",
+"Hover over the ARL tick box to see every ARL numbered text. The box ticks itself when ARL appears in the text, and the check then becomes `ARL 12`."
+]
+]
+],
+[
+"4. Address, Op Note and received at",
+[
+[
+"To (address)",
+"The address has no punctuation, as MPG 1.2 requires; the program removes it for you as you type. Enter the addressee as completely as you can:\n\n- **Name:** the addressee, with any title or call after the name, e.g. `DONALD R SMITH` or `JOHN A HAM W3XYZ`. Periods are dropped (`JOHN Q. SMITH` becomes `JOHN Q SMITH`).\n- **Street:** e.g. `164 EAST SIXTH AVE`. A one-letter direction right after the house number is spelled out (`23 E OAK DR` becomes `23 EAST OAK DR`). A hyphen becomes DASH (`34 DASH 765 UNIT`); `/` stays (`357TH ORD/CMD`).\n- **City, State, ZIP:** e.g. `RIVER CITY MD 21117`. A state written in full becomes its code; ZIP+4 becomes `21117 DASH 2345`.\n- **ZIP code check:** when you leave the box (here and in the This radio message was received at block), the ZIP code is checked against the state (the first three figures of a ZIP code belong to one state), and a mismatch shows in red beside it (e.g. \"ZIP 48093 is in MI, not OH\"); Save asks before saving a ZIP that does not fit. The check is done entirely on your computer (the program never uses the internet), so it confirms the state but not the city. Canadian postal codes are not checked.\n- **Telephone:** typed any way you like; it becomes three groups with no punctuation, e.g. `301 555 3470`.\n- **Email:** `@` becomes ATSIGN, `.` becomes DOT and `/` becomes SLASH, e.g. `JOE ATSIGN AOL DOT COM`. This holds for every email box (To, received at, My Station) and in the text, PDF, WinLink and Send outputs; radiograms saved earlier with `@` or `AT SIGN` are shown and sent with ATSIGN."
+],
+[
+"Op Note (delivery)",
+"A note for the operators who handle and deliver the message, e.g. `WORKDAY ONLY` or `CALL AFTER 6PM`. It is sent as `OP NOTE ...` after the telephone number and is not part of the message delivered to the addressee."
+],
+[
+"This radio message was received at",
+"Your own station, printed in the box on the PDF so the addressee knows who delivered the message. The block is at the right side of the tab, level with To (address): Amateur station with Phone beside it, then Name, Street, City, State, ZIP and Email, with **Use my station** and **Save as my station** under them. Tab from the last box of To (address), Email, goes straight to the Op Note (delivery, optional), past this block.\n\n1. Fill in your station details once.\n2. Click **Save as my station**. Every new radiogram now starts with them filled in.\n3. On a message that is missing them, click **Use my station**.\n\nYou can also fill in or change your station at any time with **Options > My Station...**.\n\nThese boxes are kept with the radiogram and appear on the PDF and text file, but are not sent over the air."
+]
+]
+],
+[
+"5. Message text and signature",
+[
+[
+"Typing the text",
+"Type the text one word (group) per block; the blocks run five across, like the lines of the paper form. Each block is one group in the check.\n\n**Moving around.** Space, Tab or the right arrow moves to the next block; Shift+Tab or the left arrow goes back; the up and down arrows move a row; Backspace in an empty block goes back one. Enter jumps to the signature. Pasted text is spread one word per block."
+],
+[
+"25 words and Exception",
+"The text is limited to 25 groups. Two ways past it: set the precedence to EMERGENCY, or tick **Exception** (under the last block on the right). The count under the blocks shows `Words: 12 / 25`, and OVER LIMIT if you go past it."
+],
+[
+"Symbols become words",
+"A group may hold only letters, figures and `/`, so other punctuation is written out for you:\n\n| You type | Becomes | Notes |\n| `.` ending a sentence | `X` (its own block) | An X at the very end of the text is dropped; X is never the last group |\n| `.` between figures | `R`, e.g. `146.52` -> `146R52` | One group |\n| `?` `,` `-` `:` | `QUERY` `COMMA` `DASH` `COLON` | Each in its own block |\n| `/` | stays in the group, e.g. `304/BA`, `MS/4` | In a web address it becomes SLASH |\n| `@` | `ATSIGN` | Periods after it become DOT: `JOE ATSIGN AOL DOT COM` |\n| `http://www.x.com` | `HTTP COLON SLASH SLASH WWW DOT X DOT COM` | Also for addresses starting WWW |\n| `301-555-3456` | `301 555 3456` | Three groups when you move on |\n| `# & $ * = ;` | refused (left out) | Not allowed in a group |\n\nA period typed after a number (`146.`) waits until you move on, in case a decimal follows; then it becomes X. A period typed straight after an email or web address becomes DOT; type a space first if you mean the end of a sentence."
+],
+[
+"ARL numbered texts",
+"Write ARL, then the number spelled out, then any words for its blanks: `ARL SIXTY FOUR CHICAGO` (Arrived safely at Chicago). Typing `ARL 64` is spelled out for you when you move on. See Help > ARL Numbered Texts for the full list, with a search box."
+],
+[
+"Signature and Op Note (reply)",
+"**Signature.** The name of the person who wrote the message, with any call or title after it, e.g. `DIANA` or `JOHN SMITH W3ABC`. It follows the address rules (no punctuation). Words like LOVE or REGARDS belong in the text, not the signature. It is a one-line box: Tab or Enter moves on to the Op Note.\n\n**Op Note (reply, optional).** Under the signature: a note for the operators about a reply, e.g. `REPLY VIA N1ABC AT WA1ABC BBS CT`. It is sent as `OP NOTE ...` after the signature."
+]
+]
+],
+[
+"6. Station log, records and saving",
+[
+[
+"Station log and records",
+"The station log at the bottom of the RadioGram records how the message passed through your station (MPG 1.5 to 1.8). It is kept with the radiogram but never sent over the air.\n\n- **Rec'd from / Net / Time / Date:** the station you took the message from, the net it came on (e.g. `MEPN`) and when, e.g. `WD3W`, `MEPN`, `2215Z`, `JUL 1`. Time and Date are separate boxes (tidied like the preamble's when you leave them) but are kept together as one date / time. Each Date keeps its year like the preamble's (see Dates and years).\n- **Sent to / Net / Time / Date:** the station you relayed it to, the net, and when.\n- **Records...:** opens the ORIG record (the person the message was taken from: name, street, city, telephone, date and time) and the DLVD record (who it was delivered to, and when).\n\nOn the RadioGrams list, a radiogram is green until it is sent (Sent to or a DLVD date filled in), then blue, so you can see at a glance what still needs relaying; a sent radiogram that is locked is red. A radiogram not yet sent stays green even when locked."
+],
+[
+"Service messages",
+"The **Service Message** tab (or RadioGram > Service Message on the RadioGram tab) starts a service message about the radiogram that is open on the RadioGram (pick another in the RadioGrams list on the right), back to its station of origin with the same precedence (MPG 1.11). Choose:\n\n- **Undeliverable:** `ARL SIXTY SEVEN` with the message number, the addressee's last name and the reason, e.g. `ARL SIXTY SEVEN 34 SMYTHE PHONE INCORRECT X NO LISTING`.\n- **Delivery report for HXC:** `ARL FORTY SEVEN` with the number, last name and when it was delivered (from the DLVD record).\n- **Relay / delivery report for HXD:** `ARL NINETY FOUR` (ARL 41 until October 2025) with the number, last name, the station it came from with date and time, the station it went to (or the addressee) with date and time, and the net or method (from the station log).\n\nThe text can be changed before **Start service message on the RadioGram**. It opens there as a new radiogram from My Station with `SVC` in front of the number; type your own number after it and Save."
+],
+[
+"Delivery standard (time limits)",
+"The line under the station log checks the radiogram against the **NTS 2.0 Traffic Delivery Standard** (July 1, 2025), from Date and Time filed and the station log:\n\n| Precedence | Deliver within (from filing) | Each station relays within (from receipt) |\n| EMERGENCY | 30 minutes | 30 minutes |\n| Priority | 2 hours | 2 hours |\n| Welfare | 24 hours | 24 hours |\n| Certified | 48 hours | 48 hours |\n| Routine | 5 days | 3 days |\n\n(The standard's table gives Priority 3 hours but its footnote 2 hours; the stricter 2 is used.) A time ending in Z is UTC; any other is taken as local time in the zone of Options. The line says how long is left, or DELAYED (past the relay limit), LATE (past the end-to-end limit) or LOST (past both), or whether it was relayed (SENT) or delivered (DLVD) on time. The **Due** column of the RadioGrams list shows the same in short (2D, 5H, 40M, DELAY, LATE, LOST, SENT, DLVD) and sorts the most urgent first; it is brought up to date every few minutes.\n\n**How it was delivered:** the DLVD record (Records...) has **Method** and **Confirmed by**. The methods allowed are:\n\n- Routine: in person, live phone, voicemail, email / text or USPS mail.\n- Certified and Welfare: in person or live phone, voicemail that confirms the addressee's name, or email / text with a reply that confirms it. Never mail.\n- Priority: in person or live phone, or email / text with a confirming reply. No mail or voicemail.\n- EMERGENCY: in person or live phone only.\n\nPriority and EMERGENCY need **Confirmed by** (the addressee or a designee such as an EOC or ICS message router). The line turns red and Save asks when the method or confirmation does not fit the precedence."
+],
+[
+"Sending by Winlink",
+"The **WinLink** text follows the layout of the RRI **Radiogram Text Creator** in Winlink Express: the preamble line; the address (name, street, city state ZIP, phone as `555 555 5555`, email with DOT and ATSIGN, then any OP NOTE); BT; the text five groups to a line; BT; the signature (and its OP NOTE); AR.\n\nAbove the text the window shows the message header that form fills in, ready to copy: **To** the Winlink-RRI liaison of the addressee's region, tactical address **RRI-REGION#** worked out from the state in City, State, ZIP (e.g. RRI-REGION8 for MI, OH and WV); **Cc** RRI-ARCHIVE; and **Subject** `QTC 1`, the precedence, and the addressee's town, state and ZIP (e.g. `QTC 1 R WARREN MI 48093`). Paste the text as the message body. Do not use zipcode@NTS addresses: messages sent that way have been lost.\n\n| Region | States / provinces |\n| 1 | CT MA ME NH RI VT |\n| 2 | NJ NY |\n| 3 | DC DE MD PA |\n| 4 | FL GA NC SC VA PR VI |\n| 5 | AL AR LA MS OK TN TX |\n| 6 | CA NV |\n| 7 | AK ID MT OR WA AB BC |\n| 8 | MI OH WV |\n| 9 | IL IN KY WI |\n| 10 | IA KS MN MO ND NE SD MB SK |\n| 11 | NB NS ON PQ |\n| HI | Hawaii |\n\nStates not listed (for example AZ, CO, NM, UT, WY) are chosen from the list in the Winlink Express form."
+],
+[
+"ICS 309 Communications Log",
+"**Logs > ICS 309 Communications Log...** lists the messages handled between a **From** and a **To** date (mm/dd/yyyy): radiograms received and sent (by their station-log Date, with its year, and Time) and ICS 213 messages and replies (by their Date and Time). Fill in the incident name, the net name and the operator (from My Station to start with), then **Show log** for text or **Create PDF** for the ICS 309 form. Every date and time in the log is written MM/DD/YYYY HHMM (e.g. 12/02/2026 1420Z), keeping the Z or L written with the time; the operational period runs from 0000 on the From date to 2359 on the To date."
+],
+[
+"Saving",
+"Click **Save** or press Ctrl+S. The program checks the message first:\n\n| Stops the save until fixed | Warns, but you may save anyway |\n| No number | Number not figures only (e.g. `01`, `1A`) |\n| Precedence not R, C, W, P, EMERGENCY (or TEST ...) | Place of origin without a state code |\n| No station of origin | Time filed without Z, L or a time zone |\n| No date | Check does not match the text (Auto Check off) |\n| Text has words but no check | TEST precedence without TEST MESSAGE or EXERCISE in the text |\n| No addressee name, or no text | |\n| More than 25 words without EMERGENCY or Exception | |\n\nFor an exercise, the guide suggests EXERCISE as the first and last groups of the text.\n\n**Several messages may share a number.** Each radiogram is stored under a code made from all of its text, so only a radiogram identical in every field counts as the same one; the program then asks before replacing it."
+],
+[
+"New, Clear, Duplicate, Delete",
+"- **New** starts an empty radiogram (your station already in the received-at box).\n- **Clear** empties every field.\n- **Duplicate** copies the current one without its number and station log.\n- **Delete** removes it from the data file after asking.\n\nEach asks first if there are unsaved changes."
+]
+]
+],
+[
+"7. Text, PDF and WinLink",
+[
+[
+"The outputs at a glance",
+"All outputs use what is on the form now, saved or not. Each pop-up window opens once; clicking the button again refreshes it.\n\n| To | Use | What you get |\n| Read or copy the form | Text (or RadioGram > RadioGram Text) | The radiogram as plain text, with a Copy button |\n| Save a text file | RadioGram > Export .txt | The same text, saved where you choose, named like `RadioGram Num 207-1A2B3C4D.txt` |\n| Print or hand over | PDF (or RadioGram > Create PDF) | A PDF laid out like the ARRL Radiogram form, opened for you |\n| Send by WinLink or a digital mode | WinLink (or RadioGram > WinLink text) | The usual radiogram layout, lines no longer than 78 characters, with a Copy button |\n| Send by voice | Send | The words to say on the air |"
+],
+[
+"The PDF",
+"The PDF is saved in a PDFs folder next to your data file. It shows:\n\n- The preamble, one code per line in the HX cell and an ARL check on two lines.\n- The addressee with the received-at box beside it.\n- The text on five-across lines, followed by a **Plain English** line: X, QUERY and the other words turned back into punctuation, email and web addresses rejoined, and each ARL number replaced by its message with the blanks filled in.\n- The signature and both Op Notes.\n- REC'D and SENT with their nets, the meaning of each HX code, and the ORIG and DLVD records when filled in."
+],
+[
+"The WinLink text",
+"The WinLink text looks like this, using the example message from MPG 1.04A:\n\n```\n1 R HXE W1AW 12 NEWINGTON CT 1830Z JUL 1\nDONALD R SMITH\n164 EAST SIXTH AVE\nRIVER CITY MD 00789\n301 555 3470\nOP NOTE WORKDAY ONLY\nBT\nTHANKS FOR MESSAGE X HOPE\nTO SEE YOU AT HAMFEST\nX 73\nBT\nDIANA\nOP NOTE REPLY VIA N1ABC AT WA1ABC BBS CT\nAR\n```\n\nPaste it into a WinLink message. The ORIG and DLVD records and the received-at box are left out, since they are not sent."
+]
+]
+],
+[
+"8. Sending by voice (Send)",
+[
+[
+"Using Send",
+"Click **Send** to get the radiogram written out as the words to say, following the voice guide (NTS MPG 2.04A). Read the lines in order; lines in grey [ ] brackets are reminders, not spoken. Choose the ending at the top of the window (No more, More, One more) and use Copy to print or keep it."
+],
+[
+"How Send writes it out",
+"- **Preamble:** begins with NUMBER, the number digit by digit (SERVICE first for SVC), precedence in full (ROUTINE, TEST ROUTINE), HX codes phonetically, the station of origin phonetically, the check, the city with I SPELL and the state in full, the time filed (ONE EIGHT ZERO ZERO ZULU), the month in full and the day digit by digit (JULY TWO FOUR). No introducers in the preamble.\n- **Address:** initials introduced (INITIAL ROMEO), last name spelled (SMITH I SPELL ...), calls introduced (AMATEUR CALL ...), house numbers as FIGURES, abbreviations as INITIALS (AVE = INITIALS ALPHA VICTOR ECHO), the city spelled, the state in full, the ZIP as FIGURES, and the telephone introduced once: FIGURES (or TELEPHONE FIGURES when there is no ZIP), with a pause between groups. Then OP NOTE if there is one, then BREAK and a listening pause for fill requests.\n- **Text:** plain words in short phrases; every figure, initial, mixed group and call on its own line with its introducer; A R L said as letters and each spelled-out ARL number followed by I SPELL; X as INITIAL X-RAY. Then BREAK, straight on to the signature.\n- **Signature:** last name spelled, calls introduced, then OP NOTE if there is one, then END NO MORE (or END MORE, END ONE MORE)."
+],
+[
+"On the air",
+"From the voice guide (MPG 2.04A):\n\n1. Send at copy speed, not reading speed: say a group, spell it to yourself, then go on. Pause between groups and after each address line.\n2. After the first BREAK, stop and listen a few seconds for fill requests. The BREAK before the signature needs no pause.\n3. Say nothing that is not on the sheet: no \"check\", \"city of origin\", \"signature\" or \"today's date\".\n4. To correct a mistake, say I SAY AGAIN and go back to the last group sent correctly. To repeat a group for clarity, say it, I SAY AGAIN, and say it once more.\n5. Spell anything that might be misheard: proper names, unusual words, sound-alikes (to, too, two; for, four), and ARL numbers always.\n6. The receiving station answers ROGER when it has the whole message (ROGER means received, not yes)."
+],
+[
+"Send and MPG 2.04A",
+"Send follows the voice guide's own examples (MPG 2.04A):\n\n- **Check:** the figures only, with no word CHECK (the guide calls it an extraneous word): `17` is ONE SEVEN, `ARL 20` is A R L TWO ZERO, and a corrected check `22/ARL 23` is TWO TWO CORRECTED TO A R L TWO TREE.\n- **HX codes:** no introducer for the number: `HXA50` is HOTEL X-RAY ALPHA FIFE ZERO.\n- **Figures:** ZERO, ONE, TWO, TREE, FOUR, FIFE, SIX, SEVEN, EIGHT, NINER.\n- **ZIP+4:** `PHILADELPHIA PA 19034 DASH 1234` is read PHILADELPHIA I SPELL ... PENNSYLVANIA FIGURES ONE NINER ZERO TREE FOUR DASH I SPELL D A S H ONE TWO TREE FOUR, and the telephone after it gets FIGURES (TELEPHONE FIGURES only when there is no ZIP code).\n\nThe ICS 213 Send reads each field with its title (TO, FROM, SUBJECT, CHECK ...), since the ICS 213 is a form rather than a radiogram."
+]
+]
+],
+[
+"9. Passing traffic on a voice net",
+[
+[
+"Before the net",
+"A traffic net is run by a **net control station (NCS)**, who calls the net, takes check-ins and pairs stations to pass traffic. These steps follow the NTS net procedures (NTS Manual chapter 5) and the voice guide (MPG 2.04A and 4.04A). Listen to a net a few times before checking in: each net has its own habits.\n\n1. Have your radiograms saved on the RadioGram tab. Sort the RadioGrams list by **Due** to see the most urgent first (LATE and LOST before the rest).\n2. Note each message's destination (town) and precedence: that is what you list.\n3. Several messages with the same text? Put them in a book (section 10) so the shared parts are sent once.\n4. Have an empty RadioGram ready (New) for traffic you may receive."
+],
+[
+"Checking in and listing traffic",
+"When the NCS asks for check-ins, give your call, any assignment (for example liaison to a region net), and your traffic. On a busy net say only your call and WITH TRAFFIC, and list it when the NCS says PLEASE LIST.\n\n- No traffic: `W8XYZ NO TRAFFIC` (no OVER needed).\n- With traffic: `W8XYZ TRAFFIC COLUMBUS ONE.. DAYTON TWO OVER` (the destination first, then how many).\n- Precedence after the count, each listed separately; Routine is not said: `DAYTON ONE PRIORITY.. DAYTON TWO`.\n- Traffic for outside the net's area: `TRAFFIC THROUGH TWO`.\n- A book: `BOOK OF THREE` with each destination and count; books are listed last.\n- An emergency is declared to the net straight away, not listed as ordinary traffic.\n\nWait for the NCS to recognize you before listing, list everything at your first chance, and follow the NCS without discussion."
+],
+[
+"Passing the traffic",
+"The NCS pairs the receiving (RX) and sending (TX) stations, either on the net frequency or on another frequency:\n\n- **On the net frequency:** the station named first starts. The receiver says `W8RX READY TO COPY`, and the sender begins.\n- **Off frequency:** both answer in the order called, e.g. `W8RX GOING`, `W8TX GOING`. The **receiving station calls first**: it finds a clear spot near the given frequency, asks `IS THIS FREQUENCY IN USE?`, then calls `W8TX W8RX READY TO COPY`. The sender tunes to find it. After 30 seconds to a minute without contact, go back to the net and report `NO JOY`.\n\n**Sending (OpenRadioGram):** open the radiogram and click **Send** (or **Send Book by Voice** in the Book window). Choose the ending at the top: END NO MORE, END MORE or END ONE MORE. Read the lines in order; lines in [ ] are reminders, not spoken. Send at copy speed, pause after BREAK for fill requests, and say only what is on the sheet."
+],
+[
+"Receiving and fills",
+"**Receiving (OpenRadioGram):** copy straight onto a new RadioGram: the preamble boxes in order (the Now button is for your own times, not the sender's), the address, the text in the word blocks (Enter jumps to the signature), then the signature. Leave **Auto Check** unticked so you keep the check as sent; a different count shows on Save and is worth a fill request. A book goes into **RadioGram > Receive Book...**.\n\n**Asking for fills** once the sender stops: `WORD AFTER HARRY`, `WORD BEFORE OAK`, `TEXT?`, or `SAY AGAIN THE MESSAGE`; in a book add the message, e.g. `WORD AFTER HARRY IN NUMBER TWO`. You may ask before it starts: `REPEAT EACH GROUP TWICE READY TO COPY`.\n\n**Receipt:** when you have it all, say `ROGER` and your call, e.g. `ROGER W8RX`; the sender closes with its call. ROGER means received, not yes. Avoid \"QSL your number 207\" and similar."
+],
+[
+"Logging, returning and delivery",
+"1. **Log it at once:** on each radiogram fill in the station log. Sent: Sent to, Net, then **Now** for Time and Date (for a book use the **Sent** boxes in the Book window and its Save). Received: Rec'd from, Net and **Now**. Click Save; the row turns blue (sent) or green (received).\n2. **Back to the net:** report `W8RX BACK` (or `NO JOY` if you could not pass it). With more business: `W8RX BACK PLEASE ADD TRAFFIC ...`.\n3. **Be excused:** stay until the NCS excuses you; if you must leave early, say `REQUEST TO BE EXCUSED`. Give your full call when you leave.\n4. **Identify** every 10 minutes and at the end of each exchange, on the net or off frequency.\n5. **Deliver** received traffic for your area within the time limit of its precedence (the line under the station log and the Due column), by a method allowed for it. Fill in the **DLVD record** (Records...): who, when, Method and Confirmed by; Due then shows DLVD.\n6. **Service** what cannot be delivered, and the HXC / HXD reports, with **RadioGram > Service Message** (section 6), and relay traffic you cannot deliver to the next net."
+]
+]
+],
+[
+"10. Books",
+[
+[
+"What a book is",
+"A **book** is two or more radiograms that share parts, sent together so the shared parts go over the air only once (ARRL NTS MPG 2.3.4). The usual case is one text going to several addressees: the preamble, text and signature are sent once, then only each message's number and address.\n\n- **Fixed parts:** the same in every radiogram of the book, sent once after `BOOK OF` (number).\n- **Variable parts:** different from message to message, sent after each message's `NUMBER`. The message number is always variable.\n- **Booking is optional.** If the receiving station asks for singles, send each radiogram on its own as usual.\n\nEvery radiogram of a book stays an ordinary radiogram. It keeps its own station log, ORIG / DLVD records, Lock Record and delivery status, and Text, PDF, WinLink and Send by Voice still work on it one at a time. The book commands are on the **RadioGram** menu of the **RadioGram** tab: **Book...**, **Add to Book** and **Receive Book...**."
+],
+[
+"Make a new book (Add to Book)",
+"Use **Add to Book** when you are writing the same message to several people. Each new message starts as a copy of the last one with an empty address.\n\n1. On the RadioGram tab, fill in the first radiogram completely: preamble, address, text and signature.\n2. Click **Save**.\n3. Choose **RadioGram > Add to Book** (it asks to save first if needed). The radiogram is put in a new book (B1, B2 ...) and a new radiogram opens with the same preamble, text and signature, the next number of the book, and an empty To block, Op Note and station log.\n4. Fill in the address of the next addressee.\n5. Click **Save**. The new radiogram is now part of the book.\n6. Repeat steps 3 to 5 for each further addressee.\n\nExample: radiogram 207 is saved, then Add to Book opens 208, then 209. The list shows them as `B1 1/3`, `B1 2/3` and `B1 3/3`.\n\nYou may change anything in a new message before saving it, such as the signature or the time filed. Parts that differ are simply sent with that message instead of once for the whole book."
+],
+[
+"Make a book from saved radiograms",
+"Use the **Book** window when the radiograms are already saved, for example several messages you are relaying on the same net.\n\n1. In the RadioGrams list, click the first radiogram so it opens on the form.\n2. Choose **RadioGram > Book...**. The window shows \"This radiogram is not in a book\".\n3. Click **Start Book**.\n4. Click **Add Radiograms...**. A list of saved radiograms that are not in a book opens.\n5. Select the ones to add (Ctrl+click picks several, Shift+click picks a run) and click **Add**.\n\nThe Book window now lists every radiogram of the book in number order."
+],
+[
+"Check the book before sending",
+"The Book window works out by itself which parts are fixed and which vary, by comparing the saved radiograms (changes on the form count once you Save).\n\n- **Sent once (fixed):** each preamble item (precedence, HX, station of origin, check, place of origin, time filed, date) that is the same in all the messages, and the address, text or signature when they are the same in all of them.\n- **Sent with each message (variable):** the number, plus anything that differs.\n\nProblems are listed in red under the summary:\n\n| Warning | What to do |\n| Number used by more than one radiogram of the book | Give each message its own number, or remove the duplicate from the book |\n| The check does not match its text | Correct the check: each must match its own message as if sent alone |\n| A book needs two or more radiograms | Add another radiogram, or send it as a single |\n\nBook Text and Send Book by Voice ask before going ahead when there are warnings."
+],
+[
+"Send the book",
+"Open any radiogram of the book, choose **RadioGram > Book...**, then:\n\n- **Book Text:** the whole book as plain text, fixed parts first, then each message. Copy it for CW or written traffic.\n- **Send Book by Voice:** the words to say, in order. Pick the ending at the top (No more, More or One more). Lines in [ ] are reminders, not spoken.\n\nThe voice order follows MPG 2.3.4:\n\n1. `BOOK OF` and the count as a word, e.g. `BOOK OF THREE`.\n2. The fixed preamble items.\n3. The fixed address, the fixed text between two BREAKs, and the fixed signature, whichever are fixed.\n4. For each message: `BREAK`, a pause to listen for fills, `NUMBER` and its number, its variable preamble items, then its address, text and signature if they vary, separated by BREAK.\n5. `END BOOK NO MORE` (or `END BOOK MORE` / `END BOOK ONE MORE`).\n\nExample: three messages with the same text and signature and different addresses (shortened):\n\n```\nBOOK OF THREE\nROUTINE\nWHISKEY ONE ALPHA WHISKEY\nFOUR\n... place, time, date ...\nBREAK\nMEETING MOVED TO FRIDAY\nBREAK\nJOE I SPELL JULIETT OSCAR ECHO\nBREAK\nNUMBER TWO\nMARY JONES I SPELL ... (address)\nBREAK\nNUMBER TREE\nBILL SMITH I SPELL ... (address)\nBREAK\nNUMBER FOUR\nANN LEE I SPELL ... (address)\n\nEND BOOK NO MORE\n```\n\nA fill request names the message, e.g. \"say again address in number 3\"; one with no number means the fixed parts. After sending, fill in the **Sent (after the book is sent)** boxes at the bottom of the Book window: Sent to, Net, Time and Date (or **Now**), then click **Save**. They are put in the station log of every radiogram of the book (locked radiograms are left as they are; it asks before replacing a Sent to already filled in)."
+],
+[
+"Receive a book",
+"Use **RadioGram > Receive Book...** to copy a book another station sends you. Every box works as on the RadioGram tab: letters are capitalized and symbols become words as you type, Precedence and HX are checked, and dates, times, states and phone numbers are tidied when you leave a box. The texts are word blocks, and each Check has **Auto Check** and **ARL**. Save turns the book into separate radiograms, all in one new book.\n\n1. **Fixed parts:** copy what the sender gives once after `BOOK OF`: Precedence, HX code, Station of origin, Check, Place of origin, Time filed and Date (or Now), the message text in the word blocks, and the Signature and its Op Note. Leave a part blank when it comes with each message instead. The **Message text (fixed)** block is open while **Fixed Message** is ticked (step 3).\n2. **Station log:** enter Rec'd from and the Net, then click **Now** (or type the Time and Date). These go on every message.\n3. **Book of:** set the number of messages and click **Set**. There is one tab for each message; a tab shows its number once you type it. **Fixed Message** (under ARL in the Fixed parts) starts ticked: every message has the fixed text and signature, Message text (fixed) is open, and the messages' own text and signature boxes are hidden. Untick it when each message has a text of its own: Message text (fixed) closes, and each tab opens word blocks and a Signature box below its Op Note.\n4. In each message's tab copy what is sent after its `NUMBER`: the Number, any Check, the To address and the Op Note. With Fixed Message unticked, also copy its text and signature.\n5. Click **Save**.\n\nAuto Check and ARL work as on the RadioGram tab: with Auto Check ticked the Check follows the number of groups in that text, and the word ARL in the text ticks ARL so the Check becomes ARL n. To copy the check exactly as sent, leave Auto Check unticked. **Exception** under the fixed text lifts the 25-word limit (as does EMERGENCY precedence).\n\n| In a message | Saved as |\n| Fixed Message ticked | The fixed text and the fixed signature |\n| Fixed Message unticked, Signature left blank | The fixed signature (each message needs a text of its own) |\n| Check | The fixed check; with no fixed check, counted from that message's text (ARL n when the text has ARL) |\n\nEach message needs a Number, a To name and a text (its own or the fixed one); an empty tab is left out. The same warnings as the Book window appear before saving. The new radiograms start with My Station in the \"received at\" block, and the first one opens on the form."
+],
+[
+"Manage books",
+"The Book window's buttons change only which book a radiogram belongs to; they never delete a radiogram.\n\n| Button | What it does |\n| Start Book | Puts the radiogram on the form in a new book |\n| Add to Book | Saves if needed, then opens the next message of the book with an empty address |\n| Add Radiograms... | Adds saved radiograms that are not in a book yet |\n| Remove from Book | Takes the selected radiogram out of the book |\n| Open | Opens the selected radiogram on the form (or double-click it) |\n| Book Text | The whole book as plain text |\n| Send Book by Voice | The words to send the book by voice |\n| Unbook All | Takes every radiogram out of the book |\n\n- The **Book** column of the RadioGrams list shows each radiogram's book and place, e.g. `B3 2/3`; click its title to sort by book.\n- A radiogram is in one book at a time. To move it, remove it from its book, then add it to the other one.\n- Editing and saving a radiogram keeps it in its book. Duplicate makes a copy that is in no book.\n- A locked radiogram can still be added to or removed from a book.\n- Deleting a radiogram takes it out of its book; the rest of the book stays.\n- Books whose shared text has blanks filled in differently for each message (MPG 2.3.4, Examples 4 and 5) are not supported yet."
+]
+]
+],
+[
+"11. The ICS 213 tab",
+[
+[
+"The ICS 213 form",
+"The ICS 213 tab holds the ICS General Message used by incident command. It works like the RadioGram: capitals, word blocks, a 25-word limit and an automatic check. Hover over any block title (Message, Approved by, Reply ...) to see the official ICS 213 instructions for it.\n\n1. **Preamble:** Incident name (optional), Number (letters and figures allowed), Precedence (typed as on the RadioGram, TEST included; there is no list), the Message's Check, To and From (name and position), Subject, Time (24-hour, e.g. `1345`) and Date (mm/dd, e.g. `12/02`; type `12/02/2025` for another year). The box shows month and day only; the year is kept (this year unless you type one) and shown when you hover over the box. **Now** after Date fills both with the time now, e.g. `1420Z` and `12/03`, or local time `0920L` (Options).\n2. **Message:** typed one word per block, with the same symbol rules as the ARRL text. Tick Exception under the Message to allow more than 25 words.\n3. **Approved by:** Name, Signature and Position / Title of the person approving it. Tick **Msg Sent** once it has gone; the row turns from green to blue on the list (red while the message is locked).\n4. **Reply:** the recipient's reply, in its own word blocks with its own Check and Exception box.\n5. **Replied by:** Name, Position / Title, Signature, then Time (24-hour, e.g. `1400`) and Date (mm/dd, e.g. `12/02`, year kept as in the preamble) in two boxes; **Now** fills both, e.g. `1420Z` and `12/03`.\n\nIn the single-line boxes (Subject, To, From and so on) symbols are spelled out as in the message text; the Number, Check, Date and Time boxes keep `/` and `:` so dates and times stay readable."
+],
+[
+"Saving and outputs",
+"**Save** needs a number, a valid precedence, a To name and some Message text. **Duplicate** copies the message without its number, Msg Sent tick and reply, ready for a similar message.\n\n**Lock Record** (top right of the Preamble) works as on the RadioGram: the message is saved first if needed, then nothing can be changed or deleted until it is unticked (which asks first). The Now buttons, Msg Sent, Auto Check and Exception are off while it is locked.\n\nText, PDF (laid out like the ICS 213 form) and Send work as on the RadioGram; Send reads each part with its title (TO, FROM, SUBJECT ...) using the same voice rules.\n\n**WinLink** writes the message in the Radio Relay International Radiogram-ICS213 layout: the preamble with HXI (station and place of origin from My Station), TO and the addressee with position, FM and the sender with position, the subject with the time, BT, the text, BT, AR. The Approved by and Reply parts are not part of that layout."
+],
+[
+"ICS 213 Radiogram tab (HXI)",
+"The **ICS 213 Radiogram** tab (or RadioGram > ICS 213 Radiogram (HXI) on the ICS 213 tab) shows the ICS 213 that is open encoded as an NTS radiogram, following the NTS 2.0 form encoding rules. Pick another message in the ICS 213 list on the right to encode it instead.\n\n- The preamble gets **HXI** (\"Please deliver as a radiogram-ICS-213 message\"), the station and place of origin from My Station, and the time and date now (UTC).\n- The text starts with the form reference (year, month, day and time of the message, e.g. `202612030920L`), then each filled-in field with its number: `1` incident name, `2` to (only when a position is given), `3` from (only with a position), `4` subject, `5` date, `6` time, `7` message, `8` approved by (`SAME` when it is the sender). Blank fields are left out.\n- The addressee is the To name and the signature the From name. The check counts every group of the text; Exception is ticked when it is over 25.\n\nThe tab shows the encoded text (one field per line, as sent digitally) with **Copy**, and **Open as a new radiogram on the RadioGram** starts it there, unsaved, to check and save. By voice, say NEXT FIELD after each field; on CW send AA between fields."
+]
+]
+],
+[
+"12. Options",
+[
+[
+"Options menu",
+"| Options menu | What it does |\n| Now button: UTC time | Now fills Time filed in UTC, e.g. `1349Z` (the usual choice on radiograms) |\n| Now button: local time | Now fills Time filed in local time marked L, e.g. `0849L`, and the local date |\n| Time Zone | The zone for local time (the clock shows its name, e.g. EST; Time filed just gets L): your computer's own zone (the default), UTC, or a North American zone. Zones with daylight time switch automatically (second Sunday in March to first Sunday in November) |\n| My Station... | Fill in or change your station for the \"received at\" box. **Save and fill this radiogram** also puts it on the radiogram that is open |\n| Auto Backup... | Copy the data file by itself when the program opens, closes, or both, to a backup folder of its own. See Auto Backup below |\n\nYour choices are remembered for next time."
+],
+[
+"Auto Backup",
+"**Options > Auto Backup...** makes a copy of your data file without being asked:\n\n1. Tick **Back up when the program opens**, **Back up when the program closes**, or both.\n2. Choose a **Backup folder** with Browse... It is kept apart from the data file's own folder: best on another drive or a USB stick. (The program warns you if you pick the data file's folder.)\n3. Set **Copies to keep** (10 to start with). Once there are more, the oldest auto backups of this data file are removed. Your own Backups (Files > Backup) are never touched.\n4. Click **Save**, or **Back up now** to save the settings and make a copy straight away.\n\nCopies are named after the data file, the date and time, and when they were made, e.g. `arrl_radiograms_auto_20261202_220015_close.db`. To use one, copy it somewhere safe and open it with Files > Open Database...\n\nIf a backup cannot be made (for example the USB stick is not plugged in), the program tells you; on closing it asks whether to close anyway."
+]
+]
+],
+[
+"13. Notes, data files and backup",
+[
+[
+"Notes tab",
+"Free-form notes, typed as you like (no forced capitals). The title is optional; if you leave it empty, the start of the note is used. Save keeps the note; click it in the list to bring it back. Text, PDF, WinLink and Export .txt work on notes too; Send does not.\n\n**Text size** (beside the title) makes the note's text larger or smaller for easier reading: pick 8 to 24. It changes only how the note looks on the screen (not the saved note or its PDF) and is remembered for next time.\n\n**Lock Record** (right of the title) protects a finished note: it is saved first if needed, then the title and text can be read and copied but not changed, and Delete is refused, until it is unticked (which asks first)."
+],
+[
+"Your data file",
+"Radiograms, ICS 213 messages and notes are all kept in one data file (`arrl_radiograms.db` to start with). Everything in it is saved the moment you click Save. The Files menu manages it:\n\n| Files menu | What it does |\n| Open Database... | Switch to another data file. Only radiogram data files are accepted |\n| New Database... | Start an empty data file under a name you choose. An existing file is never overwritten |\n| File Location | Move to another folder: your data is copied there (or a data file already there is used, if you say so). The old file is left in place |\n| Backup | Save a complete copy of the data file wherever you choose, e.g. a USB stick. The folder is remembered for next time |\n| Import | Add RadioGrams, ICS 213 Messages or Notes from another data file (see Import and Export) |\n| Export | Save RadioGrams, ICS 213 Messages or Notes to a file of their own (see Import and Export) |\n\nEach command asks first about unsaved work on any tab. The program remembers which data file you use, your station for the received-at box, your Options choices and your backup folder, in a small settings file in your home folder."
+],
+[
+"Import and Export",
+"**Files > Export** and **Files > Import** each have three commands, **RadioGrams...**, **ICS 213 Messages...** and **Notes...**, so each kind is moved on its own.\n\n**Export** saves the chosen kind to a new data file (`.db`) of its own, e.g. `RadioGrams export 2026-12-06.db`, to pass to another station or keep apart. First choose which ones:\n\n- **All:** every one.\n- **By date:** only those whose date is from the **From** date to the **To** date (both included; click the arrow for a calendar). Choose the date to go by: for RadioGrams **Preamble Date** (the start), **Station Log Rec'd Date** or **Sent to Date**; for ICS 213 messages **Preamble Date** (the start) or **Replied by Date**; Notes go by the date each was saved. From starts at the oldest date of the kind chosen and To at today. Items without that date are left out.\n\nThen click **Export...** and choose where to save the file; the folder is remembered. A message says how many were exported.\n\n**Import** adds the chosen kind from another data file: an export, a Backup or an older data file. Only items not already here are added; exact copies are skipped, and a message says how many were added and skipped. The other file is only read, never changed. Imported radiograms that belong to a book get new book numbers, so they never mix with your own books.\n\nAn exported file is also a data file: Files > Open Database... can open it, with only that kind in it."
+],
+[
+"Older data files and backups",
+"If you open a data file made by an older version of the program, it is updated automatically. A copy of the file as it was is kept first, named like `arrl_radiograms.db.before_crc.bak`, and a message tells you where.\n\n**Tip:** make a Backup before an exercise or a net session, and keep the PDFs folder (next to the data file) with it."
+]
+]
+],
+[
+"14. Quick reference",
+[
+[
+"Keys",
+"- Ctrl+N New\n- Ctrl+S Save\n- Ctrl+C Clear (copies instead when text is selected; on the Notes tab it only copies)\n- Enter in the message text jumps to the signature (also in Receive Book)\n- Tab moves only between boxes, word blocks and check boxes: it never stops on a button\n- Esc closes a pop-up window"
+],
+[
+"HX handling codes",
+"NTS list revised November 16, 2025; the number follows the code with no space (MPG 1.1.3).\n\n| Code | Meaning |\n| HXA | Delivery by email and/or text message preferred |\n| HXB24 | Cancel if not delivered within 24 hours of filing; service the originating station |\n| HXC | Delivering station reports date and time of delivery to the originating station |\n| HXD | Every station reports who it received it from and relayed it to (or how delivered), with dates and times; avoid in disasters |\n| HXE | Delivering station gets a reply from the addressee and originates a message back |\n| HXF25 | Hold delivery until the 25th |\n| HXG | If postage or other expense is involved, may cancel and service the originating station |\n| HXI | Please deliver as a radiogram-ICS-213 message |\n| HXR | Confirm the addressee has read the message and reply to the originator (Emergency, Priority, Certified only) |\n| HXT12 | Special traffic test message, ID 12 |"
+],
+[
+"Voice prowords",
+"Said, never written or counted:\n\n| Proword | Use |\n| NUMBER | Starts copy: everything after it is written down |\n| BREAK | After the address (pause for fills) and after the text (no pause) |\n| END NO MORE / END MORE / END ONE MORE | Ends the message and says whether more traffic follows |\n| BOOK OF (#) ... END BOOK | Starts and ends a book of messages |\n| I SPELL | Spell the group just said, then go on |\n| I SAY AGAIN | Repeat a group for clarity, or go back to the last good group after an error |\n| ROGER | Received and understood (not yes) |\n| OVER | Your turn to transmit |"
+],
+[
+"Introducers",
+"Said before a group; letters always phonetic:\n\n- FIGURE / FIGURES: `62` = FIGURES SIX TWO\n- TELEPHONE FIGURES: a phone number with no ZIP before it\n- INITIAL: `R` = INITIAL ROMEO; `X` = INITIAL X-RAY\n- INITIALS: `AM` = INITIALS ALPHA MIKE\n- MIXED GROUP: `MS/4`\n- MIXED GROUP FIGURE(S): `2A`, `146R67`\n- AMATEUR CALL: `W3BOB` (not in the preamble)"
+],
+[
+"Symbol words and figures",
+"**Symbol words in the text:** X (period), R (decimal point), QUERY, COMMA, DASH, COLON, UNDERSCORE, TILDE, PLUSSIGN, OPENPAREN, CLOSEPAREN, PERCENTSIGN, EXCLAMATION, APOSTROPHE, QUOTE, ATSIGN; DOT, SLASH, BACKSLASH and POUNDSIGN in email and web addresses.\n\n**Figures on voice** (MPG 2.1.1): ZERO, ONE, TWO, TREE, FOUR, FIFE, SIX, SEVEN, EIGHT, NINER.\n\n**Also in the program:** Help > ProWords (emergency-communication prowords) and Help > ARL Numbered Texts (all 99 numbers with a search box, from ARL Numbered Radiogram Texts v3.0 of October 7, 2025; the HXD relay report moved from ARL 41 to ARL 94, and ARL 41 in older radiograms is still read)."
+],
+[
+"Sources",
+"- NTS Methods and Practices Guidelines (ARRL PSCM Appendix B): chapter 1, The ARRL Message Format (MPG104A); chapter 2, Sending Messages on Voice (MPG204A), including books (2.3.4) and station operations (2.5); chapter 4, Net Operations (MPG404A).\n- ARRL NTS Manual, chapter 5, NTS Standard Net Procedures.\n- NTS 2.0 (ARRL and Radio Relay International): Traffic Delivery Standard (July 1, 2025), HX handling codes (November 16, 2025), ARL Numbered Radiogram Texts v3.0 (October 7, 2025), and the Certified precedence."
+]
+]
+],
+[
+"About",
+[
+[
+"Credits",
+"**OpenRadioGram**\n\nThis is a work in progress. If you have any ideas please email David, AD8MP; the email address can be found on QRZ.com.\n\nCreated by David M Peterson (AD8MP) with assistance from Claude."
+]
+]
+]
+],
+"PROWORDS_TITLE": "Prowords for Sending Radiograms by Voice",
+"PROWORDS": [
+[
+"NUMBER",
+"Tells the receiving station to copy everything after hearing the word “Number”.",
+[]
+],
+[
+"BREAK",
+"Follows the address to show the beginning of the text, and again at the end of the text before the signature. Also used to separate the parts of booked messages.",
+[]
+],
+[
+"END",
+"Shows the end of the message. It is followed by:",
+[
+"END NO MORE – no more messages for you",
+"END MORE – more messages follow",
+"END # MORE – the number of messages to follow"
+]
+],
+[
+"BOOK OF #",
+"Begins the transmission of a book of messages. Say “BOOK OF (#)”, then send the fixed parts of the message. The words that end the book are “END BOOK”. The # is the number of messages in the book, spoken as words without the “figures” introducer.",
+[]
+],
+[
+"I SPELL",
+"Shows that you are going back to spell the group just voiced. Used with ONE GROUP AT A TIME, and said IMMEDIATELY after voicing the group, followed by either phonetic or letter spelling of the group.",
+[]
+],
+[
+"I SAY AGAIN",
+"Used two ways:",
+[
+"To repeat a group or phrase for clarity: “WHISKER.. I say again.. WHISKER”.",
+"To correct an error: stop, say “I say again”, go back to the last group (or proword) sent correctly, and continue, starting with that correct group or proword."
+]
+],
+[
+"AFFIRMATIVE",
+"Yes.",
+[]
+],
+[
+"NEGATIVE",
+"No.",
+[]
+],
+[
+"ROGER",
+"Received and understood. Does NOT mean yes, confirm or affirmative! Always used at the end of a message to acknowledge 100% receipt of the message.",
+[]
+],
+[
+"INITIAL",
+"Introduces a single-letter initial, as in a proper name. Phonetic pronunciation is mandatory.",
+[
+"John R Smith: “JOHN.. initial ROMEO.. SMITH”"
+]
+],
+[
+"INITIALS or LETTER GROUP",
+"Introduces a group of 2 or more letters, as in an abbreviation or an unpronounceable group. Phonetics are mandatory.",
+[
+"AM: “initials ALPHA MIKE”"
+]
+],
+[
+"FIGURE(S)",
+"Introduces a group of one or more numbers. Say “figure(s)”, then voice the numbers one digit at a time, group pause, and go on to the next group.",
+[
+"2: “figure TWO”",
+"62: “figures SIX TWO”"
+]
+],
+[
+"MIXED GROUP",
+"Introduces a group that mixes 2 or more of the 3 kinds of characters allowed in a group (letters, figures and slashes /) and does not begin with a figure. Do NOT introduce characters separately within the mixed group: that would mean a separate group to copy.",
+[
+"R2, A3J, A/X, B/3, MS/4, W4XYZ/3, W3XYZ/EPA/EANTX"
+]
+],
+[
+"MIXED GROUP FIGURE(S)",
+"Introduces a mixed group, as above, when the first character is a figure (or figures).",
+[
+"2A: “mixed group figure TWO ALPHA”"
+]
+],
+[
+"AMATEUR CALL",
+"Introduces an amateur call sign in the Address, Text or Signature (but not in the Preamble). Phonetics are mandatory for the letters.",
+[
+"KO0O: “amateur call KILO OSCAR ZERO OSCAR”"
+]
+]
+],
+"_ICS_FROM_TO": "For all individuals, use at least the first initial and last name. For Unified Command, include agency names.",
+"ICS_HELP": {
+"__dict__": [
+[
+"incident_name",
+"1  Incident Name (Optional)\n\nEnter the name assigned to the incident. This block is optional."
+],
+[
+"to",
+"2  To (Name and Position)\n\nEnter the name and position the General Message is intended for. For all individuals, use at least the first initial and last name. For Unified Command, include agency names."
+],
+[
+"from",
+"3  From (Name and Position)\n\nEnter the name and position of the individual sending the General Message. For all individuals, use at least the first initial and last name. For Unified Command, include agency names."
+],
+[
+"subject",
+"4  Subject\n\nEnter the subject of the message."
+],
+[
+"date",
+"5  Date\n\nEnter the date (mm/dd/yyyy) of the message."
+],
+[
+"time",
+"6  Time\n\nEnter the time (using the 24-hour clock) of the message."
+],
+[
+"message",
+"7  Message\n\nEnter the content of the message. Try to be as concise as possible."
+],
+[
+"approved",
+"8  Approved by\n  • Name\n  • Signature\n  • Position/Title\n\nEnter the name, signature, and ICS position/title of the person approving the message."
+],
+[
+"reply",
+"9  Reply\n\nThe intended recipient will enter a reply to the message and return it to the originator."
+],
+[
+"replied",
+"10  Replied by\n  • Name\n  • Position/Title\n  • Signature\n  • Date/Time\n\nEnter the name, ICS position/title, and signature of the person replying to the message. Enter date (month/day/year) and time prepared (24-hour clock)."
+]
+]
+},
+"ICS_FIELD_HELP": {
+"__dict__": [
+[
+"incident_name",
+"incident_name"
+],
+[
+"to_name",
+"to"
+],
+[
+"to_position",
+"to"
+],
+[
+"from_name",
+"from"
+],
+[
+"from_position",
+"from"
+],
+[
+"subject",
+"subject"
+],
+[
+"date_filed",
+"date"
+],
+[
+"time_filed",
+"time"
+],
+[
+"approved_name",
+"approved"
+],
+[
+"approved_sig",
+"approved"
+],
+[
+"approved_position",
+"approved"
+],
+[
+"replied_name",
+"replied"
+],
+[
+"replied_position",
+"replied"
+],
+[
+"replied_sig",
+"replied"
+],
+[
+"replied_dt",
+"replied"
+],
+[
+"replied_date",
+"replied"
+],
+[
+"replied_time",
+"replied"
+]
+]
+},
+"ICS_LIST_COLUMNS": [
+[
+"num",
+"No.",
+45,
+"number"
+],
+[
+"date",
+"Date",
+65,
+"date_filed"
+],
+[
+"time",
+"Time",
+50,
+"time_filed"
+],
+[
+"prec",
+"Prec",
+50,
+"precedence"
+],
+[
+"to",
+"To",
+100,
+"to_name"
+],
+[
+"from",
+"From",
+100,
+"from_name"
+],
+[
+"subject",
+"Subject",
+110,
+"subject"
+]
+],
+"NOTE_LIST_COLUMNS": [
+[
+"title",
+"Title",
+150,
+"title"
+],
+[
+"updated",
+"Saved",
+110,
+"updated"
+],
+[
+"note",
+"Note",
+235,
+"body"
+]
+],
+"TABS": [
+[
+"RadioGram",
+"arrl",
+"arrl",
+"#ffa500",
+"#ffdca3"
+],
+[
+"Service Message",
+"service",
+"arrl",
+"#ff8c69",
+"#ffd5c7"
+],
+[
+"ICS 213",
+"ics",
+"ics",
+"#add8e6",
+"#dcedf3"
+],
+[
+"ICS 213 Radiogram",
+"hxi",
+"ics",
+"#7fb8d8",
+"#cfe5f1"
+],
+[
+"Notes",
+"notes",
+"notes",
+"#ffe066",
+"#fff3bd"
+]
+],
+"SPLASH_IMAGE": "ORGLarge.png",
+"SPLASH_MS": 5000
+}

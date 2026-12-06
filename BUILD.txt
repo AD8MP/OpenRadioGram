@@ -1,0 +1,18 @@
+OpenRadioGram 1.51 - C++ / Qt 6 edition
+=======================================
+A port of openradiogram.py (Python / Tkinter) to C++17 with Qt 6 Widgets. Same features,
+same data file (arrl_radiograms.db, SQLite) and same settings file
+(~/.open_radio_gram_editor.json), so the Python and C++ programs can be used on the same data.
+
+Build (any platform with Qt 6.4+ and CMake 3.19+):
+  cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+  cmake --build build
+
+The Windows OpenRadioGram.exe was cross-built with MinGW-w64 against a static Qt 6.4.2, so it
+is one file with no DLLs to install.
+
+Splash picture: resources/ORGLarge.png is built in (python3 tools/embed.py
+resources/ORGLarge.png src/splash_data.cpp SPLASH_PNG). Icon: resources/AD8MPSmall.ico.
+Constant tables (help text, ARL texts, HX codes...) come from consts.json, embedded as
+src/consts_data.cpp.
+tests/: compares the C++ rules, text formats, PDFs and database against the Python program.

@@ -35,20 +35,29 @@ QString hex8(qint64 v) { return QString::number(v, 16).toUpper().rightJustified(
 
 QStringList tabRow(int i) { return consts::toStrList(consts::get("TABS").toArray()[i]); }
 int tabCount() { return consts::get("TABS").toArray().size(); }
-// Colours for the dark themes. "Blue night" and "Blue day" follow the navy / amber / sky-blue
-// look of David's ray-tracer screen; plain "Dark" keeps the grey palette from consts.json.
-QMap<QString, QString> blue_colours(bool night) {
-    if (night)
-        return {{"bg", "#0b1220"},     {"fg", "#d6deeb"},     {"field", "#111a2e"},  {"button", "#1e2a44"},
-                {"active", "#2a3a5c"}, {"select", "#2f6fc0"}, {"border", "#2a3a5c"}, {"dim", "#8a9bb8"},
-                {"accent", "#f0a030"}, {"sky", "#4da3ff"}, {"edge", "#3d5a88"}};
-    return {{"bg", "#eaf0f8"},     {"fg", "#14203a"},     {"field", "#ffffff"},  {"button", "#d3dff0"},
-            {"active", "#c0d2ec"}, {"select", "#2f7fd8"}, {"border", "#9fb3d1"}, {"dim", "#5a6b88"},
-            {"accent", "#b0600a"}, {"sky", "#2f7fd8"}, {"edge", "#8ea6c8"}};
+// Colours for the coloured themes. Each family has a night (dark) and a day (light) look in the
+// style of David's ray-tracer screen: deep background, rounded buttons, amber section titles.
+QMap<QString, QString> theme_colours(const QString &theme) {
+    static const QMap<QString, QStringList> T{
+        // bg, fg, field, button, active, select, border, dim, accent, sky (checks), edge (box borders)
+        {"blue_night", {"#0b1220", "#d6deeb", "#111a2e", "#1e2a44", "#2a3a5c", "#2f6fc0", "#2a3a5c", "#8a9bb8", "#f0a030", "#4da3ff", "#3d5a88"}},
+        {"blue_day", {"#eaf0f8", "#14203a", "#ffffff", "#d3dff0", "#c0d2ec", "#2f7fd8", "#9fb3d1", "#5a6b88", "#b0600a", "#2f7fd8", "#8ea6c8"}},
+        {"red_night", {"#1a0b0e", "#eed8db", "#261218", "#3d1c24", "#55283a", "#b83a4a", "#5a2a34", "#b8939a", "#f0a030", "#ff6b7a", "#7a3a48"}},
+        {"red_day", {"#f8ecee", "#2a1015", "#ffffff", "#f0d3d8", "#e8bfc6", "#c0394b", "#d19aa4", "#7a5a60", "#b0600a", "#c0394b", "#c48a95"}},
+        {"purple_night", {"#140d1f", "#e3dbf0", "#1e1530", "#2e2148", "#3e2d62", "#7a4fd0", "#43316a", "#a596c0", "#f0a030", "#b48cff", "#5d4590"}},
+        {"purple_day", {"#f1ecf8", "#1f1433", "#ffffff", "#ddd0f0", "#cdbbe8", "#7a4fd0", "#b39fd6", "#6a5a88", "#b0600a", "#7a4fd0", "#a690cc"}},
+        {"green_night", {"#0b1a12", "#d8ebdf", "#12261b", "#1d3a2a", "#285038", "#2f8f5a", "#2c5640", "#8fb39d", "#f0a030", "#5fd08a", "#3d7556"}},
+        {"green_day", {"#ebf5ef", "#102a1c", "#ffffff", "#cfe8d9", "#b9dcc6", "#2f8f5a", "#95c4a8", "#557a64", "#b0600a", "#2f8f5a", "#86b89a"}},
+    };
+    static const QStringList keys{"bg", "fg", "field", "button", "active", "select", "border", "dim", "accent", "sky", "edge"};
+    QStringList v = T.value(theme, T["blue_night"]);
+    QMap<QString, QString> c;
+    for (int i = 0; i < keys.size(); ++i) c[keys[i]] = v[i];
+    return c;
 }
 const Var *theme_var = nullptr;
 QString dark(const char *k) {
-    if (theme_var && theme_var->get() == "blue_night") return blue_colours(true).value(k);
+    if (theme_var && theme_var->get().endsWith("_night")) return theme_colours(theme_var->get()).value(k);
     return consts::strMap("DARK").value(k);
 }
 } // namespace
@@ -256,7 +265,7 @@ void RadiogramApp::build_menu() {
     add_group("PDF files", &opt_font_pdf, QString(), false);
     QMenu *theme = view->addMenu("Theme");
     auto *theme_grp = new QActionGroup(theme);
-    for (const auto &[label, value] : QList<QPair<QString, QString>>{{"Light", "light"}, {"Dark", "dark"}, {"Blue night", "blue_night"}, {"Blue day", "blue_day"}}) {
+    for (const auto &[label, value] : QList<QPair<QString, QString>>{{"Light", "light"}, {"Dark", "dark"}, {"Blue night", "blue_night"}, {"Blue day", "blue_day"}, {"Red night", "red_night"}, {"Red day", "red_day"}, {"Purple night", "purple_night"}, {"Purple day", "purple_day"}, {"Green night", "green_night"}, {"Green day", "green_day"}}) {
         QAction *a = theme->addAction(label);
         a->setCheckable(true);
         a->setActionGroup(theme_grp);
@@ -265,7 +274,7 @@ void RadiogramApp::build_menu() {
         QObject::connect(a, &QAction::triggered, this, [this, val]() {
             opt_theme.set(val);
             theme_changed();
-        });
+        });        if (val == "dark" || (val.endsWith("_day") && val != "green_day")) theme->addSeparator();
     }
 
     radiogram_menu = bar->addMenu("RadioGram");
@@ -1035,7 +1044,7 @@ void RadiogramApp::apply_theme() {
     if (t == "dark" || blue()) {
         QApplication::setStyle(QStyleFactory::create("Fusion"));
         QMap<QString, QString> c;
-        if (blue()) c = blue_colours(t == "blue_night");
+        if (blue()) c = theme_colours(t);
         else
             for (const char *k : {"bg", "fg", "field", "button", "active", "select", "border", "dim"}) c[k] = ::dark(k);
         QPalette p;

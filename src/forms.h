@@ -196,6 +196,14 @@ private:
     QPair<QString, QString> note() const;
     QString file_stem(const QString &title) const;
     void text_size_changed();
+    // editing (the note is plain text: lists and indents are characters in it)
+    int tab_width = 4;
+    void apply_tab_width();
+    QString out_body() const;                       // tabs expanded, for the outputs
+    bool editable() const;
+    void toggle_list(bool numbered);
+    void indent_lines(bool in);
+    bool enter_in_list();
     Var title_var, lock_store, size_var;
     QLineEdit *e_title = nullptr;
     QPlainTextEdit *t_body = nullptr;

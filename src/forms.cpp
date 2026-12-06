@@ -6,7 +6,14 @@
 #include <QClipboard>
 #include <QHeaderView>
 #include <QPainter>
+#include <QPushButton>
 #include <QScrollBar>
+#include <QSpinBox>
+#include <QTextBlock>
+#include <QTextCursor>
+#include <QTextDocument>
+#include <QJsonObject>
+#include <QRegularExpression>
 #include <algorithm>
 
 using namespace py;
@@ -943,13 +950,63 @@ void ICS213Panel::pdf() {
 // ================================================================ Notes
 QString stamp_iso(const QString &iso) { return QString(iso).replace("T", " ").left(16); }
 
+// ---------------------------------------------------------------- note text: lists and indents
+// a list mark at the start of a line (after its indent): a bullet, a dash or star, or 1. / 1)
+static const QRegularExpression NOTE_MARK(R"(^([ \t]*)(•|-|\*|(\d{1,3})([.)]))[ \t]+)");
+
+static QString expand_tabs(const QString &line, int width) {
+    QString out;
+    for (QChar c : line) {
+        if (c == '\t') {
+            int n = width - (out.size() % width);
+            out += QString(n, ' ');
+        } else {
+            out += c;
+        }
+    }
+    return out;
+}
+
+// wrap one line of a note, keeping its indent; a list item's later lines line up under its text
+static QStringList note_wrap(const QString &line, double width, const std::function<double(const QString &)> &w) {
+    int lead = 0;
+    while (lead < line.size() && line[lead] == ' ') ++lead;
+    QString first = line.left(lead), rest = line.mid(lead);
+    QString hang = first;
+    auto m = QRegularExpression(R"(^(•|-|\*|\d{1,3}[.)])( +))").match(rest);
+    if (m.hasMatch()) {
+        first += m.captured(0);
+        hang += QString(m.capturedLength(0), ' ');
+        rest = rest.mid(m.capturedLength(0));
+    }
+    QStringList words = rest.split(' ', Qt::SkipEmptyParts);
+    QStringList out;
+    QString cur = first;
+    bool empty = true;
+    for (const auto &word : words) {
+        QString trial = empty ? cur + word : cur + " " + word;
+        if (!empty && w(trial) > width) {
+            out << cur;
+            cur = hang + word;
+        } else {
+            cur = trial;
+        }
+        empty = false;
+    }
+    out << (empty ? first.trimmed().isEmpty() ? QString() : first : cur);
+    return out;
+}
+
 FormPDF build_note_pdf(const Rec &rec) {
     FormPDF pdf;
     pdf.footer = APP_TITLE;
     pdf.title("NOTE", "");
     pdf.cell_row({{400, "TITLE", {rec.value("title")}}, {140, "SAVED", {rec.value("saved")}}});
     pdf.strip("TEXT");
-    for (const auto &line : FormPDF::wrap(rec.value("body"), 526, 10.5, 1)) {
+    QStringList lines;
+    for (const auto &para : splitlines(rec.value("body")))
+        lines += note_wrap(para, 526, [](const QString &s) { return text_width(s, 10.5, 1); });
+    for (const auto &line : lines) {
         pdf.ensure(14);
         pdf.text(FormPDF::LEFT + 4, pdf.y + 11, line, 10.5, 1);
         pdf.y += 14;
@@ -1005,6 +1062,54 @@ NotesPanel::NotesPanel(RadiogramApp *a, QWidget *tab) {
     box->addWidget(dimLabel("Optional. If it is left empty, the start of the note is used as its title."));
     QBoxLayout *nl;
     lay->addWidget(group("Note", &nl), 1);
+    // editing buttons: lists, indents, tab spacing, undo
+    auto *tools = hrow(nl);
+    auto tool = [this, tools](const QString &label, const QString &tiptext, std::function<void()> fn) {
+        auto *b = new QPushButton(label);
+        b->setFocusPolicy(Qt::NoFocus);
+        QObject::connect(b, &QPushButton::clicked, b, [this, fn]() {
+            if (editable()) fn();
+            t_body->setFocus();
+        });
+        tip(b, tiptext);
+        tools->addWidget(b);
+        lock_buttons << b;
+        return b;
+    };
+    tool("• Bullets", "Start or end a bulleted list on the line, or on every line selected (Ctrl+Shift+8). Enter "
+                      "starts the next bullet; Enter on an empty bullet ends the list.",
+         [this]() { toggle_list(false); });
+    tool("1. Numbers", "Start or end a numbered list on the line, or on every line selected (Ctrl+Shift+7). Enter "
+                       "starts the next number; Enter on an empty number ends the list.",
+         [this]() { toggle_list(true); });
+    tool("Indent", "Move the line, or every line selected, one tab to the right (Tab with lines selected, or "
+                   "Ctrl+])",
+         [this]() { indent_lines(true); });
+    tool("Outdent", "Move the line, or every line selected, one tab to the left (Shift+Tab, or Ctrl+[)",
+         [this]() { indent_lines(false); });
+    tools->addSpacing(12);
+    tools->addWidget(new QLabel("Tab spacing"));
+    auto *tabs = new QSpinBox;
+    tabs->setRange(1, 16);
+    tabs->setSuffix(" characters");
+    tabs->setFocusPolicy(Qt::ClickFocus);
+    QJsonValue tw = load_config().value("notes_tab_width");
+    if (tw.isDouble()) tab_width = std::min(16, std::max(1, tw.toInt()));
+    tabs->setValue(tab_width);
+    tip(tabs, "How far a Tab (and Indent) moves the text, in characters. Also used in the PDF, text and WinLink of "
+              "the note. Remembered for next time.");
+    QObject::connect(tabs, &QSpinBox::valueChanged, tabs, [this](int n) {
+        tab_width = n;
+        apply_tab_width();
+        QJsonObject cfg = load_config();
+        cfg["notes_tab_width"] = n;
+        save_config(cfg);
+    });
+    tools->addWidget(tabs);
+    tools->addSpacing(12);
+    tool("Undo", "Undo the last change (Ctrl+Z)", [this]() { t_body->undo(); });
+    tool("Redo", "Redo what was undone (Ctrl+Y)", [this]() { t_body->redo(); });
+    tools->addStretch(1);
     t_body = new QPlainTextEdit;
     t_body->setFont(note_font);
     t_body->setLineWrapMode(QPlainTextEdit::WidgetWidth);
@@ -1013,6 +1118,30 @@ NotesPanel::NotesPanel(RadiogramApp *a, QWidget *tab) {
     lbl_saved = dimLabel("Not yet saved");
     nl->addWidget(lbl_saved);
     QObject::connect(t_body, &QPlainTextEdit::textChanged, t_body, [this]() { on_change(); });
+    apply_tab_width();
+    onKey(t_body, Qt::Key_Return, [this]() { return editable() && enter_in_list(); });
+    onKey(t_body, Qt::Key_Tab, [this]() {
+        QTextCursor c = t_body->textCursor();
+        if (!editable() || !c.hasSelection()) return false;
+        if (t_body->document()->findBlock(c.selectionStart()) == t_body->document()->findBlock(c.selectionEnd()))
+            return false;
+        indent_lines(true);
+        return true;
+    });
+    onKey(t_body, Qt::Key_Backtab, [this]() {
+        if (editable()) indent_lines(false);
+        return true;
+    }, Qt::NoModifier, true);
+    onKey(t_body, Qt::Key_BracketRight, [this]() { if (editable()) indent_lines(true); return true; }, Qt::ControlModifier);
+    onKey(t_body, Qt::Key_BracketLeft, [this]() { if (editable()) indent_lines(false); return true; }, Qt::ControlModifier);
+    onKey(t_body, Qt::Key_Asterisk, [this]() { if (editable()) toggle_list(false); return true; },
+          Qt::ControlModifier | Qt::ShiftModifier);
+    onKey(t_body, Qt::Key_8, [this]() { if (editable()) toggle_list(false); return true; },
+          Qt::ControlModifier | Qt::ShiftModifier);
+    onKey(t_body, Qt::Key_Ampersand, [this]() { if (editable()) toggle_list(true); return true; },
+          Qt::ControlModifier | Qt::ShiftModifier);
+    onKey(t_body, Qt::Key_7, [this]() { if (editable()) toggle_list(true); return true; },
+          Qt::ControlModifier | Qt::ShiftModifier);
 
     build_list_frame("Notes", "Search for notes", {"Click a note to recall it; click a column title to sort. Red = locked"});
     title_var.trace([this]() { on_change(); });
@@ -1021,6 +1150,116 @@ NotesPanel::NotesPanel(RadiogramApp *a, QWidget *tab) {
 void NotesPanel::set_family(const QString &family) {
     note_font.setFamily(family);
     t_body->setFont(note_font);
+    apply_tab_width();
+}
+
+void NotesPanel::apply_tab_width() {
+    if (t_body) t_body->setTabStopDistance(QFontMetricsF(t_body->font()).horizontalAdvance(' ') * tab_width);
+}
+
+bool NotesPanel::editable() const { return t_body && !t_body->isReadOnly() && !is_locked(); }
+
+QString NotesPanel::out_body() const {
+    QStringList lines;
+    for (const auto &ln : t_body->toPlainText().split('\n')) lines << expand_tabs(ln, tab_width);
+    return rstrip(lines.join('\n'));
+}
+
+// the first and last blocks of the selection (or the cursor's line)
+static QPair<QTextBlock, QTextBlock> selected_blocks(QPlainTextEdit *e) {
+    QTextCursor c = e->textCursor();
+    QTextDocument *doc = e->document();
+    QTextBlock first = doc->findBlock(c.selectionStart());
+    QTextBlock last = doc->findBlock(c.selectionEnd());
+    if (c.hasSelection() && last != first && c.selectionEnd() == last.position()) last = last.previous();
+    return {first, last};
+}
+
+void NotesPanel::toggle_list(bool numbered) {
+    auto [first, last] = selected_blocks(t_body);
+    QList<QTextBlock> blocks;
+    for (QTextBlock b = first; b.isValid(); b = b.next()) {
+        blocks << b;
+        if (b == last) break;
+    }
+    bool selection = first != last;
+    // all lines already in this kind of list: take the marks off
+    bool all = true;
+    for (const auto &b : blocks) {
+        if (selection && b.text().trimmed().isEmpty()) continue;
+        auto m = NOTE_MARK.match(b.text());
+        if (!m.hasMatch() || numbered != m.capturedLength(3) > 0) all = false;
+    }
+    QTextCursor c(t_body->document());
+    c.beginEditBlock();
+    int n = 0;
+    for (const auto &b : blocks) {
+        QString text = b.text();
+        if (selection && text.trimmed().isEmpty()) continue;
+        auto m = NOTE_MARK.match(text);
+        int indent = QRegularExpression("^[ \t]*").match(text).capturedLength(0);
+        // remove an old mark
+        c.setPosition(b.position() + indent);
+        if (m.hasMatch()) c.setPosition(b.position() + m.capturedLength(0), QTextCursor::KeepAnchor);
+        if (all) {
+            c.removeSelectedText();
+        } else {
+            ++n;
+            c.insertText(numbered ? QString("%1. ").arg(n) : QString("• "));
+        }
+    }
+    c.endEditBlock();
+}
+
+void NotesPanel::indent_lines(bool in) {
+    auto [first, last] = selected_blocks(t_body);
+    QTextCursor c(t_body->document());
+    c.beginEditBlock();
+    for (QTextBlock b = first; b.isValid(); b = b.next()) {
+        QString text = b.text();
+        c.setPosition(b.position());
+        if (in) {
+            if (!(first != last && text.trimmed().isEmpty())) c.insertText("\t");
+        } else if (text.startsWith('\t')) {
+            c.setPosition(b.position() + 1, QTextCursor::KeepAnchor);
+            c.removeSelectedText();
+        } else {
+            int n = 0;
+            while (n < tab_width && n < text.size() && text[n] == ' ') ++n;
+            c.setPosition(b.position() + n, QTextCursor::KeepAnchor);
+            c.removeSelectedText();
+        }
+        if (b == last) break;
+    }
+    c.endEditBlock();
+}
+
+// Enter in a list: the next bullet or number; Enter on an empty item ends the list
+bool NotesPanel::enter_in_list() {
+    QTextCursor c = t_body->textCursor();
+    if (c.hasSelection()) return false;
+    QTextBlock b = c.block();
+    auto m = NOTE_MARK.match(b.text());
+    if (!m.hasMatch() || c.positionInBlock() < m.capturedLength(0)) return false;
+    if (b.text().mid(m.capturedLength(0)).trimmed().isEmpty()) {
+        // an empty item inside an indent: move it one step left
+        if (!m.captured(1).isEmpty()) {
+            indent_lines(false);
+            return true;
+        }
+        // an empty item: end the list (the line is left empty)
+        c.setPosition(b.position());
+        c.setPosition(b.position() + b.length() - 1, QTextCursor::KeepAnchor);
+        c.removeSelectedText();
+        t_body->setTextCursor(c);
+        return true;
+    }
+    QString mark = m.captured(2);
+    if (m.capturedLength(3)) mark = QString::number(m.captured(3).toInt() + 1) + m.captured(4);
+    c.insertText("\n" + m.captured(1) + mark + " ");
+    t_body->setTextCursor(c);
+    t_body->ensureCursorVisible();
+    return true;
 }
 
 void NotesPanel::text_size_changed() {
@@ -1109,12 +1348,14 @@ QString NotesPanel::file_stem(const QString &title) const {
 }
 
 void NotesPanel::export_txt() {
-    auto [title, b] = note();
+    auto [title, raw] = note();
+    QString b = out_body();
     export_text(app, file_stem(title) + ".txt", title + "\n\n" + b + "\n");
 }
 
 void NotesPanel::pdf() {
-    auto [title, b] = note();
+    auto [title, raw] = note();
+    QString b = out_body();
     std::optional<Rec> stored;
     if (current_id) stored = app->db->note_get(*current_id);
     Rec rec{{"title", title.toUpper()}, {"body", b}, {"saved", stored ? stamp_iso(stored->value("updated")) : QString()}};
@@ -1129,26 +1370,23 @@ void NotesPanel::send() {
 }
 
 void NotesPanel::show_text() {
-    auto [title, b] = note();
+    auto [title, raw] = note();
+    QString b = out_body();
     QStringList lines;
     if (!title.isEmpty()) lines << title << "";
-    for (const auto &para : splitlines(b)) {
-        QStringList w = wrap(para, PREVIEW_WIDTH);
-        if (w.isEmpty()) w << "";
-        lines << w;
-    }
+    for (const auto &para : splitlines(b))
+        lines << note_wrap(para, PREVIEW_WIDTH, [](const QString &s) { return double(s.size()); });
     new TextWindow(app, "Note Text", lines.join("\n") + "\n", PREVIEW_WIDTH);
 }
 
 void NotesPanel::winlink() {
-    auto [title, b] = note();
+    auto [title, raw] = note();
+    QString b = out_body();
+    b.replace(QString("• "), QString("- "));   // plain characters for WinLink
     QStringList lines;
     if (!title.isEmpty()) lines = wl_hang("", title) + QStringList{""};
-    for (const auto &para : splitlines(b)) {
-        QStringList w = wrap(para, WINLINK_WIDTH);
-        if (w.isEmpty()) w << "";
-        lines << w;
-    }
+    for (const auto &para : splitlines(b))
+        lines << note_wrap(para, WINLINK_WIDTH, [](const QString &s) { return double(s.size()); });
     new TextWindow(app, "WinLink - Note", lines.join("\n") + "\n");
 }
 

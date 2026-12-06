@@ -1072,6 +1072,14 @@ void RadiogramApp::apply_theme() {
             p.setColor(QPalette::Dark, QColor(c["border"]));
         }
         QApplication::setPalette(p);
+        if (!blue())
+            // Room to the left of menu items, as in the coloured themes.
+            qApp->setStyleSheet(QString("QMenu { padding: 4px 0px; }"
+                                        "QMenu::item { padding: 4px 28px 4px 28px; margin: 0px 4px; }"
+                                        "QMenu::item:selected { background: %1; color: #ffffff; border-radius: 4px; }"
+                                        "QMenu::indicator { width: 13px; height: 13px; left: 8px; }"
+                                        "QMenu::separator { height: 1px; background: %2; margin: 4px 10px; }")
+                                    .arg(c["select"], c["border"]));
         if (blue())
             // Amber section titles, rounded steel-blue buttons and pill-like menu highlights.
             qApp->setStyleSheet(QString(
@@ -1081,6 +1089,11 @@ void RadiogramApp::apply_theme() {
                 "QPushButton:hover { background: %4; }"
                 "QPushButton:pressed, QPushButton:checked { background: %5; color: #ffffff; }"
                 "QPushButton:disabled { color: %6; }"
+                "QMenu { padding: 4px 0px; }"
+                "QMenu::item { padding: 4px 28px 4px 28px; margin: 0px 4px; }"
+                "QMenu::indicator { width: 13px; height: 13px; left: 8px; }"
+                "QMenu::separator { height: 1px; background: %1; margin: 4px 10px; }"
+                "QMenuBar::item { padding: 3px 8px; }"
                 "QMenu::item:selected, QMenuBar::item:selected { background: %5; color: #ffffff; border-radius: 4px; }"
                 "QToolTip { color: #000000; background: #ffffe0; border: 1px solid #808080; }"
                 "QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QSpinBox, QDateEdit, QListWidget, QTreeWidget, "

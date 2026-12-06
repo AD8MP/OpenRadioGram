@@ -51,7 +51,8 @@ public:
     void show_help(const QString &topic = QString());
     bool confirm_discard_all(const QString &prompt = QString());
     void use_my_station();
-    bool dark() const { return opt_theme.get() == "dark"; }
+    bool dark() const { return opt_theme.get() == "dark" || opt_theme.get() == "blue_night"; }
+    bool blue() const { return opt_theme.get().startsWith("blue_"); }
 
     std::unique_ptr<Database> db;
     ICS213Panel *ics = nullptr;

@@ -35,12 +35,28 @@ QString hex8(qint64 v) { return QString::number(v, 16).toUpper().rightJustified(
 
 QStringList tabRow(int i) { return consts::toStrList(consts::get("TABS").toArray()[i]); }
 int tabCount() { return consts::get("TABS").toArray().size(); }
-QString dark(const char *k) { return consts::strMap("DARK").value(k); }
+// Colours for the dark themes. "Blue night" and "Blue day" follow the navy / amber / sky-blue
+// look of David's ray-tracer screen; plain "Dark" keeps the grey palette from consts.json.
+QMap<QString, QString> blue_colours(bool night) {
+    if (night)
+        return {{"bg", "#0b1220"},     {"fg", "#d6deeb"},     {"field", "#111a2e"},  {"button", "#1e2a44"},
+                {"active", "#2a3a5c"}, {"select", "#2f6fc0"}, {"border", "#2a3a5c"}, {"dim", "#8a9bb8"},
+                {"accent", "#f0a030"}, {"sky", "#4da3ff"}, {"edge", "#3d5a88"}};
+    return {{"bg", "#eaf0f8"},     {"fg", "#14203a"},     {"field", "#ffffff"},  {"button", "#d3dff0"},
+            {"active", "#c0d2ec"}, {"select", "#2f7fd8"}, {"border", "#9fb3d1"}, {"dim", "#5a6b88"},
+            {"accent", "#b0600a"}, {"sky", "#2f7fd8"}, {"edge", "#8ea6c8"}};
+}
+const Var *theme_var = nullptr;
+QString dark(const char *k) {
+    if (theme_var && theme_var->get() == "blue_night") return blue_colours(true).value(k);
+    return consts::strMap("DARK").value(k);
+}
 } // namespace
 
 // ================================================================ construction
 RadiogramApp::RadiogramApp() {
     app = this;
+    theme_var = &opt_theme;
     kind = "radiogram";
     list_columns = LIST_COLUMNS;
     setWindowTitle(APP_TITLE);
@@ -98,7 +114,7 @@ RadiogramApp::RadiogramApp() {
     show_tab(first);
     focus_start();
     tick_clock();
-    if (dark()) apply_theme();
+    if (opt_theme.get() != "light") apply_theme();
 
     QTimer::singleShot(100, this, [this]() { fit_layout(); });
     QTimer::singleShot(250, this, [this]() { focus_start(); });
@@ -240,7 +256,7 @@ void RadiogramApp::build_menu() {
     add_group("PDF files", &opt_font_pdf, QString(), false);
     QMenu *theme = view->addMenu("Theme");
     auto *theme_grp = new QActionGroup(theme);
-    for (const auto &[label, value] : QList<QPair<QString, QString>>{{"Light", "light"}, {"Dark", "dark"}}) {
+    for (const auto &[label, value] : QList<QPair<QString, QString>>{{"Light", "light"}, {"Dark", "dark"}, {"Blue night", "blue_night"}, {"Blue day", "blue_day"}}) {
         QAction *a = theme->addAction(label);
         a->setCheckable(true);
         a->setActionGroup(theme_grp);
@@ -1014,11 +1030,16 @@ void RadiogramApp::restyle_dim(QWidget *top) {
 }
 
 void RadiogramApp::apply_theme() {
-    if (dark()) {
+    QString t = opt_theme.get();
+    qApp->setStyleSheet(QString());
+    if (t == "dark" || blue()) {
         QApplication::setStyle(QStyleFactory::create("Fusion"));
+        QMap<QString, QString> c;
+        if (blue()) c = blue_colours(t == "blue_night");
+        else
+            for (const char *k : {"bg", "fg", "field", "button", "active", "select", "border", "dim"}) c[k] = ::dark(k);
         QPalette p;
-        QColor bg(::dark("bg")), fg(::dark("fg")), field(::dark("field")), btn(::dark("button")),
-            sel(::dark("select"));
+        QColor bg(c["bg"]), fg(c["fg"]), field(c["field"]), btn(c["button"]), sel(c["select"]), dim(c["dim"]);
         p.setColor(QPalette::Window, bg);
         p.setColor(QPalette::WindowText, fg);
         p.setColor(QPalette::Base, field);
@@ -1031,11 +1052,38 @@ void RadiogramApp::apply_theme() {
         p.setColor(QPalette::BrightText, Qt::white);
         p.setColor(QPalette::Highlight, sel);
         p.setColor(QPalette::HighlightedText, Qt::white);
-        p.setColor(QPalette::PlaceholderText, QColor(::dark("dim")));
-        p.setColor(QPalette::Disabled, QPalette::Text, QColor(::dark("dim")));
-        p.setColor(QPalette::Disabled, QPalette::ButtonText, QColor(::dark("dim")));
-        p.setColor(QPalette::Disabled, QPalette::WindowText, QColor(::dark("dim")));
+        p.setColor(QPalette::PlaceholderText, dim);
+        p.setColor(QPalette::Link, QColor(blue() ? c["sky"] : "#6ea8fe"));
+        p.setColor(QPalette::Disabled, QPalette::Text, dim);
+        p.setColor(QPalette::Disabled, QPalette::ButtonText, dim);
+        p.setColor(QPalette::Disabled, QPalette::WindowText, dim);
+        if (blue()) {
+            p.setColor(QPalette::Light, QColor(c["active"]));
+            p.setColor(QPalette::Mid, QColor(c["border"]));
+            p.setColor(QPalette::Dark, QColor(c["border"]));
+        }
         QApplication::setPalette(p);
+        if (blue())
+            // Amber section titles, rounded steel-blue buttons and pill-like menu highlights.
+            qApp->setStyleSheet(QString(
+                "QGroupBox { border: 1px solid %1; border-radius: 6px; margin-top: 0.9em; padding-top: 4px; }"
+                "QGroupBox::title { subcontrol-origin: margin; left: 8px; padding: 0 4px; color: %2; font-weight: bold; }"
+                "QPushButton { background: %3; border: 1px solid %1; border-radius: 5px; padding: 3px 10px; }"
+                "QPushButton:hover { background: %4; }"
+                "QPushButton:pressed, QPushButton:checked { background: %5; color: #ffffff; }"
+                "QPushButton:disabled { color: %6; }"
+                "QMenu::item:selected, QMenuBar::item:selected { background: %5; color: #ffffff; border-radius: 4px; }"
+                "QToolTip { color: #000000; background: #ffffe0; border: 1px solid #808080; }"
+                "QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QSpinBox, QDateEdit, QListWidget, QTreeWidget, "
+                "QTreeView, QTableWidget, QTextBrowser { border: 1px solid %7; border-radius: 3px; }"
+                "QLineEdit, QComboBox, QSpinBox, QDateEdit { padding: 2px 3px; }"
+                "QCheckBox::indicator, QRadioButton::indicator { width: 12px; height: 12px; border: 1px solid %7; "
+                "background: %9; }"
+                "QCheckBox::indicator { border-radius: 3px; } QRadioButton::indicator { border-radius: 7px; }"
+                "QCheckBox::indicator:checked, QRadioButton::indicator:checked { background: %8; border-color: %8; }"
+                "QCheckBox::indicator:disabled, QRadioButton::indicator:disabled { border-color: %1; }")
+                                    .arg(c["border"], c["accent"], c["button"], c["active"], c["select"], c["dim"],
+                                         c["edge"], c["sky"], c["field"]));
     } else {
         QApplication::setStyle(QStyleFactory::create(light_style));
         QApplication::setPalette(light_palette);
@@ -1054,7 +1102,7 @@ void RadiogramApp::apply_theme() {
 void RadiogramApp::theme_changed() {
     save_options();
     apply_theme();
-    QString t = opt_theme.get();
+    QString t = opt_theme.get().replace('_', ' ');
     setStatus("Theme: " + t.left(1).toUpper() + t.mid(1));
 }
 

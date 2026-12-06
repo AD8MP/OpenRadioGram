@@ -409,6 +409,7 @@ void FormPanel::set_locked_widgets(bool locked, bool update) {
     }
     for (QWidget *t : lock_texts())
         if (auto *p = qobject_cast<QPlainTextEdit *>(t)) p->setReadOnly(locked);
+        else if (auto *q = qobject_cast<QTextEdit *>(t)) q->setReadOnly(locked);
     for (WordGrid *g : lock_grids()) g->set_locked(locked);
     for (const auto &b : lock_buttons)
         if (b) b->setEnabled(!locked);
@@ -1110,14 +1111,19 @@ NotesPanel::NotesPanel(RadiogramApp *a, QWidget *tab) {
     tool("Undo", "Undo the last change (Ctrl+Z)", [this]() { t_body->undo(); });
     tool("Redo", "Redo what was undone (Ctrl+Y)", [this]() { t_body->redo(); });
     tools->addStretch(1);
-    t_body = new QPlainTextEdit;
+    t_body = new QTextEdit;
+    t_body->setAcceptRichText(false);
     t_body->setFont(note_font);
-    t_body->setLineWrapMode(QPlainTextEdit::WidgetWidth);
+    t_body->setLineWrapMode(QTextEdit::WidgetWidth);
     t_body->setMinimumSize(QFontMetrics(note_font).horizontalAdvance('0') * 60, QFontMetrics(note_font).lineSpacing() * 20);
     nl->addWidget(t_body, 1);
     lbl_saved = dimLabel("Not yet saved");
     nl->addWidget(lbl_saved);
-    QObject::connect(t_body, &QPlainTextEdit::textChanged, t_body, [this]() { on_change(); });
+    QObject::connect(t_body, &QTextEdit::textChanged, t_body, [this]() {
+        if (hanging) return;
+        on_change();
+        hang_indents();
+    });
     apply_tab_width();
     onKey(t_body, Qt::Key_Return, [this]() { return editable() && enter_in_list(); });
     onKey(t_body, Qt::Key_Tab, [this]() {
@@ -1154,7 +1160,38 @@ void NotesPanel::set_family(const QString &family) {
 }
 
 void NotesPanel::apply_tab_width() {
-    if (t_body) t_body->setTabStopDistance(QFontMetricsF(t_body->font()).horizontalAdvance(' ') * tab_width);
+    if (!t_body) return;
+    t_body->setTabStopDistance(QFontMetricsF(t_body->font()).horizontalAdvance(' ') * tab_width);
+    hang_indents();
+}
+
+// Each line's indent (and list mark) is a hanging indent: when the line wraps on the screen, the
+// wrapped part starts at the same place as the line's text, not at the left edge.
+void NotesPanel::hang_indents() {
+    if (!t_body || hanging) return;
+    hanging = true;
+    QFontMetricsF fm(t_body->font());
+    QTextDocument *doc = t_body->document();
+    QTextCursor c(doc);
+    bool editing = false;
+    for (QTextBlock b = doc->begin(); b.isValid(); b = b.next()) {
+        QString text = b.text();
+        auto m = NOTE_MARK.match(text);
+        int n = m.hasMatch() ? m.capturedLength(0) : QRegularExpression("^[ \\t]*").match(text).capturedLength(0);
+        double w = n ? fm.horizontalAdvance(expand_tabs(text.left(n), tab_width)) : 0;
+        QTextBlockFormat f = b.blockFormat();
+        if (qAbs(f.leftMargin() - w) < 0.5 && qAbs(f.textIndent() + w) < 0.5) continue;
+        if (!editing) {
+            c.joinPreviousEditBlock();   // part of the change just typed, for Undo
+            editing = true;
+        }
+        f.setLeftMargin(w);
+        f.setTextIndent(-w);
+        c.setPosition(b.position());
+        c.setBlockFormat(f);
+    }
+    if (editing) c.endEditBlock();
+    hanging = false;
 }
 
 bool NotesPanel::editable() const { return t_body && !t_body->isReadOnly() && !is_locked(); }
@@ -1166,7 +1203,7 @@ QString NotesPanel::out_body() const {
 }
 
 // the first and last blocks of the selection (or the cursor's line)
-static QPair<QTextBlock, QTextBlock> selected_blocks(QPlainTextEdit *e) {
+static QPair<QTextBlock, QTextBlock> selected_blocks(QTextEdit *e) {
     QTextCursor c = e->textCursor();
     QTextDocument *doc = e->document();
     QTextBlock first = doc->findBlock(c.selectionStart());
@@ -1296,6 +1333,7 @@ void NotesPanel::fill_form(const Rec &rec) {
     lock_var->set(rec.value("locked"));
     title_var.set(rec.value("title"));
     t_body->setPlainText(rec.value("body"));
+    hang_indents();
     QString updated = rec.value("updated");
     lbl_saved->setText(updated.isEmpty() ? "Not yet saved" : "Saved " + stamp_iso(updated));
     loading = false;

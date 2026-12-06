@@ -1,6 +1,7 @@
 // The three form tabs (RadioGram, ICS 213, Notes) and what they share: the sortable list of
 // stored items, starting / clearing / duplicating / deleting / recalling, Lock Record.
 #pragma once
+#include <QTextEdit>
 #include "db.h"
 #include "ui.h"
 #include "pdf.h"
@@ -204,9 +205,11 @@ private:
     void toggle_list(bool numbered);
     void indent_lines(bool in);
     bool enter_in_list();
+    void hang_indents();     // wrapped lines on screen line up under the indent / list text
+    bool hanging = false;
     Var title_var, lock_store, size_var;
     QLineEdit *e_title = nullptr;
-    QPlainTextEdit *t_body = nullptr;
+    QTextEdit *t_body = nullptr;   // plain text only (QTextEdit for hanging indents)
     QLabel *lbl_saved = nullptr;
 };
 

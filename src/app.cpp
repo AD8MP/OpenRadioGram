@@ -2,6 +2,7 @@
 #include "app.h"
 #include "consts.h"
 #include "pdf.h"
+#include "map.h"
 #include <QApplication>
 #include <QCloseEvent>
 #include <QFontDatabase>
@@ -155,7 +156,7 @@ void RadiogramApp::clear_shortcut_or_copy(bool &handled) {
     if (auto *t = qobject_cast<QPlainTextEdit *>(w); t && t->textCursor().hasSelection()) return;
     if (auto *t = qobject_cast<QTextEdit *>(w); t && t->textCursor().hasSelection()) return;
     QString tab = active_tab();
-    if (tab == "notes" || tab == "service" || tab == "hxi") return;
+    if (tab == "notes" || tab == "service" || tab == "hxi" || tab == "map") return;
     act("clear_form");
     handled = true;
 }
@@ -511,6 +512,7 @@ void RadiogramApp::build_ui() {
     lb->addWidget(notes->list_frame, 1);
     service = new ServicePanel(this, tabs["service"]);
     hxi = new RadiogramICSPanel(this, tabs["hxi"]);
+    build_map_tab(tabs["map"]);
     paint_tabs();
 }
 
@@ -612,6 +614,7 @@ void RadiogramApp::tab_changed() {
     QString shown = active_form();
     QMap<QString, QWidget *> frames{{"arrl", arrl_list}, {"ics", ics->list_frame}, {"notes", notes->list_frame}};
     for (auto it = frames.begin(); it != frames.end(); ++it) it.value()->setVisible(it.key() == shown);
+    list_box->setVisible(shown != "map"); // the Map tab has its own legend in place of a list
     refreshToolTab();
 }
 

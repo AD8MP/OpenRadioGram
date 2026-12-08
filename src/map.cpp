@@ -1,5 +1,8 @@
 // Map tab: US states and Canadian provinces with the ARRL NTS regions outlined and named.
 #include "map.h"
+#include "core.h"
+#include <QCheckBox>
+#include <QJsonObject>
 #include <QHBoxLayout>
 #include <QHelpEvent>
 #include <QLabel>
@@ -12,6 +15,9 @@
 #include <QWheelEvent>
 #include <algorithm>
 #include <cmath>
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 #include <functional>
 
 using namespace mapdata;
@@ -20,6 +26,42 @@ namespace {
 // One colour per region; neighbouring regions differ.
 const char *REGION_COLOUR[13] = {"#9a9a9a", "#4e79a7", "#f28e2b", "#59a14f", "#edc948", "#e15759", "#b07aa1",
                                  "#76b7b2", "#9c755f", "#ff9da7", "#8cd17d", "#d4a6c8", "#f1ce63"};
+
+// Same Lambert conformal conic as tools/make_map.py, in its 0.5 km units.
+const double R_EARTH = 6371.0, UNIT = 0.5;
+const double LAT0 = 45 * M_PI / 180, LON0 = -96 * M_PI / 180, P1 = 33 * M_PI / 180, P2 = 60 * M_PI / 180;
+const double LCC_N = std::log(std::cos(P1) / std::cos(P2)) /
+                     std::log(std::tan(M_PI / 4 + P2 / 2) / std::tan(M_PI / 4 + P1 / 2));
+const double LCC_F = std::cos(P1) * std::pow(std::tan(M_PI / 4 + P1 / 2), LCC_N) / LCC_N;
+const double RHO0 = R_EARTH * LCC_F / std::pow(std::tan(M_PI / 4 + LAT0 / 2), LCC_N);
+const double HI_SHIFT_LON = 36, HI_SHIFT_LAT = 6; // Hawaii's inset is drawn moved by this much
+
+QPointF lcc(double lon, double lat) {
+    double rho = R_EARTH * LCC_F / std::pow(std::tan(M_PI / 4 + lat * M_PI / 360), LCC_N);
+    double th = LCC_N * (lon * M_PI / 180 - LON0);
+    return {rho * std::sin(th) / UNIT, -(RHO0 - rho * std::cos(th)) / UNIT};
+}
+QPointF lcc_inverse(const QPointF &p) { // map units -> (lon, lat)
+    double x = p.x() * UNIT, y = RHO0 + p.y() * UNIT;
+    double rho = std::copysign(std::hypot(x, y), LCC_N);
+    double th = std::atan2(x, y);
+    double lat = 2 * std::atan(std::pow(R_EARTH * LCC_F / rho, 1 / LCC_N)) - M_PI / 2;
+    return {(th / LCC_N + LON0) * 180 / M_PI, lat * 180 / M_PI};
+}
+
+// Maidenhead locator of the square / subsquare whose south-west corner is (lon, lat).
+QString maidenhead(double lon, double lat, bool sub) {
+    double x = lon + 180, y = lat + 90;
+    int fx = int(x / 20), fy = int(y / 10);
+    int sx = int((x - fx * 20) / 2), sy = int(y - fy * 10);
+    QString s = QString(QChar('A' + fx)) + QChar('A' + fy) + QChar('0' + sx) + QChar('0' + sy);
+    if (sub) {
+        double ex = (x - fx * 20 - sx * 2) * 12, ey = (y - fy * 10 - sy) * 24;
+        s += QChar('a' + std::clamp(int(ex + 1e-6), 0, 23));
+        s += QChar('a' + std::clamp(int(ey + 1e-6), 0, 23));
+    }
+    return s;
+}
 
 QColor mix(const QColor &a, const QColor &b, double t) {
     return QColor::fromRgbF(a.redF() * (1 - t) + b.redF() * t, a.greenF() * (1 - t) + b.greenF() * t,
@@ -66,6 +108,7 @@ class MapView : public QWidget {
 public:
     std::function<void(int)> on_pick;
     int selected = 0;
+    bool grid = false;
 
     MapView() {
         setMouseTracking(true);
@@ -121,6 +164,18 @@ protected:
         p.setPen(inset_pen);
         p.drawRect(hi);
         p.resetTransform();
+        if (grid) {
+            QPainterPath main_area;
+            main_area.addRect(rect());
+            QPainterPath inset_area;
+            inset_area.addPolygon(t.map(QPolygonF(hi)));
+            p.save();
+            p.setClipPath(main_area.subtracted(inset_area));
+            draw_grid(p, t, 0, 0);
+            p.setClipPath(inset_area);
+            draw_grid(p, t, HI_SHIFT_LON, HI_SHIFT_LAT);
+            p.restore();
+        }
 
         double scale = t.m11();
         QFont small = font();
@@ -201,11 +256,14 @@ protected:
         p.drawText(rect().adjusted(8, 4, -8, -4), Qt::AlignLeft | Qt::AlignBottom,
                    "Scroll to zoom, drag to move, double-click to fit. Thin lines: states and provinces. "
                    "Thick lines: NTS regions.");
+        if (grid)
+            p.drawText(rect().adjusted(8, 4, -8, -4 - int(fm.height())), Qt::AlignLeft | Qt::AlignBottom,
+                       "Grid: fields (EN) at full view; squares (EN91) and subsquares (EN91ab) appear as you zoom in.");
     }
     void wheelEvent(QWheelEvent *e) override {
         QPointF before = view().inverted().map(e->position());
         double f = std::pow(1.0015, e->angleDelta().y());
-        zoom = std::clamp(zoom * f, 1.0, 40.0);
+        zoom = std::clamp(zoom * f, 1.0, 150.0);
         QPointF after = view().inverted().map(e->position());
         centre += before - after;
         update();
@@ -235,7 +293,7 @@ protected:
     }
     void mouseDoubleClickEvent(QMouseEvent *) override { fit(); }
     void keyPressEvent(QKeyEvent *e) override {
-        if (e->key() == Qt::Key_Plus || e->key() == Qt::Key_Equal) zoom = std::min(40.0, zoom * 1.25);
+        if (e->key() == Qt::Key_Plus || e->key() == Qt::Key_Equal) zoom = std::min(150.0, zoom * 1.25);
         else if (e->key() == Qt::Key_Minus) zoom = std::max(1.0, zoom / 1.25);
         else if (e->key() == Qt::Key_Home) zoom = 1, centre = home.center();
         else return QWidget::keyPressEvent(e);
@@ -245,8 +303,18 @@ protected:
         if (e->type() == QEvent::ToolTip) {
             auto *he = static_cast<QHelpEvent *>(e);
             int s = shape_at(he->pos());
+            QString grid_line;
+            if (grid) {
+                QPointF d = view().inverted().map(QPointF(he->pos()));
+                QRectF hi(QPointF(HAWAII_INSET[0], HAWAII_INSET[1]), QPointF(HAWAII_INSET[2], HAWAII_INSET[3]));
+                QPointF ll = lcc_inverse(d);
+                if (hi.contains(d)) ll -= QPointF(HI_SHIFT_LON, HI_SHIFT_LAT);
+                if (std::abs(ll.y()) < 90 && std::abs(ll.x()) <= 180)
+                    grid_line = "Grid square " + maidenhead(ll.x(), ll.y(), true);
+            }
             if (s < 0 || SHAPES[s].kind == 3) {
-                QToolTip::hideText();
+                if (grid_line.isEmpty()) QToolTip::hideText();
+                else QToolTip::showText(he->globalPos(), grid_line, this);
                 return true;
             }
             const MapShape &m = SHAPES[s];
@@ -257,6 +325,7 @@ protected:
             } else {
                 tip += "\nNot listed in an NTS region";
             }
+            if (!grid_line.isEmpty()) tip += "\n" + grid_line;
             QToolTip::showText(he->globalPos(), tip, this);
             return true;
         }
@@ -265,6 +334,81 @@ protected:
     }
 
 private:
+    // Maidenhead grid: fields (20 x 10 degrees) always, squares (2 x 1) and subsquares
+    // (5' x 2.5') once they are big enough on screen. shift_* moves it for the Hawaii inset.
+    void draw_grid(QPainter &p, const QTransform &t, double shift_lon, double shift_lat) {
+        bool dk = dark_palette(palette());
+        QColor line = dk ? QColor(255, 210, 120, 150) : QColor(70, 50, 190, 140);
+        QColor label = dk ? QColor(255, 220, 150) : QColor(50, 30, 160);
+        QColor halo = mix(palette().color(QPalette::Base), QColor("#4d8fd6"), 0.1);
+        // Visible lon/lat range, from points around the edge of the window.
+        QTransform inv = t.inverted();
+        double lo_lon = 1e9, hi_lon = -1e9, lo_lat = 1e9, hi_lat = -1e9;
+        for (int i = 0; i <= 24; ++i) {
+            double f = i / 24.0;
+            for (QPointF sp : {QPointF(f * width(), 0), QPointF(f * width(), height()), QPointF(0, f * height()),
+                               QPointF(width(), f * height())}) {
+                QPointF ll = lcc_inverse(inv.map(sp));
+                lo_lon = std::min(lo_lon, ll.x()), hi_lon = std::max(hi_lon, ll.x());
+                lo_lat = std::min(lo_lat, ll.y()), hi_lat = std::max(hi_lat, ll.y());
+            }
+        }
+        QPointF c = lcc_inverse(inv.map(QPointF(width() / 2.0, height() / 2.0)));
+        if (c.y() > hi_lat) hi_lat = 89.9; // the pole can be inside the window
+        lo_lon = std::max(lo_lon - shift_lon, -180.0), hi_lon = std::min(hi_lon - shift_lon, 180.0);
+        lo_lat = std::max(lo_lat - shift_lat, -89.9), hi_lat = std::min(hi_lat - shift_lat, 89.9);
+        if (lo_lon >= hi_lon || lo_lat >= hi_lat) return;
+        auto at = [&](double lon, double lat) { return t.map(lcc(lon + shift_lon, lat + shift_lat)); };
+        auto cell_px = [&](double dlon, double dlat) {
+            QPointF a = at(c.x() - shift_lon, std::clamp(c.y() - shift_lat, -80.0, 80.0));
+            QPointF b = at(c.x() - shift_lon + dlon, std::clamp(c.y() - shift_lat, -80.0, 80.0) + dlat);
+            return QPointF(std::abs(b.x() - a.x()), std::abs(b.y() - a.y()));
+        };
+        QFont f = font();
+        f.setPointSizeF(std::max(7.0, font().pointSizeF() - 1));
+        QFontMetricsF fm(f);
+        auto lines = [&](double dlon, double dlat, double width_px) {
+            QPen pen(line, width_px);
+            pen.setCosmetic(true);
+            p.setPen(pen);
+            p.setBrush(Qt::NoBrush);
+            double l0 = std::floor((lo_lon + 180) / dlon) * dlon - 180, b0 = std::floor((lo_lat + 90) / dlat) * dlat - 90;
+            int steps = 48;
+            for (double lon = l0; lon <= hi_lon + 1e-9; lon += dlon) {
+                QPolygonF pl;
+                for (int i = 0; i <= steps; ++i) pl << at(lon, lo_lat + (hi_lat - lo_lat) * i / steps);
+                p.drawPolyline(pl);
+            }
+            for (double lat = b0; lat <= hi_lat + 1e-9; lat += dlat) {
+                QPolygonF pl;
+                for (int i = 0; i <= steps * 2; ++i) pl << at(lo_lon + (hi_lon - lo_lon) * i / (steps * 2), lat);
+                p.drawPolyline(pl);
+            }
+        };
+        auto labels = [&](double dlon, double dlat, int chars, bool bold) {
+            QFont lf = f;
+            lf.setBold(bold);
+            p.setFont(lf);
+            double l0 = std::floor((lo_lon + 180) / dlon) * dlon - 180, b0 = std::floor((lo_lat + 90) / dlat) * dlat - 90;
+            for (double lon = l0; lon < hi_lon; lon += dlon)
+                for (double lat = b0; lat < hi_lat; lat += dlat) {
+                    QString name = maidenhead(lon + dlon / 2, lat + dlat / 2, chars == 6);
+                    name = name.left(chars);
+                    QPointF mid = at(lon + dlon / 2, lat + dlat / 2);
+                    if (rect().contains(mid.toPoint())) halo_text(p, mid, name, label, halo);
+                }
+        };
+        QPointF sq = cell_px(2, 1), sub = cell_px(2.0 / 24, 1.0 / 24);
+        double sq_label = fm.horizontalAdvance("EN99") + 6, sub_label = fm.horizontalAdvance("EN99xx") + 6;
+        bool show_sq = sq.x() >= 6, show_sub = sub.x() >= 7 && sub.y() >= 5;
+        if (show_sub) lines(2.0 / 24, 1.0 / 24, 0.5);
+        if (show_sq) lines(2, 1, show_sub ? 1.0 : 0.6);
+        lines(20, 10, 1.4);
+        if (show_sub && sub.x() >= sub_label && sub.y() >= fm.height() + 2) labels(2.0 / 24, 1.0 / 24, 6, false);
+        else if (show_sq && sq.x() >= sq_label && sq.y() >= fm.height() + 2) labels(2, 1, 4, show_sub);
+        else labels(20, 10, 2, true);
+    }
+
     QList<QPainterPath> shapes, regions;
     QRectF home;
     QPointF centre;
@@ -316,6 +460,17 @@ void build_map_tab(QWidget *page) {
     col->setContentsMargins(8, 4, 8, 4);
     auto *title = new QLabel("<b>ARRL NTS Regions</b>");
     col->addWidget(title);
+    auto *grid = new QCheckBox("Show Maidenhead grid squares");
+    grid->setChecked(load_config().value("map_grid").toBool(false));
+    map->grid = grid->isChecked();
+    QObject::connect(grid, &QCheckBox::toggled, map, [map](bool on) {
+        map->grid = on;
+        QJsonObject cfg = load_config();
+        cfg["map_grid"] = on;
+        save_config(cfg);
+        map->update();
+    });
+    col->addWidget(grid);
     auto *intro = new QLabel("Click a region on the map or here to highlight it.");
     intro->setWordWrap(true);
     col->addWidget(intro);

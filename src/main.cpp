@@ -42,13 +42,17 @@ static void show_splash(QWidget *app) {
     // Keep it in front of the main window (which finishes opening, resizing and taking focus
     // in the first moments) for the whole 5 seconds.
     auto on_top = [splash]() {
+        if (!splash->isVisible()) { // clicked: it hid itself, so close it for good
+            splash->close();
+            return;
+        }
         splash->raise();
 #ifdef Q_OS_WIN
         SetWindowPos(reinterpret_cast<HWND>(splash->winId()), HWND_TOPMOST, 0, 0, 0, 0,
-                     SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+                     SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 #endif
     };
-    on_top();
+    splash->raise();
     auto *keep = new QTimer(splash);
     QObject::connect(keep, &QTimer::timeout, splash, on_top);
     keep->start(150);

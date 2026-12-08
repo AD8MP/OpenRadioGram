@@ -160,7 +160,8 @@ protected:
         bool show_counties = t.m11() >= COUNTY_SCALE;
         QRectF seen = t.inverted().mapRect(QRectF(rect()));
         if (show_counties) {
-            QPen county_pen(mix(pal.color(QPalette::Base), text, dk ? 0.38 : 0.32), 0.6);
+            // See-through dark (or light, on night themes) lines show on every region colour.
+            QPen county_pen(dk ? QColor(255, 255, 255, 130) : QColor(0, 0, 0, 150), 0.7);
             county_pen.setCosmetic(true);
             p.setPen(county_pen);
             p.setBrush(Qt::NoBrush);

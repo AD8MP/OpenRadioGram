@@ -6,6 +6,10 @@
 #include <QMouseEvent>
 #include <QScreen>
 #include <QSplashScreen>
+#include <QTimer>
+#ifdef Q_OS_WIN
+#include <windows.h>
+#endif
 
 extern const unsigned int SPLASH_PNG_LEN;
 extern const unsigned char SPLASH_PNG[];
@@ -35,6 +39,19 @@ static void show_splash(QWidget *app) {
         splash->move(g.x() + (g.width() - img.width()) / 2, g.y() + (g.height() - img.height()) / 2);
     }
     splash->show();
+    // Keep it in front of the main window (which finishes opening, resizing and taking focus
+    // in the first moments) for the whole 5 seconds.
+    auto on_top = [splash]() {
+        splash->raise();
+#ifdef Q_OS_WIN
+        SetWindowPos(reinterpret_cast<HWND>(splash->winId()), HWND_TOPMOST, 0, 0, 0, 0,
+                     SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+#endif
+    };
+    on_top();
+    auto *keep = new QTimer(splash);
+    QObject::connect(keep, &QTimer::timeout, splash, on_top);
+    keep->start(150);
     QPointer<QSplashScreen> p = splash;
     QTimer::singleShot(SPLASH_MS, splash, [p]() {
         if (p) p->close();

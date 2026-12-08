@@ -849,6 +849,7 @@ void RadiogramApp::build_edit_tab(QWidget *tab) {
     lay->addWidget(group("Message text", &txt));
     body_grid = new WordGrid(nullptr, [this]() { on_change(); }, mono, [this]() { limit_notice(); },
                              [this]() { focus("signature"); }, [this]() { check_on_exit(); });
+    body_grid->setHeightScale(1.07); // David: message text 7% taller on the RadioGram tab
     txt->addWidget(body_grid, 0, Qt::AlignHCenter);
     {
         auto *tools = hrow(txt);

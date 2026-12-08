@@ -1,4 +1,5 @@
 #include "ui.h"
+#include <cmath>
 #include "db.h"
 #include "pdf.h"
 #include <QApplication>
@@ -468,8 +469,13 @@ void WordGrid::setCellFont(const QFont &f) {
     int h = entries.isEmpty() ? 24 : entries[0]->sizeHint().height();
     row_h = h + 4;
     scroll->setFixedSize(inner->sizeHint().width() + scroll->verticalScrollBar()->sizeHint().width() + 2,
-                         row_h * MIN_ROWS);
+                         int(std::round(row_h * MIN_ROWS * height_scale)));
     scroll->verticalScrollBar()->setSingleStep(row_h);
+}
+
+void WordGrid::setHeightScale(double scale) {
+    height_scale = scale;
+    scroll->setFixedHeight(int(std::round(row_h * MIN_ROWS * height_scale)));
 }
 
 QStringList WordGrid::get_words() const {

@@ -160,9 +160,12 @@ public:
     void focus_cell(int i, int pos = -1);
     void settle_all();
     void setCellFont(const QFont &f);
+    // Makes the visible block area taller (1.07 = 7% taller); rows stay the same size.
+    void setHeightScale(double scale);
     bool limited = true;
     bool locked = false;
 private:
+    double height_scale = 1.0;
     int needed(int last_filled) const;
     void resize_rows(int rows);
     void make_cell(int r, int c);

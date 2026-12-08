@@ -762,11 +762,11 @@ void RadiogramApp::build_edit_tab(QWidget *tab) {
     addr_l->addStretch(1);
     struct F { QString label, key; int w; };
     int r = 0;
-    for (const F &f : QList<F>{{"Name", "to_name", 40},
-                               {"Street", "to_street", 40},
-                               {"City, State, ZIP", "to_city", 40},
+    for (const F &f : QList<F>{{"Name", "to_name", 50},
+                               {"Street", "to_street", 50},
+                               {"City, State, ZIP", "to_city", 50},
                                {"Telephone", "to_phone", 16},
-                               {"Email", "to_email", 40}}) {
+                               {"Email", "to_email", 50}}) {
         QLineEdit *e = grid_entry(ag, r, f.label, f.key, f.w);
         if (f.key == "to_city") {
             lbl_zip = new QLabel;
@@ -805,8 +805,8 @@ void RadiogramApp::build_edit_tab(QWidget *tab) {
         rg->addLayout(first, 0, 1);
     }
     r = 1;
-    for (const F &f : QList<F>{{"Name", "rx_name", 24}, {"Street", "rx_street", 45}, {"City, State, ZIP", "rx_city", 45},
-                               {"Email", "rx_email", 45}})
+    for (const F &f : QList<F>{{"Name", "rx_name", 30}, {"Street", "rx_street", 56}, {"City, State, ZIP", "rx_city", 56},
+                               {"Email", "rx_email", 56}})
         grid_entry(rg, r++, f.label, f.key, f.w);
     onFocusOut(entry("rx_city"), [this]() { check_zip(); });
     {

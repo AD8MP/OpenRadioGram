@@ -1589,6 +1589,7 @@ void RadiogramApp::receive_book() {
         pl->addWidget(group("To (address)", &addr_l));
         auto *g = new QGridLayout;
         g->setVerticalSpacing(2);
+        g->setColumnStretch(2, 1); // keep each box right beside its label
         addr_l->addLayout(g);
         int r = 0;
         for (const auto &[lbl, key, w] : QList<std::tuple<QString, QString, int>>{{"Name", "to_name", 40},

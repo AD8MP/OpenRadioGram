@@ -16,6 +16,15 @@ struct MapRegion {
     int ring_first, ring_count;
     float label_x, label_y, anchor_x, anchor_y;
 };
+struct MapCounty {
+    const char *state, *name, *kind; // kind: County, Parish, Borough, City, ...
+    int ring_first, ring_count;
+    float label_x, label_y, width, height;
+};
+extern const int COUNTY_POINT_COUNT, COUNTY_RING_COUNT, COUNTY_COUNT;
+extern const short COUNTY_POINTS[];
+extern const int COUNTY_RINGS[][2];
+extern const MapCounty COUNTIES[];
 extern const int POINT_COUNT, RING_COUNT, SHAPE_COUNT, REGION_COUNT;
 extern const short POINTS[];
 extern const int RINGS[][2];

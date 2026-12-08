@@ -18,6 +18,7 @@
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
 #endif
+#include <cstring>
 #include <functional>
 
 using namespace mapdata;
@@ -77,14 +78,14 @@ QColor region_fill(int region, const QPalette &p, bool strong = false) {
     return mix(bg, c, keep);
 }
 
-QPainterPath rings_path(int first, int count) {
+QPainterPath rings_path(int first, int count, const short *points = POINTS, const int (*rings)[2] = RINGS) {
     QPainterPath path;
     path.setFillRule(Qt::OddEvenFill);
     for (int r = first; r < first + count; ++r) {
-        int start = RINGS[r][0], n = RINGS[r][1];
+        int start = rings[r][0], n = rings[r][1];
         QPolygonF poly;
         poly.reserve(n + 1);
-        for (int i = 0; i < n; ++i) poly << QPointF(POINTS[2 * (start + i)], POINTS[2 * (start + i) + 1]);
+        for (int i = 0; i < n; ++i) poly << QPointF(points[2 * (start + i)], points[2 * (start + i) + 1]);
         poly << poly.first();
         path.addPolygon(poly);
     }
@@ -116,6 +117,10 @@ public:
         setFocusPolicy(Qt::StrongFocus);
         for (int i = 0; i < SHAPE_COUNT; ++i) shapes << rings_path(SHAPES[i].ring_first, SHAPES[i].ring_count);
         for (int i = 0; i < REGION_COUNT; ++i) regions << rings_path(REGIONS[i].ring_first, REGIONS[i].ring_count);
+        for (int i = 0; i < COUNTY_COUNT; ++i) {
+            counties << rings_path(COUNTIES[i].ring_first, COUNTIES[i].ring_count, COUNTY_POINTS, COUNTY_RINGS);
+            county_box << counties.last().boundingRect();
+        }
         // Fit the states and provinces; the far-north territories may run off the top.
         for (int i = 0; i < SHAPE_COUNT; ++i)
             if (SHAPES[i].kind < 2 || QString(SHAPES[i].code) == "YT") home = home.united(shapes[i].boundingRect());
@@ -138,7 +143,7 @@ protected:
         QTransform t = view();
         p.setTransform(t);
         QColor other = mix(water, text, 0.10);
-        QPen state_pen(mix(pal.color(QPalette::Base), text, dk ? 0.55 : 0.50), 0.8);
+        QPen state_pen(mix(pal.color(QPalette::Base), text, dk ? 0.70 : 0.65), 1.3);
         state_pen.setCosmetic(true);
         for (int i = 0; i < SHAPE_COUNT; ++i) {
             const MapShape &s = SHAPES[i];
@@ -150,6 +155,20 @@ protected:
                 p.setBrush(region_fill(s.region, pal, s.region > 0 && s.region == selected));
             }
             p.drawPath(shapes[i]);
+        }
+        // County lines once zoomed in to about state size; state borders go back on top.
+        bool show_counties = t.m11() >= COUNTY_SCALE;
+        QRectF seen = t.inverted().mapRect(QRectF(rect()));
+        if (show_counties) {
+            QPen county_pen(mix(pal.color(QPalette::Base), text, dk ? 0.38 : 0.32), 0.6);
+            county_pen.setCosmetic(true);
+            p.setPen(county_pen);
+            p.setBrush(Qt::NoBrush);
+            for (int i = 0; i < COUNTY_COUNT; ++i)
+                if (county_box[i].intersects(seen)) p.drawPath(counties[i]);
+            p.setPen(state_pen);
+            for (int i = 0; i < SHAPE_COUNT; ++i)
+                if (SHAPES[i].kind != 3 && shapes[i].boundingRect().intersects(seen)) p.drawPath(shapes[i]);
         }
         QPen region_pen(text, 2.6);
         region_pen.setCosmetic(true);
@@ -244,6 +263,27 @@ protected:
             else continue;
             halo_text(p, at, label, text, region_fill(s.region, pal));
         }
+        if (show_counties) {
+            QFont cf = small;
+            cf.setPointSizeF(std::max(6.5, small.pointSizeF() - 1));
+            p.setFont(cf);
+            QFontMetricsF cm(cf);
+            QColor ctext = mix(text, pal.color(QPalette::Base), 0.25);
+            for (int i = 0; i < COUNTY_COUNT; ++i) {
+                const MapCounty &c = COUNTIES[i];
+                if (!county_box[i].intersects(seen)) continue;
+                QPointF at = t.map(QPointF(c.label_x, c.label_y));
+                QString name = QString::fromUtf8(c.name);
+                double lw = cm.horizontalAdvance(name);
+                if (lw > c.width * scale * 0.9 || cm.height() * 1.3 > c.height * scale) continue;
+                QRectF r(at.x() - lw / 2, at.y() - cm.height() / 2, lw, cm.height());
+                if (std::any_of(taken.begin(), taken.end(), [&](const QRectF &q) { return q.intersects(r); })) continue;
+                taken << r;
+                int st = state_index(c.state);
+                halo_text(p, at, name, ctext, region_fill(st >= 0 ? SHAPES[st].region : 0, pal));
+            }
+            p.setFont(small);
+        }
         p.setFont(big);
         for (const Lab &l : region_labels) {
             const MapRegion &r = REGIONS[l.region - 1];
@@ -254,8 +294,8 @@ protected:
         p.setFont(small);
         p.setPen(mix(text, water, 0.35));
         p.drawText(rect().adjusted(8, 4, -8, -4), Qt::AlignLeft | Qt::AlignBottom,
-                   "Scroll to zoom, drag to move, double-click to fit. Thin lines: states and provinces. "
-                   "Thick lines: NTS regions.");
+                   "Scroll to zoom, drag to move, double-click to fit. Thick lines: NTS regions; medium: states and provinces; zoom in for counties. "
+                   "");
         if (grid)
             p.drawText(rect().adjusted(8, 4, -8, -4 - int(fm.height())), Qt::AlignLeft | Qt::AlignBottom,
                        "Grid: fields (EN) at full view; squares (EN91) and subsquares (EN91ab) appear as you zoom in.");
@@ -324,6 +364,13 @@ protected:
                 tip += QString("\nRegion %1, %2, %3").arg(r.number).arg(r.net, r.area);
             } else {
                 tip += "\nNot listed in an NTS region";
+            }
+            if (m.kind == 0 && view().m11() >= COUNTY_SCALE) {
+                int c = county_at(he->pos());
+                if (c >= 0) {
+                    QString n = QString::fromUtf8(COUNTIES[c].name), k = COUNTIES[c].kind;
+                    tip += "\n" + (n.contains(k) || k == "District of Columbia" ? n : n + " " + k);
+                }
             }
             if (!grid_line.isEmpty()) tip += "\n" + grid_line;
             QToolTip::showText(he->globalPos(), tip, this);
@@ -409,7 +456,20 @@ private:
         else labels(20, 10, 2, true);
     }
 
-    QList<QPainterPath> shapes, regions;
+    static constexpr double COUNTY_SCALE = 0.16; // pixels per map unit (0.5 km) before counties show
+    QList<QPainterPath> shapes, regions, counties;
+    QList<QRectF> county_box;
+    static int state_index(const char *code) {
+        for (int i = 0; i < SHAPE_COUNT; ++i)
+            if (!std::strcmp(SHAPES[i].code, code)) return i;
+        return -1;
+    }
+    int county_at(const QPointF &pos) const {
+        QPointF d = view().inverted().map(pos);
+        for (int i = 0; i < COUNTY_COUNT; ++i)
+            if (county_box[i].contains(d) && counties[i].contains(d)) return i;
+        return -1;
+    }
     QRectF home;
     QPointF centre;
     double zoom = 1;

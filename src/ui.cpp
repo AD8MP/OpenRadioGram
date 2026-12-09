@@ -461,7 +461,8 @@ WordGrid::WordGrid(QWidget *parent, std::function<void()> oc, const QFont &f, st
 
 void WordGrid::setCellFont(const QFont &f) {
     font = f;
-    for (auto *e : entries) {
+    const QList<QLineEdit *> cells = entries; // a font change can add rows while we go
+    for (auto *e : cells) {
         e->setFont(f);
         e->setFixedWidth(charsWidth(f, CELL_CHARS));
     }

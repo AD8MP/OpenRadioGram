@@ -4,6 +4,11 @@
 #include "pdf.h"
 #include "map.h"
 #include <QApplication>
+#include <QLineEdit>
+#include <QTextEdit>
+#include <QPlainTextEdit>
+#include <QAbstractSpinBox>
+#include <QComboBox>
 #include <QCloseEvent>
 #include <QFontDatabase>
 #include <QGridLayout>
@@ -97,6 +102,8 @@ RadiogramApp::RadiogramApp() {
     for (int i = 0; i < tabCount(); ++i) {
         QString name = tabRow(i)[1];
         opt_font_tab[name] = new Var(known_font(cfg.value("tab_fonts").toObject().value(name).toString(), QString()));
+        opt_font_tab_input[name] =
+            new Var(known_font(cfg.value("tab_input_fonts").toObject().value(name).toString(), QString()));
     }
     opt_font_fixed.set(known_font(cfg.value("font_fixed").toString(), QString()));
     opt_font_pdf.set(known_font(cfg.value("font_pdf").toString(), default_pdf_family()));
@@ -239,6 +246,7 @@ void RadiogramApp::build_menu() {
             opt_font_ui.set("");
             opt_font_fixed.set("");
             for (Var *tv : opt_font_tab) tv->set("");
+            for (Var *tv : opt_font_tab_input) tv->set("");
             opt_font_pdf.set(default_pdf_family());
             font_changed();
         } else {
@@ -276,7 +284,11 @@ void RadiogramApp::build_menu() {
     QMenu *by_tab = fonts->addMenu("Screen text by tab");
     for (int i = 0; i < tabCount(); ++i) {
         QStringList t = tabRow(i);
-        add_group(t[0] + " tab", opt_font_tab[t[1]], QString(), true, by_tab, "Same as Screen text");
+        QMenu *tm = by_tab->addMenu(t[0] + " tab");
+        add_group("Screen text (labels, titles and buttons)", opt_font_tab[t[1]], QString(), true, tm,
+                  "Same as Screen text");
+        add_group("Input boxes and word blocks", opt_font_tab_input[t[1]], QString(), true, tm,
+                  "Default (boxes as this tab's screen text, word blocks as Word blocks)");
     }
     QMenu *theme = view->addMenu("Theme");
     auto *theme_grp = new QActionGroup(theme);
@@ -1006,6 +1018,10 @@ void RadiogramApp::save_options() {
     for (auto it = opt_font_tab.begin(); it != opt_font_tab.end(); ++it)
         if (!it.value()->get().isEmpty()) tf[it.key()] = it.value()->get();
     cfg["tab_fonts"] = tf;
+    QJsonObject ti;
+    for (auto it = opt_font_tab_input.begin(); it != opt_font_tab_input.end(); ++it)
+        if (!it.value()->get().isEmpty()) ti[it.key()] = it.value()->get();
+    cfg["tab_input_fonts"] = ti;
     save_config(cfg);
 }
 
@@ -1029,8 +1045,14 @@ void RadiogramApp::apply_fonts() {
     apply_tab_fonts();
 }
 
-// A tab with its own screen-text font: every label, box and button on its page uses that family
-// (word blocks keep the Word blocks font; sizes and bold stay as they are).
+// Fonts set per tab (View > Fonts > Screen text by tab): the screen text (labels, titles, buttons)
+// and, separately, the input boxes and word blocks (the Message text included). Sizes and bold stay.
+static bool in_word_grid(QWidget *w) {
+    for (QWidget *p = w->parentWidget(); p; p = p->parentWidget())
+        if (dynamic_cast<WordGrid *>(p)) return true;
+    return false;
+}
+
 void RadiogramApp::apply_tab_fonts() {
     if (!nb || !centralWidget()) return;
     QString ui_family = QApplication::font().family();
@@ -1038,24 +1060,41 @@ void RadiogramApp::apply_tab_fonts() {
         QString name = tabRow(i)[1];
         QString fam = opt_font_tab.contains(name) ? opt_font_tab[name]->get() : QString();
         if (fam.isEmpty()) fam = ui_family;
+        QString in_fam = opt_font_tab_input.contains(name) ? opt_font_tab_input[name]->get() : QString();
         QWidget *page = nb->widget(i);
         if (auto *sa = qobject_cast<QScrollArea *>(page); sa && sa->widget()) page = sa->widget();
         QFont pf = QApplication::font();
         pf.setFamily(fam);
         page->setFont(pf);
         for (QWidget *w : page->findChildren<QWidget *>()) {
+            if (in_word_grid(w)) continue;
             QString role = w->property("fontRole").toString();
-            if (role.isEmpty() || role == "mono") continue;
-            QFont f = roleFont(role, mono);
-            f.setFamily(fam);
-            w->setFont(f);
+            bool input = qobject_cast<QLineEdit *>(w) || qobject_cast<QTextEdit *>(w) ||
+                         qobject_cast<QPlainTextEdit *>(w) || qobject_cast<QAbstractSpinBox *>(w) ||
+                         qobject_cast<QComboBox *>(w);
+            if (input) {
+                QFont f = role == "mono" ? mono : role.isEmpty() ? pf : roleFont(role, mono);
+                if (!in_fam.isEmpty()) f.setFamily(in_fam);
+                else if (role != "mono") f.setFamily(fam);
+                w->setFont(f);
+            } else if (!role.isEmpty() && role != "mono") {
+                QFont f = roleFont(role, mono);
+                f.setFamily(fam);
+                w->setFont(f);
+            }
         }
-        if (name == "notes" && notes) notes->set_family(fam);
+        QFont cells = mono;
+        if (!in_fam.isEmpty()) cells.setFamily(in_fam);
+        for (QWidget *w : page->findChildren<QWidget *>()) // WordGrid has no Q_OBJECT: test each widget
+            if (auto *g = dynamic_cast<WordGrid *>(w)) g->setCellFont(cells);
+        if (name == "notes" && notes) notes->set_family(in_fam.isEmpty() ? fam : in_fam);
     }
 }
 
 bool RadiogramApp::fonts_are_defaults() {
     for (Var *tv : opt_font_tab)
+        if (!tv->get().isEmpty()) return false;
+    for (Var *tv : opt_font_tab_input)
         if (!tv->get().isEmpty()) return false;
     return opt_font_ui.get().isEmpty() && opt_font_fixed.get().isEmpty() && opt_font_pdf.get() == default_pdf_family();
 }

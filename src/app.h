@@ -170,7 +170,10 @@ private:
     // View > Fonts > Screen text by tab: a family per tab name ("" = same as Screen text).
     QMap<QString, Var *> opt_font_tab;
     // ... and for that tab's input boxes and word blocks ("" = as the main Fonts settings).
-    QMap<QString, Var *> opt_font_tab_input;
+    QMap<QString, Var *> opt_font_tab_input; // Fields and word blocks (Map tab: the map's own labels)
+    QMap<QString, Var *> opt_font_tab_list;  // the list on the right while this tab is open
+    QMap<QString, Var *> opt_font_tab_pdf;   // PDFs made while this tab is open
+    void apply_open_tab_fonts();
     void apply_tab_fonts();
     QMenu *radiogram_menu = nullptr, *help_menu = nullptr;
     QAction *future_sep = nullptr, *future_action = nullptr;

@@ -97,6 +97,8 @@ public:
     virtual QPair<QDateTime, QString> nowTime() = 0;          // (time, Z / L / zone letters)
     virtual bool okToReplace(const QString &what, const QString &old, const QString &now) = 0;
     QFont mono, bold;
+    QFont out_font; // Text, WinLink and Send windows: the open tab's Fields font (else mono)
+    QFont outFont() const { return out_font.family().isEmpty() ? mono : out_font; }
     QMap<QString, QPointer<QWidget>> windows;               // open pop-ups by kind
 };
 

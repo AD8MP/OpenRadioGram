@@ -835,10 +835,10 @@ TextWindow::TextWindow(AppBase *a, const QString &title, const QString &t, int l
         lay->addWidget(box);
     }
     text = new QPlainTextEdit;
-    text->setFont(app->mono);
+    text->setFont(app->outFont());
     text->setLineWrapMode(QPlainTextEdit::NoWrap);
     text->setPlainText(t);
-    QFontMetrics fm(app->mono);
+    QFontMetrics fm(app->outFont());
     text->setMinimumSize(fm.horizontalAdvance('0') * (limit + 2) + 30, fm.lineSpacing() * 26 + 12);
     lay->addWidget(text, 1);
     int longest = 0;
@@ -889,7 +889,7 @@ VoiceWindow::VoiceWindow(AppBase *a, const Rec &r, Build b, const QString &title
                             "words and sound-alikes in the text should also be followed by I SPELL.",
                             nullptr, 640));
     text = new QTextEdit;
-    text->setFont(app->mono);
+    text->setFont(app->outFont());
     text->setReadOnly(true);
     text->setLineWrapMode(QTextEdit::WidgetWidth);
     lay->addWidget(text, 1);

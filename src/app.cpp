@@ -104,6 +104,10 @@ RadiogramApp::RadiogramApp() {
         opt_font_tab[name] = new Var(known_font(cfg.value("tab_fonts").toObject().value(name).toString(), QString()));
         opt_font_tab_input[name] =
             new Var(known_font(cfg.value("tab_input_fonts").toObject().value(name).toString(), QString()));
+        opt_font_tab_list[name] =
+            new Var(known_font(cfg.value("tab_list_fonts").toObject().value(name).toString(), QString()));
+        opt_font_tab_pdf[name] =
+            new Var(known_font(cfg.value("tab_pdf_fonts").toObject().value(name).toString(), QString()));
     }
     opt_font_fixed.set(known_font(cfg.value("font_fixed").toString(), QString()));
     opt_font_pdf.set(known_font(cfg.value("font_pdf").toString(), default_pdf_family()));
@@ -247,6 +251,8 @@ void RadiogramApp::build_menu() {
             opt_font_fixed.set("");
             for (Var *tv : opt_font_tab) tv->set("");
             for (Var *tv : opt_font_tab_input) tv->set("");
+            for (Var *tv : opt_font_tab_list) tv->set("");
+            for (Var *tv : opt_font_tab_pdf) tv->set("");
             opt_font_pdf.set(default_pdf_family());
             font_changed();
         } else {
@@ -277,18 +283,27 @@ void RadiogramApp::build_menu() {
         }
     };
     fonts->addSeparator();
-    add_group("Screen text", &opt_font_ui, system_ui_family, true);
-    add_group("Word blocks and text windows", &opt_font_fixed, system_fixed_family, true);
-    add_group("PDF files", &opt_font_pdf, QString(), false);
+    // Outside the tabs, and the starting point for every tab.
+    QMenu *prog = fonts->addMenu("Program");
+    add_group("Menus, toolbar, tab names and windows", &opt_font_ui, system_ui_family, true, prog);
+    add_group("Word blocks and text windows", &opt_font_fixed, system_fixed_family, true, prog);
+    add_group("PDF files", &opt_font_pdf, QString(), false, prog);
     fonts->addSeparator();
-    QMenu *by_tab = fonts->addMenu("Screen text by tab");
+    // Each tab keeps its own fonts.
     for (int i = 0; i < tabCount(); ++i) {
         QStringList t = tabRow(i);
-        QMenu *tm = by_tab->addMenu(t[0] + " tab");
-        add_group("Screen text (labels, titles and buttons)", opt_font_tab[t[1]], QString(), true, tm,
-                  "Same as Screen text");
-        add_group("Input boxes and word blocks", opt_font_tab_input[t[1]], QString(), true, tm,
-                  "Default (boxes as this tab's screen text, word blocks as Word blocks)");
+        QMenu *tm = fonts->addMenu(t[0] + " tab");
+        QString same = "Same as Program";
+        if (t[1] == "map") {
+            add_group("Labels", opt_font_tab[t[1]], QString(), true, tm, same);
+            add_group("Map labels", opt_font_tab_input[t[1]], QString(), true, tm, same);
+            continue;
+        }
+        add_group("Labels", opt_font_tab[t[1]], QString(), true, tm, same);
+        add_group(t[1] == "notes" ? "Fields and the note" : "Fields and word blocks", opt_font_tab_input[t[1]],
+                  QString(), true, tm, same);
+        add_group("List", opt_font_tab_list[t[1]], QString(), true, tm, same);
+        add_group("PDF files", opt_font_tab_pdf[t[1]], QString(), true, tm, same);
     }
     QMenu *theme = view->addMenu("Theme");
     auto *theme_grp = new QActionGroup(theme);
@@ -641,6 +656,7 @@ void RadiogramApp::tab_changed() {
     QMap<QString, QWidget *> frames{{"arrl", arrl_list}, {"ics", ics->list_frame}, {"notes", notes->list_frame}};
     for (auto it = frames.begin(); it != frames.end(); ++it) it.value()->setVisible(it.key() == shown);
     list_box->setVisible(shown != "map"); // the Map tab has its own legend in place of a list
+    apply_open_tab_fonts();
     refreshToolTab();
 }
 
@@ -1022,6 +1038,13 @@ void RadiogramApp::save_options() {
     for (auto it = opt_font_tab_input.begin(); it != opt_font_tab_input.end(); ++it)
         if (!it.value()->get().isEmpty()) ti[it.key()] = it.value()->get();
     cfg["tab_input_fonts"] = ti;
+    for (const auto &[key, m] : {std::make_pair(QString("tab_list_fonts"), &opt_font_tab_list),
+                                 std::make_pair(QString("tab_pdf_fonts"), &opt_font_tab_pdf)}) {
+        QJsonObject o;
+        for (auto it = m->begin(); it != m->end(); ++it)
+            if (!it.value()->get().isEmpty()) o[it.key()] = it.value()->get();
+        cfg[key] = o;
+    }
     save_config(cfg);
 }
 
@@ -1073,9 +1096,8 @@ void RadiogramApp::apply_tab_fonts() {
                          qobject_cast<QPlainTextEdit *>(w) || qobject_cast<QAbstractSpinBox *>(w) ||
                          qobject_cast<QComboBox *>(w);
             if (input) {
-                QFont f = role == "mono" ? mono : role.isEmpty() ? pf : roleFont(role, mono);
+                QFont f = role == "mono" ? mono : role.isEmpty() ? QApplication::font() : roleFont(role, mono);
                 if (!in_fam.isEmpty()) f.setFamily(in_fam);
-                else if (role != "mono") f.setFamily(fam);
                 w->setFont(f);
             } else if (!role.isEmpty() && role != "mono") {
                 QFont f = roleFont(role, mono);
@@ -1087,15 +1109,49 @@ void RadiogramApp::apply_tab_fonts() {
         if (!in_fam.isEmpty()) cells.setFamily(in_fam);
         for (QWidget *w : page->findChildren<QWidget *>()) // WordGrid has no Q_OBJECT: test each widget
             if (auto *g = dynamic_cast<WordGrid *>(w)) g->setCellFont(cells);
-        if (name == "notes" && notes) notes->set_family(in_fam.isEmpty() ? fam : in_fam);
+        if (name == "notes" && notes) notes->set_family(in_fam.isEmpty() ? QApplication::font().family() : in_fam);
+        if (name == "map")
+            if (QWidget *mv = page->findChild<QWidget *>("map_view")) {
+                QFont f = QApplication::font();
+                if (!in_fam.isEmpty()) f.setFamily(in_fam);
+                mv->setFont(f);
+            }
+    }
+    apply_open_tab_fonts();
+}
+
+// What follows the open tab: the list on the right, the PDF font and the Text / WinLink / Send windows.
+void RadiogramApp::apply_open_tab_fonts() {
+    if (!nb || !list_box) return;
+    QString name = active_tab();
+    auto pick = [&](const QMap<QString, Var *> &m) { return m.contains(name) ? m[name]->get() : QString(); };
+    QString lf = pick(opt_font_tab_list);
+    if (lf.isEmpty()) lf = QApplication::font().family();
+    QFont base = QApplication::font();
+    base.setFamily(lf);
+    list_box->setFont(base);
+    for (QWidget *w : list_box->findChildren<QWidget *>()) {
+        QString role = w->property("fontRole").toString();
+        QFont f = role.isEmpty() || role == "mono" ? base : roleFont(role, mono);
+        f.setFamily(lf);
+        w->setFont(f);
+    }
+    QString pf = pick(opt_font_tab_pdf);
+    set_pdf_family(pf.isEmpty() ? opt_font_pdf.get() : pf);
+    QString of = pick(opt_font_tab_input);
+    out_font = QFont();
+    if (!of.isEmpty() && name != "map") {
+        out_font = mono;
+        out_font.setFamily(of);
     }
 }
 
 bool RadiogramApp::fonts_are_defaults() {
     for (Var *tv : opt_font_tab)
         if (!tv->get().isEmpty()) return false;
-    for (Var *tv : opt_font_tab_input)
-        if (!tv->get().isEmpty()) return false;
+    for (auto *m : {&opt_font_tab_input, &opt_font_tab_list, &opt_font_tab_pdf})
+        for (Var *tv : *m)
+            if (!tv->get().isEmpty()) return false;
     return opt_font_ui.get().isEmpty() && opt_font_fixed.get().isEmpty() && opt_font_pdf.get() == default_pdf_family();
 }
 
@@ -1103,17 +1159,10 @@ void RadiogramApp::font_changed() {
     if (font_defaults_action) font_defaults_action->setChecked(fonts_are_defaults());
     for (auto &[a, vv] : font_actions) a->setChecked(vv.first->get() == vv.second);
     apply_fonts();
-    set_pdf_family(opt_font_pdf.get());
+    apply_open_tab_fonts();
     save_options();
     scale_columns();
-    QStringList own;
-    for (int i = 0; i < tabCount(); ++i)
-        if (!opt_font_tab[tabRow(i)[1]]->get().isEmpty())
-            own << tabRow(i)[0] + " " + opt_font_tab[tabRow(i)[1]]->get();
-    setStatus(QString("Fonts: screen text %1, word blocks %2, PDF files %3%4")
-                  .arg(opt_font_ui.get().isEmpty() ? "System" : opt_font_ui.get(),
-                       opt_font_fixed.get().isEmpty() ? "System" : opt_font_fixed.get(), opt_font_pdf.get(),
-                       own.isEmpty() ? QString() : "; " + own.join(", ")));
+    setStatus("Fonts saved");
 }
 
 void RadiogramApp::zone_changed() {

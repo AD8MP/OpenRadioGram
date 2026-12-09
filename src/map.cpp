@@ -514,6 +514,7 @@ void build_map_tab(QWidget *page) {
     auto *row = new QHBoxLayout(page);
     row->setContentsMargins(0, 0, 0, 0);
     auto *map = new MapView;
+    map->setObjectName("map_view");
     row->addWidget(map, 1);
 
     auto *side = new QWidget;

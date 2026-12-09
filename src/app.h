@@ -167,6 +167,9 @@ private:
     QMap<QString, QAction *> view_actions;
     QAction *font_defaults_action = nullptr;
     QList<QPair<QAction *, std::pair<Var *, QString>>> font_actions;
+    // View > Fonts > Screen text by tab: a family per tab name ("" = same as Screen text).
+    QMap<QString, Var *> opt_font_tab;
+    void apply_tab_fonts();
     QMenu *radiogram_menu = nullptr, *help_menu = nullptr;
     QAction *future_sep = nullptr, *future_action = nullptr;
     QLabel *status_label = nullptr, *lbl_clock = nullptr;

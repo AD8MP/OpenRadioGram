@@ -68,6 +68,58 @@ Database::Database(const QString &p) : path(p) {
     exec("CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY AUTOINCREMENT, "
          "title TEXT DEFAULT '', body TEXT DEFAULT '', created TEXT, updated TEXT)");
     if (!table_columns("notes").contains("locked")) exec("ALTER TABLE notes ADD COLUMN locked TEXT DEFAULT ''");
+    exec("CREATE TABLE IF NOT EXISTS nts_nets (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT, updated TEXT)");
+    {
+        QSet<QString> have = table_columns("nts_nets");
+        for (const auto &c : NET_FIELDS)
+            if (!have.contains(c)) exec("ALTER TABLE nts_nets ADD COLUMN " + c + " TEXT DEFAULT ''");
+    }
+    exec("CREATE TABLE IF NOT EXISTS app_meta (key TEXT PRIMARY KEY, value TEXT DEFAULT '')");
+    commit();
+}
+
+const QStringList Database::NET_FIELDS = {"region", "state", "name", "abbrev", "freq", "mode", "times", "zone",
+                                          "days", "contacted", "remarks", "source", "seed"};
+
+QList<Rec> Database::net_list() { return query("SELECT * FROM nts_nets ORDER BY id"); }
+
+qint64 Database::net_store(const Rec &rec, std::optional<qint64> id) {
+    QString nw = now();
+    QVariantList args;
+    for (const auto &c : NET_FIELDS) args << rec.value(c);
+    if (id) {
+        QStringList sets;
+        for (const auto &c : NET_FIELDS) sets << c + "=?";
+        args << nw << *id;
+        exec("UPDATE nts_nets SET " + sets.join(", ") + ", updated=? WHERE id=?", args);
+        if (changes()) {
+            commit();
+            return *id;
+        }
+        args.removeLast();
+        args.removeLast();
+    }
+    QStringList marks;
+    for (int i = 0; i < NET_FIELDS.size() + 2; ++i) marks << "?";
+    args << nw << nw;
+    exec("INSERT INTO nts_nets (" + NET_FIELDS.join(", ") + ", created, updated) VALUES (" + marks.join(", ") + ")", args);
+    qint64 rid = last_rowid();
+    commit();
+    return rid;
+}
+
+void Database::net_delete(qint64 id) {
+    exec("DELETE FROM nts_nets WHERE id=?", {id});
+    commit();
+}
+
+QString Database::meta(const QString &key) {
+    auto rows = query("SELECT value FROM app_meta WHERE key=?", {key});
+    return rows.isEmpty() ? QString() : rows[0].value("value");
+}
+
+void Database::set_meta(const QString &key, const QString &value) {
+    exec("INSERT OR REPLACE INTO app_meta (key, value) VALUES (?, ?)", {key, value});
     commit();
 }
 

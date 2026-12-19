@@ -76,6 +76,7 @@ bool RadiogramApp::use_database(const QString &path, const QString &title, std::
     cfg["db_path"] = path;
     save_config(cfg);
     for (FormPanel *f : forms()) f->after_db_change();
+    if (nets_refresh) nets_refresh();
     announce_migration();
     return true;
 }

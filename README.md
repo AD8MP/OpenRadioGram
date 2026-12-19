@@ -21,7 +21,8 @@ Close OpenRadioGram and replace `OpenRadioGram.exe` with the new one. Your messa
 
 ## What it does
 
-- RadioGram, Service Message, ICS 213, ICS 213 Radiogram, Notes and Map tabs
+- RadioGram, Service Message, ICS 213, ICS 213 Radiogram, Notes, Map and Nets tabs
+- Nets tab: a running list of about 350 US traffic nets (NTS area, region and state nets and more) with times shown in your own time zone
 - Message numbers filled in for you: the next number for your station this year
 - PDF, text, WinLink text and a voice script for each message
 - Books, the station log, ORIG / DLVD records and the NTS 2.0 delivery standard
@@ -53,7 +54,7 @@ See [`BUILD.txt`](BUILD.txt) for details, including the one-file static Windows 
 | `consts.json` | Constant tables and the User Guide text; built in as `src/consts_data.cpp` |
 | `resources` | Icon, splash picture and Windows version details |
 | `third_party/sqlite` | SQLite, built into the program |
-| `tools` | Scripts that make the built-in splash picture and map data |
+| `tools` | Scripts that make the built-in splash picture, map data and starting nets list (`parse_rri.py`, `merge.py`) |
 | `download` | The ready-built Windows program, zipped (not needed to change the program) |
 | `tests` | Checks of the C++ rules and formats against the Python program |
 | [`Version history.md`](Version%20history.md) | What changed in each version |

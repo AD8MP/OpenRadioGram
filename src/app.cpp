@@ -3,6 +3,7 @@
 #include "consts.h"
 #include "pdf.h"
 #include "map.h"
+#include "nets.h"
 #include <QApplication>
 #include <QLineEdit>
 #include <QTextEdit>
@@ -172,7 +173,7 @@ void RadiogramApp::clear_shortcut_or_copy(bool &handled) {
     if (auto *t = qobject_cast<QPlainTextEdit *>(w); t && t->textCursor().hasSelection()) return;
     if (auto *t = qobject_cast<QTextEdit *>(w); t && t->textCursor().hasSelection()) return;
     QString tab = active_tab();
-    if (tab == "notes" || tab == "service" || tab == "hxi" || tab == "map") return;
+    if (tab == "notes" || tab == "service" || tab == "hxi" || tab == "map" || tab == "nets") return;
     act("clear_form");
     handled = true;
 }
@@ -294,6 +295,12 @@ void RadiogramApp::build_menu() {
         QStringList t = tabRow(i);
         QMenu *tm = fonts->addMenu(t[0] + " tab");
         QString same = "Same as Program";
+        if (t[1] == "nets") {
+            add_group("Labels", opt_font_tab[t[1]], QString(), true, tm, same);
+            add_group("Fields", opt_font_tab_input[t[1]], QString(), true, tm, same);
+            add_group("List", opt_font_tab_list[t[1]], QString(), true, tm, same);
+            continue;
+        }
         if (t[1] == "map") {
             add_group("Labels", opt_font_tab[t[1]], QString(), true, tm, same);
             add_group("Map labels", opt_font_tab_input[t[1]], QString(), true, tm, same);
@@ -352,6 +359,7 @@ void RadiogramApp::build_menu() {
         QObject::connect(a, &QAction::triggered, this, [this, val]() {
             opt_zone.set(val);
             zone_changed();
+            if (nets_retime) nets_retime();
         });
     };
     add_zone(QString("System time zone (%1)").arg(system_zone_abbrev()), SYSTEM_ZONE);
@@ -554,6 +562,7 @@ void RadiogramApp::build_ui() {
     service = new ServicePanel(this, tabs["service"]);
     hxi = new RadiogramICSPanel(this, tabs["hxi"]);
     build_map_tab(tabs["map"]);
+    build_nets_tab(this, tabs["nets"]);
     paint_tabs();
 }
 
@@ -655,7 +664,7 @@ void RadiogramApp::tab_changed() {
     QString shown = active_form();
     QMap<QString, QWidget *> frames{{"arrl", arrl_list}, {"ics", ics->list_frame}, {"notes", notes->list_frame}};
     for (auto it = frames.begin(); it != frames.end(); ++it) it.value()->setVisible(it.key() == shown);
-    list_box->setVisible(shown != "map"); // the Map tab has its own legend in place of a list
+    list_box->setVisible(shown != "map" && shown != "nets"); // Map and Nets have their own lists
     apply_open_tab_fonts();
     refreshToolTab();
 }
@@ -1110,6 +1119,13 @@ void RadiogramApp::apply_tab_fonts() {
         for (QWidget *w : page->findChildren<QWidget *>()) // WordGrid has no Q_OBJECT: test each widget
             if (auto *g = dynamic_cast<WordGrid *>(w)) g->setCellFont(cells);
         if (name == "notes" && notes) notes->set_family(in_fam.isEmpty() ? QApplication::font().family() : in_fam);
+        if (name == "nets")
+            if (QWidget *nt = page->findChild<QWidget *>("nets_table")) {
+                QString lf = opt_font_tab_list.contains(name) ? opt_font_tab_list[name]->get() : QString();
+                QFont f = QApplication::font();
+                f.setFamily(lf.isEmpty() ? fam : lf);
+                nt->setFont(f);
+            }
         if (name == "map")
             if (QWidget *mv = page->findChild<QWidget *>("map_view")) {
                 QFont f = QApplication::font();

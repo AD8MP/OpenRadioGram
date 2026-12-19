@@ -1,0 +1,746 @@
+// Nets tab: see nets.h.
+#include "nets.h"
+#include "app.h"
+#include "consts.h"
+#include "core.h"
+#include <QCheckBox>
+#include <QComboBox>
+#include <QDate>
+#include <QDateTime>
+#include <QGridLayout>
+#include <QGroupBox>
+#include <QHBoxLayout>
+#include <QHeaderView>
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QLabel>
+#include <QLineEdit>
+#include <QPlainTextEdit>
+#include <QPushButton>
+#include <QRegularExpression>
+#include <QSplitter>
+#include <QTableWidget>
+#include <QTimeZone>
+#include <QVBoxLayout>
+#include <memory>
+
+namespace nets {
+static const QStringList DAY_NAMES = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+// short names for the Zone box, and the Options > Time Zone entry each stands for
+static const QList<QPair<QString, QString>> ZONES = {
+    {"UTC", "UTC"},
+    {"Atlantic", "Atlantic (UTC-4)"},
+    {"Eastern", "Eastern (UTC-5)"},
+    {"Central", "Central (UTC-6)"},
+    {"Mountain", "Mountain (UTC-7)"},
+    {"Arizona", "Arizona (UTC-7, no daylight time)"},
+    {"Pacific", "Pacific (UTC-8)"},
+    {"Alaska", "Alaska (UTC-9)"},
+    {"Hawaii", "Hawaii (UTC-10, no daylight time)"},
+};
+// a region code and what it covers, for the Region box
+static const QList<QPair<QString, QString>> REGIONS = {
+    {"EAN", "Eastern Area Net"},          {"CAN", "Central Area Net"},
+    {"WAN", "Western Area Net"},          {"IATN", "International / interarea traffic network"},
+    {"EAN/1RN", "CT MA ME NH RI VT"},     {"EAN/2RN", "NJ NY"},
+    {"EAN/3RN", "DE DC MD PA"},           {"EAN/4RN", "FL GA NC PR SC VA VI"},
+    {"EAN/8RN", "MI OH WV"},              {"CAN/5RN", "AL AR LA MS OK TN TX"},
+    {"CAN/9RN", "IL IN KY WI"},           {"CAN/TEN", "IA KS MN MO ND NE SD"},
+    {"WAN/6RN", "CA HI NV"},              {"WAN/7RN", "AK ID MT OR WA"},
+    {"WAN/TWN", "AZ CO NM UT WY"},        {"Independent", "Not part of a region"},
+};
+
+int days_mask(const QString &text) {
+    QString t = text.trimmed().toUpper();
+    if (t.isEmpty()) return 0;
+    if (t.contains("DAILY") || t.contains("EVERY DAY")) return 127;
+    auto idx = [](const QString &w) -> int {
+        static const QStringList full = {"SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"};
+        for (int i = 0; i < 7; ++i)
+            if (w == DAY_NAMES[i].toUpper() || w == full[i] || (w.size() >= 3 && full[i].startsWith(w))) return i;
+        return -1;
+    };
+    int mask = 0;
+    static const QRegularExpression sep("[\\s,/;&]+");
+    for (const QString &part : t.split(sep, Qt::SkipEmptyParts)) {
+        QStringList ends = part.split('-');
+        if (ends.size() == 2) {
+            int a = idx(ends[0]), b = idx(ends[1]);
+            if (a < 0 || b < 0) continue;
+            for (int i = a;; i = (i + 1) % 7) {
+                mask |= 1 << i;
+                if (i == b) break;
+            }
+        } else if (int i = idx(part); i >= 0) {
+            mask |= 1 << i;
+        }
+    }
+    return mask;
+}
+
+QString days_text(int mask) {
+    if (mask == 127) return "Daily";
+    if (mask == 0b0111110) return "Mon-Fri";
+    if (mask == 0b1111110) return "Mon-Sat";
+    if (mask == 0b1000001) return "Sat Sun";
+    QStringList l;
+    for (int i = 0; i < 7; ++i)
+        if (mask & (1 << i)) l << DAY_NAMES[i];
+    return l.join(' ');
+}
+
+static QString full_zone(const QString &label) {
+    for (const auto &z : ZONES)
+        if (z.first == label) return z.second;
+    return QString();
+}
+
+// The zone of the computer's "local" time, as a short name (for times saved as 1915L).
+static QString local_label(const QString &opt_zone) {
+    for (const auto &z : ZONES)
+        if (z.second == opt_zone) return z.first;
+    int h = QTimeZone::systemTimeZone().standardTimeOffset(QDateTime::currentDateTime()) / 3600;
+    static const QMap<int, QString> by_hours = {{0, "UTC"},     {-4, "Atlantic"}, {-5, "Eastern"}, {-6, "Central"},
+                                                {-7, "Mountain"}, {-8, "Pacific"}, {-9, "Alaska"},  {-10, "Hawaii"}};
+    return by_hours.value(h, "Eastern");
+}
+
+QString zone_label(const QString &stored) {
+    QString s = stored.trimmed();
+    for (const auto &z : ZONES)
+        if (s.compare(z.first, Qt::CaseInsensitive) == 0 || s == z.second) return z.first;
+    static const QMap<QString, QString> abbr = {{"Z", "UTC"},       {"ET", "Eastern"},  {"EST", "Eastern"}, {"EDT", "Eastern"},
+                                                {"CT", "Central"},  {"CST", "Central"}, {"CDT", "Central"}, {"MT", "Mountain"},
+                                                {"MST", "Mountain"}, {"MDT", "Mountain"}, {"PT", "Pacific"}, {"PST", "Pacific"},
+                                                {"PDT", "Pacific"}, {"AKT", "Alaska"}, {"HT", "Hawaii"},  {"HST", "Hawaii"}};
+    return abbr.value(s.toUpper());
+}
+
+// seconds to add to UTC to get the time in `label` today
+static int offset_secs(const QString &label) {
+    if (label == "UTC") return 0;
+    QString full = full_zone(label);
+    QDateTime u = QDateTime::currentDateTimeUtc();
+    if (full.isEmpty()) return QDateTime::currentDateTime().offsetFromUtc();
+    QDateTime local = zone_now(full, u).first;
+    QDateTime naive_u(u.date(), u.time(), QTimeZone::utc());
+    return int(naive_u.secsTo(local) / 60) * 60;
+}
+
+int utc_minutes(const QString &hhmm, const QString &zone) {
+    static const QRegularExpression re("^(\\d{2})(\\d{2})$");
+    auto m = re.match(hhmm);
+    if (!m.hasMatch() || zone.isEmpty()) return -1;
+    int mins = m.captured(1).toInt() * 60 + m.captured(2).toInt();
+    return ((mins - offset_secs(zone) / 60) % 1440 + 1440) % 1440;
+}
+
+// "7:30 pm", "1930", "19:30", "730" -> "1930"; "" when it can't be read
+static QString parse_time(const QString &text) {
+    QString t = text.trimmed().toUpper().remove(' ');
+    if (t.isEmpty()) return QString();
+    static const QRegularExpression re("^(\\d{1,2}):?(\\d{2})(AM|PM|A|P)?$");
+    auto m = re.match(t);
+    if (!m.hasMatch()) return QString();
+    int h = m.captured(1).toInt(), mi = m.captured(2).toInt();
+    QString ap = m.captured(3);
+    if (!ap.isEmpty()) {
+        if (h < 1 || h > 12) return QString();
+        if (ap.startsWith('P') && h != 12) h += 12;
+        if (ap.startsWith('A') && h == 12) h = 0;
+    }
+    if (h > 23 || mi > 59) return QString();
+    return QString("%1%2").arg(h, 2, 10, QChar('0')).arg(mi, 2, 10, QChar('0'));
+}
+
+static double first_freq(const QString &f) {
+    static const QRegularExpression re("(\\d+(?:\\.\\d+)?)");
+    auto m = re.match(f);
+    return m.hasMatch() ? m.captured(1).toDouble() : 0;
+}
+} // namespace nets
+
+using namespace nets;
+
+namespace {
+// sorts by a number kept with the cell rather than by its text
+class NumItem : public QTableWidgetItem {
+public:
+    NumItem(const QString &text, double v) : QTableWidgetItem(text) { setData(Qt::UserRole, v); }
+    bool operator<(const QTableWidgetItem &o) const override {
+        return data(Qt::UserRole).toDouble() < o.data(Qt::UserRole).toDouble();
+    }
+};
+
+struct NetsTab {
+    RadiogramApp *app;
+    QTableWidget *table = nullptr;
+    QLineEdit *find = nullptr;
+    QComboBox *f_region = nullptr, *f_mode = nullptr, *f_day = nullptr;
+    QLabel *count = nullptr;
+    // the form
+    QComboBox *region = nullptr, *state = nullptr, *mode = nullptr, *zone = nullptr;
+    QLineEdit *name = nullptr, *abbrev = nullptr, *freq = nullptr, *time = nullptr, *contacted = nullptr,
+              *source = nullptr;
+    QLabel *your_time = nullptr;
+    QCheckBox *daily = nullptr;
+    QList<QCheckBox *> day_boxes;
+    QPlainTextEdit *notes = nullptr;
+    std::optional<qint64> current;
+    QList<Rec> rows;
+    bool loading = false, dirty = false;
+
+    Database *db() { return app->db.get(); }
+
+    QString user_zone_abbrev() { return zone_now(app->time_zone_setting()).second; }
+    int user_offset_secs() {
+        QString z = app->time_zone_setting();
+        for (const auto &p : ZONES)
+            if (p.second == z) return offset_secs(p.first);
+        return QDateTime::currentDateTime().offsetFromUtc();
+    }
+    // "1915 EST", with a note when it falls on another day than the net's own
+    QString your_time_text(const Rec &r, int *sort_key = nullptr) {
+        QString hhmm = r.value("times"), z = r.value("zone");
+        int u = utc_minutes(hhmm, z);
+        if (sort_key) *sort_key = u < 0 ? 99999 : 0;
+        if (u < 0) return QString();
+        int net_local = hhmm.left(2).toInt() * 60 + hhmm.mid(2).toInt();
+        // minutes from the net's own midnight to the start, in my time; < 0 or >= 1440 means another day
+        int mine_abs = net_local - offset_secs(z) / 60 + user_offset_secs() / 60;
+        int day_shift = mine_abs < 0 ? -1 : mine_abs >= 1440 ? 1 : 0;
+        int mine = (mine_abs % 1440 + 1440) % 1440;
+        if (sort_key) *sort_key = mine;
+        QString t = QString("%1%2 %3").arg(mine / 60, 2, 10, QChar('0')).arg(mine % 60, 2, 10, QChar('0')).arg(user_zone_abbrev());
+        if (day_shift > 0) t += " (next day)";
+        if (day_shift < 0) t += " (day before)";
+        return t;
+    }
+
+    // ---- data
+    void migrate_legacy() {
+        // nets saved by the older program: times such as "22:15L" or "1030Z", no zone
+        for (const Rec &r : db()->net_list()) {
+            if (!r.value("zone").isEmpty() || r.value("times").isEmpty()) continue;
+            QString t = r.value("times").trimmed().toUpper();
+            QString z = t.endsWith('Z') ? "UTC" : local_label(app->time_zone_setting());
+            QString hhmm = parse_time(t.remove(QRegularExpression("[ZL]$")));
+            if (hhmm.isEmpty()) continue;
+            Rec nr = r;
+            nr["times"] = hhmm;
+            nr["zone"] = z;
+            int m = days_mask(nr.value("days"));
+            if (m) nr["days"] = days_text(m);
+            db()->net_store(nr, r.value("id").toLongLong());
+        }
+    }
+
+    void seed() {
+        static const int SEED_VERSION = 1;
+        if (db()->meta("nets_seed").toInt() >= SEED_VERSION) return;
+        QList<Rec> have = db()->net_list();
+        QSet<QString> seeded;
+        for (const Rec &r : have)
+            if (!r.value("seed").isEmpty()) seeded << r.value("seed");
+        int added = 0;
+        for (const QJsonValue &v : consts::get("NETS_SEED").toArray()) {
+            QJsonObject o = v.toObject();
+            Rec s;
+            s["region"] = o.value("region").toString();
+            s["state"] = o.value("state").toString();
+            s["name"] = o.value("name").toString();
+            s["abbrev"] = o.value("abbrev").toString();
+            s["freq"] = o.value("freq").toString();
+            s["mode"] = o.value("mode").toString();
+            s["times"] = o.value("time").toString();
+            s["zone"] = o.value("zone").toString();
+            s["days"] = o.value("days").toString();
+            s["remarks"] = o.value("notes").toString();
+            s["source"] = o.value("source").toString();
+            s["seed"] = QString::number(o.value("seed").toInt());
+            if (seeded.contains(s["seed"])) continue;
+            // already in the list (typed in by hand)? fill in its empty boxes instead
+            int su = utc_minutes(s["times"], s["zone"]);
+            double sf = first_freq(s["freq"]);
+            bool merged = false;
+            for (Rec &r : have) {
+                if (!r.value("seed").isEmpty()) continue;
+                if (su < 0 || utc_minutes(r.value("times"), r.value("zone")) != su) continue;
+                if (sf <= 0 || std::abs(first_freq(r.value("freq")) - sf) > 0.0005) continue;
+                if (!r.value("state").isEmpty() && !s["state"].isEmpty() && r.value("state") != s["state"]) continue;
+                int rd = days_mask(r.value("days")), sd = days_mask(s["days"]);
+                if (rd && sd && !(rd & sd)) continue;
+                for (const char *k : {"region", "state", "abbrev", "mode", "days", "source"})
+                    if (r.value(k).isEmpty()) r[k] = s[k];
+                if (r.value("remarks").isEmpty()) r["remarks"] = s["remarks"];
+                r["seed"] = s["seed"];
+                db()->net_store(r, r.value("id").toLongLong());
+                merged = true;
+                break;
+            }
+            if (!merged) {
+                db()->net_store(s);
+                ++added;
+            }
+        }
+        db()->set_meta("nets_seed", QString::number(SEED_VERSION));
+        if (added) app->setStatus(QString("Nets tab: added %1 traffic nets to this data file").arg(added));
+    }
+
+    void reload() {
+        if (!db()) return;
+        migrate_legacy();
+        seed();
+        rows = db()->net_list();
+        // filters offer what is in the list
+        auto fill = [](QComboBox *c, const QString &all, QStringList items) {
+            QString keep = c->currentText();
+            items.removeDuplicates();
+            items.removeAll(QString());
+            items.sort(Qt::CaseInsensitive);
+            QSignalBlocker b(c);
+            c->clear();
+            c->addItem(all);
+            c->addItems(items);
+            int i = c->findText(keep);
+            c->setCurrentIndex(i < 0 ? 0 : i);
+        };
+        QStringList regs, modes;
+        for (const Rec &r : rows) {
+            regs << r.value("region");
+            modes << r.value("mode");
+        }
+        fill(f_region, "All regions", regs);
+        fill(f_mode, "All modes", modes);
+        show_rows();
+    }
+
+    bool matches(const Rec &r) {
+        if (f_region->currentIndex() > 0 && r.value("region") != f_region->currentText()) return false;
+        if (f_mode->currentIndex() > 0 && r.value("mode") != f_mode->currentText()) return false;
+        if (int d = f_day->currentIndex(); d > 0) {
+            int want = d == 1 ? QDate::currentDate().dayOfWeek() % 7 : d - 2;   // Qt: Mon 1 .. Sun 7
+            int m = days_mask(r.value("days"));
+            if (m && !(m & (1 << want))) return false;
+        }
+        QString term = find->text().trimmed();
+        if (term.isEmpty()) return true;
+        for (const char *k : {"region", "state", "name", "abbrev", "freq", "mode", "days", "remarks", "source"})
+            if (r.value(k).contains(term, Qt::CaseInsensitive)) return true;
+        return false;
+    }
+
+    void show_rows() {
+        QSignalBlocker b(table);
+        table->setSortingEnabled(false);
+        table->setRowCount(0);
+        int shown = 0;
+        for (const Rec &r : rows) {
+            if (!matches(r)) continue;
+            int row = table->rowCount();
+            table->insertRow(row);
+            auto put = [&](int col, QTableWidgetItem *it) {
+                it->setFlags(it->flags() & ~Qt::ItemIsEditable);
+                table->setItem(row, col, it);
+            };
+            auto *first = new QTableWidgetItem(r.value("region"));
+            first->setData(Qt::UserRole + 1, r.value("id").toLongLong());
+            put(0, first);
+            put(1, new QTableWidgetItem(r.value("state")));
+            put(2, new QTableWidgetItem(r.value("name")));
+            put(3, new QTableWidgetItem(r.value("abbrev")));
+            put(4, new NumItem(r.value("freq"), first_freq(r.value("freq"))));
+            put(5, new QTableWidgetItem(r.value("mode")));
+            put(6, new QTableWidgetItem(r.value("times")));
+            put(7, new QTableWidgetItem(r.value("zone")));
+            int key = 0;
+            QString yt = your_time_text(r, &key);
+            put(8, new NumItem(yt, key));
+            int dm = days_mask(r.value("days"));
+            put(9, new QTableWidgetItem(dm ? days_text(dm) : r.value("days")));
+            put(10, new QTableWidgetItem(r.value("contacted")));
+            QString nt = r.value("remarks");
+            auto *ni = new QTableWidgetItem(nt.section('\n', 0, 0));
+            ni->setToolTip(nt + (r.value("source").isEmpty() ? QString() : "\n\nSource: " + r.value("source")));
+            put(11, ni);
+            ++shown;
+        }
+        table->setSortingEnabled(true);
+        count->setText(QString("%1 of %2 nets").arg(shown).arg(rows.size()));
+        if (current) select_id(*current);
+    }
+
+    void select_id(qint64 id) {
+        for (int i = 0; i < table->rowCount(); ++i)
+            if (table->item(i, 0)->data(Qt::UserRole + 1).toLongLong() == id) {
+                QSignalBlocker b(table);
+                table->selectRow(i);
+                table->scrollToItem(table->item(i, 0));
+                return;
+            }
+    }
+
+    // ---- the form
+    void set_days(int mask) {
+        loading = true;
+        daily->setChecked(mask == 127);
+        for (int i = 0; i < 7; ++i) day_boxes[i]->setChecked(mask & (1 << i));
+        loading = false;
+    }
+    int get_days() {
+        int m = 0;
+        for (int i = 0; i < 7; ++i)
+            if (day_boxes[i]->isChecked()) m |= 1 << i;
+        return m;
+    }
+
+    void fill(const Rec &r) {
+        loading = true;
+        region->setCurrentText(r.value("region"));
+        state->setCurrentText(r.value("state"));
+        name->setText(r.value("name"));
+        abbrev->setText(r.value("abbrev"));
+        freq->setText(r.value("freq"));
+        mode->setCurrentText(r.value("mode"));
+        time->setText(r.value("times"));
+        int zi = zone->findText(r.value("zone").isEmpty() ? local_label(app->time_zone_setting()) : r.value("zone"));
+        zone->setCurrentIndex(zi < 0 ? 0 : zi);
+        contacted->setText(r.value("contacted"));
+        notes->setPlainText(r.value("remarks"));
+        source->setText(r.value("source"));
+        loading = false;
+        int dm = days_mask(r.value("days"));
+        set_days(dm);
+        if (!dm && !r.value("days").isEmpty() && notes->toPlainText().indexOf(r.value("days")) < 0) {
+            // days the boxes can't show (e.g. "1st Mon") stay in the notes
+            loading = true;
+            notes->setPlainText((r.value("remarks") + "\nDays: " + r.value("days")).trimmed());
+            loading = false;
+        }
+        update_your_time();
+        dirty = false;
+    }
+
+    Rec collect() {
+        Rec r;
+        if (current)
+            for (const Rec &x : rows)
+                if (x.value("id").toLongLong() == *current) r = x;
+        r["region"] = region->currentText().trimmed();
+        r["state"] = state->currentText().trimmed().toUpper();
+        r["name"] = name->text().trimmed();
+        r["abbrev"] = abbrev->text().trimmed().toUpper();
+        r["freq"] = freq->text().trimmed();
+        r["mode"] = mode->currentText().trimmed();
+        r["times"] = parse_time(time->text());
+        r["zone"] = zone->currentText();
+        r["days"] = days_text(get_days());
+        r["contacted"] = contacted->text().trimmed();
+        r["remarks"] = notes->toPlainText().trimmed();
+        r["source"] = source->text().trimmed();
+        return r;
+    }
+
+    void update_your_time() {
+        Rec r;
+        r["times"] = parse_time(time->text());
+        r["zone"] = zone->currentText();
+        QString t = your_time_text(r);
+        your_time->setText(time->text().trimmed().isEmpty() ? QString()
+                           : t.isEmpty()                    ? "Type the time as HHMM, e.g. 1930"
+                                                            : "Your time: " + t);
+    }
+
+    void changed() {
+        if (loading) return;
+        dirty = true;
+        update_your_time();
+    }
+
+    bool ok_to_leave() {
+        if (!dirty) return true;
+        int a = mb::askyesnocancel("Nets", "Save the changes to this net first?", app);
+        if (a < 0) return false;
+        if (a > 0) return save();
+        dirty = false;
+        return true;
+    }
+
+    void new_net() {
+        if (!ok_to_leave()) return;
+        current.reset();
+        Rec r;
+        r["zone"] = local_label(app->time_zone_setting());
+        if (f_region->currentIndex() > 0) r["region"] = f_region->currentText();
+        table->clearSelection();
+        fill(r);
+        name->setFocus();
+        app->setStatus("New net (not yet saved): fill in the boxes, then Save");
+    }
+
+    bool save() {
+        Rec r = collect();
+        if (r["name"].isEmpty()) {
+            mb::showwarning("Nets", "Please enter the net's name.", app);
+            name->setFocus();
+            return false;
+        }
+        if (!time->text().trimmed().isEmpty() && r["times"].isEmpty()) {
+            mb::showwarning("Nets", "The start time '" + time->text() +
+                                        "' could not be read. Type it as HHMM (24-hour), e.g. 1930, or as 7:30 PM.", app);
+            time->setFocus();
+            return false;
+        }
+        current = db()->net_store(r, current);
+        dirty = false;
+        rows = db()->net_list();
+        show_rows();
+        fill(collect_saved());
+        app->setStatus("Saved net: " + r["name"]);
+        return true;
+    }
+    Rec collect_saved() {
+        for (const Rec &x : rows)
+            if (current && x.value("id").toLongLong() == *current) return x;
+        return Rec();
+    }
+
+    void delete_net() {
+        if (!current) return;
+        Rec r = collect_saved();
+        if (!mb::askyesno("Delete net", "Delete " + r.value("name") + " " + r.value("times") + " " + r.value("zone") +
+                                            " from the list?", app))
+            return;
+        db()->net_delete(*current);
+        current.reset();
+        dirty = false;
+        rows = db()->net_list();
+        show_rows();
+        fill(Rec());
+        app->setStatus("Net deleted");
+    }
+
+    void selected() {
+        auto items = table->selectedItems();
+        if (items.isEmpty()) return;
+        qint64 id = table->item(items.first()->row(), 0)->data(Qt::UserRole + 1).toLongLong();
+        if (current && *current == id) return;
+        if (!ok_to_leave()) {
+            if (current) select_id(*current);
+            return;
+        }
+        current = id;
+        fill(collect_saved());
+    }
+};
+
+QWidget *labelled(const QString &text, QWidget *w, QGridLayout *g, int row, int col, int span = 1) {
+    auto *l = new QLabel(text);
+    l->setBuddy(w);
+    g->addWidget(l, row, col, Qt::AlignRight);
+    g->addWidget(w, row, col + 1, 1, span);
+    return w;
+}
+} // namespace
+
+void build_nets_tab(RadiogramApp *app, QWidget *page) {
+    auto tab = std::make_shared<NetsTab>();
+    NetsTab *t = tab.get();
+    t->app = app;
+    auto *col = new QVBoxLayout(page);
+    col->setContentsMargins(6, 4, 6, 4);
+
+    auto *title = new QLabel("<b>Traffic nets</b>: NTS area, region and section nets and other traffic nets across "
+                             "the US. Click a net to see or change it; click a column title to sort.");
+    title->setWordWrap(true);
+    col->addWidget(title);
+
+    auto *bar = new QHBoxLayout;
+    bar->addWidget(new QLabel("Find"));
+    t->find = new QLineEdit;
+    t->find->setPlaceholderText("name, acronym, state, frequency, notes...");
+    t->find->setClearButtonEnabled(true);
+    bar->addWidget(t->find, 2);
+    t->f_region = new QComboBox;
+    t->f_mode = new QComboBox;
+    t->f_day = new QComboBox;
+    t->f_day->addItems({"Any day", "Today", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"});
+    bar->addWidget(t->f_region);
+    bar->addWidget(t->f_mode);
+    bar->addWidget(t->f_day);
+    t->count = new QLabel;
+    bar->addWidget(t->count);
+    col->addLayout(bar);
+
+    auto *split = new QSplitter(Qt::Vertical);
+    t->table = new QTableWidget(0, 12);
+    t->table->setObjectName("nets_table");
+    t->table->setHorizontalHeaderLabels({"Region", "State", "Net", "Acronym", "Frequency", "Mode", "Start", "Zone",
+                                         "Your time", "Days", "Checked in", "Notes"});
+    t->table->setSelectionBehavior(QAbstractItemView::SelectRows);
+    t->table->setSelectionMode(QAbstractItemView::SingleSelection);
+    t->table->verticalHeader()->setVisible(false);
+    t->table->horizontalHeader()->setStretchLastSection(true);
+    t->table->setWordWrap(false);
+    t->table->verticalHeader()->setDefaultSectionSize(t->table->fontMetrics().height() + 6);
+    t->table->setAlternatingRowColors(true);
+    t->table->sortByColumn(8, Qt::AscendingOrder);
+    for (auto [c, w] : QList<QPair<int, int>>{{0, 70}, {1, 50}, {2, 260}, {3, 70}, {4, 120}, {5, 60}, {6, 50}, {7, 70},
+                                               {8, 160}, {9, 130}, {10, 80}})
+        t->table->setColumnWidth(c, w);
+    split->addWidget(t->table);
+
+    auto *box = new QGroupBox("Net");
+    auto *g = new QGridLayout(box);
+    t->region = new QComboBox;
+    t->region->setEditable(true);
+    t->region->setMinimumContentsLength(12);
+    t->region->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    for (const auto &r : REGIONS) {
+        t->region->addItem(r.first);
+        t->region->setItemData(t->region->count() - 1, r.second, Qt::ToolTipRole);
+    }
+    t->region->setToolTip("EAN / CAN / WAN: Eastern, Central and Western Area. 1RN-9RN, TEN, TWN: the NTS regions. "
+                          "Type your own if none fits.");
+    t->state = new QComboBox;
+    t->state->setEditable(true);
+    t->state->setMinimumContentsLength(6);
+    t->state->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    t->state->addItem("");
+    for (const auto &kv : consts::dictItems("STATES")) t->state->addItem(kv.first.toString());
+    t->state->setToolTip("Two-letter state; leave empty for an area or region net. Two states: NC/SC");
+    t->name = new QLineEdit;
+    t->abbrev = new QLineEdit;
+    t->abbrev->setMaximumWidth(110);
+    t->freq = new QLineEdit;
+    t->freq->setToolTip("MHz, e.g. 3.952 or 146.760 PL 100.0. Put other frequencies in Notes (Alt. 7.232)");
+    t->mode = new QComboBox;
+    t->mode->setEditable(true);
+    t->mode->addItems({"", "SSB", "CW", "FM", "Digital", "DMR", "D-STAR", "Fusion", "Winlink"});
+    t->time = new QLineEdit;
+    t->time->setMaximumWidth(80);
+    t->time->setToolTip("Start time, 24-hour HHMM (1930) or 7:30 PM, in the zone beside it");
+    t->zone = new QComboBox;
+    for (const auto &z : ZONES) t->zone->addItem(z.first);
+    t->zone->setToolTip("UTC, or the local time zone the net keeps (local nets usually follow daylight time)");
+    t->your_time = new QLabel;
+    t->contacted = new QLineEdit;
+    t->contacted->setMaximumWidth(110);
+    t->contacted->setToolTip("The last date you checked in, mm/dd/yyyy");
+    t->source = new QLineEdit;
+    t->notes = new QPlainTextEdit;
+    t->notes->setTabChangesFocus(true);
+    t->notes->setMaximumHeight(70);
+
+    labelled("Region", t->region, g, 0, 0);
+    labelled("State", t->state, g, 0, 2);
+    labelled("Acronym", t->abbrev, g, 0, 4);
+    labelled("Net name", t->name, g, 1, 0, 5);
+    labelled("Frequency", t->freq, g, 2, 0);
+    labelled("Mode", t->mode, g, 2, 2);
+    auto *trow = new QHBoxLayout;
+    trow->addWidget(t->time);
+    trow->addWidget(t->zone);
+    trow->addWidget(t->your_time, 1);
+    auto *tw = new QWidget;
+    tw->setLayout(trow);
+    trow->setContentsMargins(0, 0, 0, 0);
+    labelled("Start time", tw, g, 3, 0, 5);
+    auto *drow = new QHBoxLayout;
+    drow->setContentsMargins(0, 0, 0, 0);
+    t->daily = new QCheckBox("Daily");
+    drow->addWidget(t->daily);
+    for (const QString &d : DAY_NAMES) {
+        auto *c = new QCheckBox(d);
+        t->day_boxes << c;
+        drow->addWidget(c);
+    }
+    drow->addStretch(1);
+    auto *dw = new QWidget;
+    dw->setLayout(drow);
+    labelled("Days", dw, g, 4, 0, 5);
+    auto *crow = new QHBoxLayout;
+    crow->setContentsMargins(0, 0, 0, 0);
+    crow->addWidget(t->contacted);
+    auto *today = new QPushButton("Today");
+    today->setToolTip("Put today's date in Checked in");
+    crow->addWidget(today);
+    crow->addSpacing(16);
+    crow->addWidget(new QLabel("Source"));
+    crow->addWidget(t->source, 1);
+    auto *cw = new QWidget;
+    cw->setLayout(crow);
+    labelled("Checked in", cw, g, 5, 0, 5);
+    labelled("Notes", t->notes, g, 6, 0, 5);
+    g->setColumnStretch(1, 3);
+    g->setColumnStretch(3, 1);
+    g->setColumnStretch(5, 0);
+    auto *btns = new QHBoxLayout;
+    auto *b_new = new QPushButton("New net");
+    auto *b_save = new QPushButton("Save");
+    auto *b_del = new QPushButton("Delete");
+    btns->addWidget(b_new);
+    btns->addWidget(b_save);
+    btns->addWidget(b_del);
+    btns->addStretch(1);
+    g->addLayout(btns, 7, 0, 1, 6);
+    split->addWidget(box);
+    split->setStretchFactor(0, 3);
+    split->setStretchFactor(1, 1);
+    col->addWidget(split, 1);
+
+    // wiring
+    QObject::connect(t->find, &QLineEdit::textChanged, page, [t]() { t->show_rows(); });
+    for (QComboBox *c : {t->f_region, t->f_mode, t->f_day})
+        QObject::connect(c, &QComboBox::currentIndexChanged, page, [t]() { t->show_rows(); });
+    QObject::connect(t->table, &QTableWidget::itemSelectionChanged, page, [t]() { t->selected(); });
+    for (QLineEdit *e : {t->name, t->abbrev, t->freq, t->time, t->contacted, t->source})
+        QObject::connect(e, &QLineEdit::textEdited, page, [t]() { t->changed(); });
+    for (QComboBox *c : {t->region, t->state, t->mode, t->zone})
+        QObject::connect(c, &QComboBox::currentTextChanged, page, [t]() { t->changed(); });
+    QObject::connect(t->notes, &QPlainTextEdit::textChanged, page, [t]() { t->changed(); });
+    QObject::connect(t->state, &QComboBox::currentTextChanged, page, [t](const QString &s) {
+        // a state fills in its region when none is chosen
+        if (t->loading || !t->region->currentText().trimmed().isEmpty()) return;
+        QString st = s.trimmed().toUpper().left(2);
+        for (const auto &r : REGIONS)
+            if (r.first.contains('/') && r.second.split(' ').contains(st)) {
+                t->region->setCurrentText(r.first);
+                return;
+            }
+    });
+    QObject::connect(t->daily, &QCheckBox::toggled, page, [t](bool on) {
+        if (t->loading) return;
+        t->set_days(on ? 127 : 0);
+        t->changed();
+    });
+    for (QCheckBox *c : t->day_boxes)
+        QObject::connect(c, &QCheckBox::toggled, page, [t]() {
+            if (t->loading) return;
+            t->loading = true;
+            t->daily->setChecked(t->get_days() == 127);
+            t->loading = false;
+            t->changed();
+        });
+    QObject::connect(today, &QPushButton::clicked, page, [t]() {
+        t->contacted->setText(QDate::currentDate().toString("MM/dd/yyyy"));
+        t->changed();
+    });
+    QObject::connect(b_new, &QPushButton::clicked, page, [t]() { t->new_net(); });
+    QObject::connect(b_save, &QPushButton::clicked, page, [t]() { t->save(); });
+    QObject::connect(b_del, &QPushButton::clicked, page, [t]() { t->delete_net(); });
+
+    // the tab lives as long as its page
+    QObject::connect(page, &QObject::destroyed, [tab]() {});
+    app->nets_refresh = [t]() {
+        t->current.reset();
+        t->dirty = false;
+        t->reload();
+        t->fill(Rec());
+    };
+    app->nets_retime = [t]() {
+        t->show_rows();
+        t->update_your_time();
+    };
+    app->nets_refresh();
+}

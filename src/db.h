@@ -66,6 +66,15 @@ public:
     void note_delete(qint64 id);
     std::optional<Rec> note_get(qint64 id);
     QList<Rec> note_list(const QString &term = QString());
+    // NTS and other traffic nets (Nets tab). Table nts_nets, shared with the older Python program:
+    // name, abbrev, freq, days, times (HHMM), contacted, remarks (notes), plus region, state,
+    // mode, zone, source and seed (the number of a built-in net, so it is added only once).
+    static const QStringList NET_FIELDS;
+    QList<Rec> net_list();
+    qint64 net_store(const Rec &rec, std::optional<qint64> id = std::nullopt);
+    void net_delete(qint64 id);
+    QString meta(const QString &key);
+    void set_meta(const QString &key, const QString &value);
 
 private:
     sqlite3 *conn = nullptr;

@@ -58,6 +58,9 @@ public:
     bool blue() const { return opt_theme.get().contains('_'); }
 
     std::unique_ptr<Database> db;
+    QString time_zone_setting() const { return opt_zone.get(); }   // Options > Time Zone
+    std::function<void()> nets_refresh;   // Nets tab: reload its list
+    std::function<void()> nets_retime;    // Nets tab: redo Your time (time zone changed)
     ICS213Panel *ics = nullptr;
     NotesPanel *notes = nullptr;
     ServicePanel *service = nullptr;

@@ -3,9 +3,21 @@
 #include "app.h"
 #include "consts.h"
 #include "core.h"
+#include "pdf.h"
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDate>
+#include <QDir>
+#include <QFile>
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QMenu>
+#include <QPageLayout>
+#include <QPageSize>
+#include <QPdfWriter>
+#include <QPainter>
+#include <QTextDocument>
+#include <QTextStream>
 #include <QDateTime>
 #include <QGridLayout>
 #include <QGroupBox>
@@ -179,7 +191,7 @@ struct NetsTab {
     QComboBox *f_region = nullptr, *f_mode = nullptr, *f_day = nullptr;
     QLabel *count = nullptr;
     // the form
-    QComboBox *region = nullptr, *state = nullptr, *mode = nullptr, *zone = nullptr;
+    QComboBox *region = nullptr, *state = nullptr, *mode = nullptr, *zone = nullptr, *status = nullptr;
     QLineEdit *name = nullptr, *abbrev = nullptr, *freq = nullptr, *time = nullptr, *contacted = nullptr,
               *source = nullptr;
     QLabel *your_time = nullptr;
@@ -236,8 +248,23 @@ struct NetsTab {
     }
 
     void seed() {
-        static const int SEED_VERSION = 1;
-        if (db()->meta("nets_seed").toInt() >= SEED_VERSION) return;
+        static const int SEED_VERSION = 2;
+        int done = db()->meta("nets_seed").toInt();
+        if (done >= SEED_VERSION) return;
+        if (done >= 1) {
+            // version 2: the Status of the nets David's note marked C (Confirmed) or NH (Not heard)
+            QMap<QString, QString> status;
+            for (const QJsonValue &v : consts::get("NETS_SEED").toArray())
+                if (!v.toObject().value("status").toString().isEmpty())
+                    status[QString::number(v.toObject().value("seed").toInt())] = v.toObject().value("status").toString();
+            for (Rec r : db()->net_list())
+                if (status.contains(r.value("seed")) && r.value("status").isEmpty()) {
+                    r["status"] = status[r.value("seed")];
+                    db()->net_store(r, r.value("id").toLongLong());
+                }
+            db()->set_meta("nets_seed", QString::number(SEED_VERSION));
+            return;
+        }
         QList<Rec> have = db()->net_list();
         QSet<QString> seeded;
         for (const Rec &r : have)
@@ -257,6 +284,7 @@ struct NetsTab {
             s["days"] = o.value("days").toString();
             s["remarks"] = o.value("notes").toString();
             s["source"] = o.value("source").toString();
+            s["status"] = o.value("status").toString();
             s["seed"] = QString::number(o.value("seed").toInt());
             if (seeded.contains(s["seed"])) continue;
             // already in the list (typed in by hand)? fill in its empty boxes instead
@@ -270,7 +298,7 @@ struct NetsTab {
                 if (!r.value("state").isEmpty() && !s["state"].isEmpty() && r.value("state") != s["state"]) continue;
                 int rd = days_mask(r.value("days")), sd = days_mask(s["days"]);
                 if (rd && sd && !(rd & sd)) continue;
-                for (const char *k : {"region", "state", "abbrev", "mode", "days", "source"})
+                for (const char *k : {"region", "state", "abbrev", "mode", "days", "source", "status"})
                     if (r.value(k).isEmpty()) r[k] = s[k];
                 if (r.value("remarks").isEmpty()) r["remarks"] = s["remarks"];
                 r["seed"] = s["seed"];
@@ -325,7 +353,7 @@ struct NetsTab {
         }
         QString term = find->text().trimmed();
         if (term.isEmpty()) return true;
-        for (const char *k : {"region", "state", "name", "abbrev", "freq", "mode", "days", "remarks", "source"})
+        for (const char *k : {"region", "state", "name", "abbrev", "freq", "mode", "days", "status", "remarks", "source"})
             if (r.value(k).contains(term, Qt::CaseInsensitive)) return true;
         return false;
     }
@@ -358,11 +386,12 @@ struct NetsTab {
             put(8, new NumItem(yt, key));
             int dm = days_mask(r.value("days"));
             put(9, new QTableWidgetItem(dm ? days_text(dm) : r.value("days")));
-            put(10, new QTableWidgetItem(r.value("contacted")));
+            put(10, new QTableWidgetItem(r.value("status")));
+            put(11, new QTableWidgetItem(r.value("contacted")));
             QString nt = r.value("remarks");
             auto *ni = new QTableWidgetItem(nt.section('\n', 0, 0));
             ni->setToolTip(nt + (r.value("source").isEmpty() ? QString() : "\n\nSource: " + r.value("source")));
-            put(11, ni);
+            put(12, ni);
             ++shown;
         }
         table->setSortingEnabled(true);
@@ -405,6 +434,7 @@ struct NetsTab {
         time->setText(r.value("times"));
         int zi = zone->findText(r.value("zone").isEmpty() ? local_label(app->time_zone_setting()) : r.value("zone"));
         zone->setCurrentIndex(zi < 0 ? 0 : zi);
+        status->setCurrentText(r.value("status"));
         contacted->setText(r.value("contacted"));
         notes->setPlainText(r.value("remarks"));
         source->setText(r.value("source"));
@@ -435,6 +465,7 @@ struct NetsTab {
         r["times"] = parse_time(time->text());
         r["zone"] = zone->currentText();
         r["days"] = days_text(get_days());
+        r["status"] = status->currentText().trimmed();
         r["contacted"] = contacted->text().trimmed();
         r["remarks"] = notes->toPlainText().trimmed();
         r["source"] = source->text().trimmed();
@@ -520,10 +551,115 @@ struct NetsTab {
         app->setStatus("Net deleted");
     }
 
+    // which: 0 selected, 1 shown in the list (its order), 2 all (by Your time)
+    QList<Rec> pick(int which) {
+        QMap<qint64, Rec> by_id;
+        for (const Rec &r : rows) by_id[r.value("id").toLongLong()] = r;
+        QList<Rec> out;
+        if (which == 2) {
+            out = rows;
+            std::stable_sort(out.begin(), out.end(), [this](const Rec &a, const Rec &b) {
+                int ka = 0, kb = 0;
+                your_time_text(a, &ka);
+                your_time_text(b, &kb);
+                return ka < kb;
+            });
+            return out;
+        }
+        for (int i = 0; i < table->rowCount(); ++i) {
+            QTableWidgetItem *it = table->item(i, 0);
+            if (!it || (which == 0 && !it->isSelected())) continue;
+            out << by_id.value(it->data(Qt::UserRole + 1).toLongLong());
+        }
+        return out;
+    }
+
+    static QString csv_cell(const QString &v) {
+        QString s = v;
+        if (s.contains(',') || s.contains('"') || s.contains('\n')) s = '"' + s.replace("\"", "\"\"") + '"';
+        return s;
+    }
+
+    void export_nets(const QString &fmt, int which) {
+        if (dirty && !ok_to_leave()) return;
+        QList<Rec> list = pick(which);
+        if (list.isEmpty()) {
+            mb::showinfo("Export nets", which == 0 ? "No nets are selected. Click a net (Ctrl+click for more), then try again."
+                                                   : "There are no nets to export.", app);
+            return;
+        }
+        QString ext = fmt == "CSV" ? "csv" : "pdf";
+        QString start = QFileInfo(db()->path).absolutePath() + "/Traffic nets " +
+                        QDate::currentDate().toString("yyyy-MM-dd") + "." + ext;
+        QString path = QFileDialog::getSaveFileName(app, "Export nets", start,
+                                                    fmt == "CSV" ? "CSV files (*.csv)" : "PDF files (*.pdf)");
+        if (path.isEmpty()) return;
+        if (!path.endsWith("." + ext, Qt::CaseInsensitive)) path += "." + ext;
+        const QStringList heads = {"Region", "State", "Net", "Acronym", "Frequency", "Mode", "Start", "Zone",
+                                   "Your time", "Days", "Status", "Checked in", "Notes", "Source"};
+        auto cells = [this](const Rec &r) {
+            int dm = days_mask(r.value("days"));
+            return QStringList{r.value("region"), r.value("state"), r.value("name"), r.value("abbrev"),
+                               r.value("freq"), r.value("mode"), r.value("times"), r.value("zone"),
+                               your_time_text(r), dm ? days_text(dm) : r.value("days"), r.value("status"),
+                               r.value("contacted"), r.value("remarks"), r.value("source")};
+        };
+        if (fmt == "CSV") {
+            QFile f(path);
+            if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+                mb::showerror("Export nets", "Could not write " + QDir::toNativeSeparators(path), app);
+                return;
+            }
+            QTextStream out(&f);
+            out.setEncoding(QStringConverter::Utf8);
+            out << QChar(0xFEFF);   // so Excel reads it as UTF-8
+            QStringList h;
+            for (const auto &x : heads) h << csv_cell(x);
+            out << h.join(',') << "\r\n";
+            for (const Rec &r : list) {
+                QStringList c;
+                for (const auto &x : cells(r)) c << csv_cell(x);
+                out << c.join(',') << "\r\n";
+            }
+        } else {
+            QPdfWriter pw(path);
+            pw.setResolution(96);   // the text document lays out in screen pixels
+            pw.setPageSize(QPageSize(QPageSize::Letter));
+            pw.setPageOrientation(QPageLayout::Landscape);
+            pw.setPageMargins(QMarginsF(10, 10, 10, 10), QPageLayout::Millimeter);
+            pw.setTitle("Traffic nets");
+            pw.setCreator(APP_TITLE);
+            QString h = "<h3>Traffic nets</h3><p style='font-size:8pt'>" + QString::number(list.size()) +
+                        " nets, " + QDate::currentDate().toString("MMMM d, yyyy") + ". Your time is " +
+                        user_zone_abbrev() + ". Made with " + APP_TITLE.toHtmlEscaped() +
+                        ".</p><table border='1' cellspacing='0' cellpadding='2' width='100%' style='font-size:7pt; border-collapse:collapse; border-color:#888888'><tr>";
+            const QList<int> cols = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};   // no Source column
+            const QList<int> widths = {6, 4, 18, 6, 9, 5, 4, 6, 10, 9, 6, 6, 11};   // percent of the page
+            for (int c : cols)
+                h += QString("<th bgcolor='#e6dcf5' width='%1%'>").arg(widths[c]) + heads[c].toHtmlEscaped() + "</th>";
+            h += "</tr>";
+            for (const Rec &r : list) {
+                QStringList c = cells(r);
+                h += "<tr>";
+                for (int i : cols) h += "<td>" + c[i].toHtmlEscaped() + "</td>";
+                h += "</tr>";
+            }
+            h += "</table>";
+            QTextDocument doc;
+            QFont f(pdf_family());
+            f.setPointSizeF(7);
+            doc.setDefaultFont(f);
+            doc.setHtml(h);
+            doc.setPageSize(pw.pageLayout().paintRectPixels(pw.resolution()).size());
+            doc.print(&pw);
+        }
+        app->setStatus(QString("Exported %1 nets to %2").arg(list.size()).arg(QDir::toNativeSeparators(path)));
+    }
+
     void selected() {
-        auto items = table->selectedItems();
-        if (items.isEmpty()) return;
-        qint64 id = table->item(items.first()->row(), 0)->data(Qt::UserRole + 1).toLongLong();
+        int row = table->currentRow();
+        if (row < 0 || !table->item(row, 0) || !table->item(row, 0)->isSelected()) return;
+        qint64 id = table->item(row, 0)->data(Qt::UserRole + 1).toLongLong();
         if (current && *current == id) return;
         if (!ok_to_leave()) {
             if (current) select_id(*current);
@@ -573,12 +709,12 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     col->addLayout(bar);
 
     auto *split = new QSplitter(Qt::Vertical);
-    t->table = new QTableWidget(0, 12);
+    t->table = new QTableWidget(0, 13);
     t->table->setObjectName("nets_table");
     t->table->setHorizontalHeaderLabels({"Region", "State", "Net", "Acronym", "Frequency", "Mode", "Start", "Zone",
-                                         "Your time", "Days", "Checked in", "Notes"});
+                                         "Your time", "Days", "Status", "Checked in", "Notes"});
     t->table->setSelectionBehavior(QAbstractItemView::SelectRows);
-    t->table->setSelectionMode(QAbstractItemView::SingleSelection);
+    t->table->setSelectionMode(QAbstractItemView::ExtendedSelection);
     t->table->verticalHeader()->setVisible(false);
     t->table->horizontalHeader()->setStretchLastSection(true);
     t->table->setWordWrap(false);
@@ -586,7 +722,7 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     t->table->setAlternatingRowColors(true);
     t->table->sortByColumn(8, Qt::AscendingOrder);
     for (auto [c, w] : QList<QPair<int, int>>{{0, 70}, {1, 50}, {2, 260}, {3, 70}, {4, 120}, {5, 60}, {6, 50}, {7, 70},
-                                               {8, 160}, {9, 130}, {10, 80}})
+                                               {8, 160}, {9, 130}, {10, 80}, {11, 80}})
         t->table->setColumnWidth(c, w);
     split->addWidget(t->table);
 
@@ -624,6 +760,10 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     for (const auto &z : ZONES) t->zone->addItem(z.first);
     t->zone->setToolTip("UTC, or the local time zone the net keeps (local nets usually follow daylight time)");
     t->your_time = new QLabel;
+    t->status = new QComboBox;
+    t->status->setEditable(true);
+    t->status->addItems({"", "Confirmed", "Not heard"});
+    t->status->setToolTip("Confirmed: you heard or checked in to it at this time and frequency. Not heard: you listened and it was not there");
     t->contacted = new QLineEdit;
     t->contacted->setMaximumWidth(110);
     t->contacted->setToolTip("The last date you checked in, mm/dd/yyyy");
@@ -661,6 +801,10 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     labelled("Days", dw, g, 4, 0, 5);
     auto *crow = new QHBoxLayout;
     crow->setContentsMargins(0, 0, 0, 0);
+    crow->addWidget(new QLabel("Status"));
+    crow->addWidget(t->status);
+    crow->addSpacing(16);
+    crow->addWidget(new QLabel("Checked in"));
     crow->addWidget(t->contacted);
     auto *today = new QPushButton("Today");
     today->setToolTip("Put today's date in Checked in");
@@ -670,7 +814,7 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     crow->addWidget(t->source, 1);
     auto *cw = new QWidget;
     cw->setLayout(crow);
-    labelled("Checked in", cw, g, 5, 0, 5);
+    labelled("", cw, g, 5, 0, 5);
     labelled("Notes", t->notes, g, 6, 0, 5);
     g->setColumnStretch(1, 3);
     g->setColumnStretch(3, 1);
@@ -683,6 +827,9 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     btns->addWidget(b_save);
     btns->addWidget(b_del);
     btns->addStretch(1);
+    auto *b_exp = new QPushButton("Export...");
+    b_exp->setToolTip("Write the selected nets, the nets shown in the list, or all nets to a CSV file or a PDF");
+    btns->addWidget(b_exp);
     g->addLayout(btns, 7, 0, 1, 6);
     split->addWidget(box);
     split->setStretchFactor(0, 3);
@@ -696,7 +843,7 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     QObject::connect(t->table, &QTableWidget::itemSelectionChanged, page, [t]() { t->selected(); });
     for (QLineEdit *e : {t->name, t->abbrev, t->freq, t->time, t->contacted, t->source})
         QObject::connect(e, &QLineEdit::textEdited, page, [t]() { t->changed(); });
-    for (QComboBox *c : {t->region, t->state, t->mode, t->zone})
+    for (QComboBox *c : {t->region, t->state, t->mode, t->zone, t->status})
         QObject::connect(c, &QComboBox::currentTextChanged, page, [t]() { t->changed(); });
     QObject::connect(t->notes, &QPlainTextEdit::textChanged, page, [t]() { t->changed(); });
     QObject::connect(t->state, &QComboBox::currentTextChanged, page, [t](const QString &s) {
@@ -729,6 +876,17 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     QObject::connect(b_new, &QPushButton::clicked, page, [t]() { t->new_net(); });
     QObject::connect(b_save, &QPushButton::clicked, page, [t]() { t->save(); });
     QObject::connect(b_del, &QPushButton::clicked, page, [t]() { t->delete_net(); });
+    auto *menu = new QMenu(b_exp);
+    for (const QString &fmt : {QString("CSV"), QString("PDF")}) {
+        QMenu *m = menu->addMenu(fmt == "CSV" ? "CSV file (spreadsheet)" : "PDF (to print)");
+        for (const auto &[label, which] : QList<QPair<QString, int>>{
+                 {"Selected nets", 0}, {"Nets shown in the list", 1}, {"All nets", 2}}) {
+            int w = which;
+            QString f = fmt;
+            m->addAction(label, page, [t, f, w]() { t->export_nets(f, w); });
+        }
+    }
+    b_exp->setMenu(menu);
 
     // the tab lives as long as its page
     QObject::connect(page, &QObject::destroyed, [tab]() {});

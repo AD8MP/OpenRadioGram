@@ -1,5 +1,5 @@
 {
-"APP_TITLE": "OpenRadioGram Ver 1.65.0",
+"APP_TITLE": "OpenRadioGram Ver 1.66.0",
 "DB_FILE_NAME": "arrl_radiograms.db",
 "BASE_PRECEDENCES": [
 "R",
@@ -3851,15 +3851,15 @@ true
 [
 [
 "The list of traffic nets",
-"The **Nets** tab keeps a running list of traffic nets across the US: the NTS Eastern, Central and Western Area nets, the region nets (1RN to 9RN, TEN, TWN) and the state (section) nets, plus local VHF nets and other traffic nets. The list is kept in the data file, so a backup keeps it too.\n\n- Click a column title to sort; **Your time** (the default) puts the nets in the order they meet for you.\n- **Find** searches the name, acronym, state, frequency and notes. The boxes beside it show one region, one mode, or the nets that meet on a given day (**Today** uses your computer's date).\n- Click a net to see it in the box below the list, change it, and click **Save**. **New net** starts an empty one; **Delete** takes the selected net out of the list.\n- Hover over a net's Notes to see all of its notes and where it came from."
+"The **Nets** tab keeps a running list of traffic nets across the US: the NTS Eastern, Central and Western Area nets, the region nets (1RN to 9RN, TEN, TWN) and the state (section) nets, plus local VHF nets and other traffic nets. The list is kept in the data file, so a backup keeps it too.\n\n- Click a column title to sort; **Your time** (the default) puts the nets in the order they meet for you.\n- **Find** searches the name, acronym, state, frequency and notes. The boxes beside it show one region, one mode, or the nets that meet on a given day (**Today** uses your computer's date).\n- Click a net to see it in the box below the list, change it, and click **Save**. Ctrl+click or Shift+click picks several nets (for Export). **New net** starts an empty one; **Delete** takes the selected net out of the list.\n- Hover over a net's Notes to see all of its notes and where it came from.\n\n**Export** writes the nets to a CSV file (for a spreadsheet) or a PDF (to print). Choose **Selected nets**, **Nets shown in the list** (after Find and the filters, in the list's order) or **All nets**. The PDF lists them by Your time."
 ],
 [
 "The boxes",
-"| Box | What to enter |\n| Region | `EAN`, `CAN` or `WAN` for an Area net; the area and region for a region or state net, e.g. `EAN/8RN` (MI, OH, WV). Hover over an entry to see the states it covers. Choosing a State fills it in when it is empty. Type your own if none fits |\n| State | Two letters, e.g. `MI`; empty for an area or region net; `NC/SC` for two |\n| Acronym | e.g. `SEMTN`, `8RN` |\n| Net name | The net's full name |\n| Frequency | In MHz, e.g. `3.952` or `146.760 PL 100.0`. Put other frequencies in Notes, e.g. `Alt. 7.232` |\n| Mode | SSB, CW, FM, Digital, ... (type another if needed) |\n| Start time | 24-hour `1930` (or `7:30 PM`) and its zone: **UTC**, or the local zone the net keeps (Eastern, Central, ...). A net in local time follows daylight time; a net in UTC does not. **Your time** shows when that is for you, in the zone chosen under Options > Time Zone, with \"(next day)\" when it falls on another day |\n| Days | Tick **Daily** or the days it meets |\n| Checked in | The last date you checked in; **Today** fills it in |\n| Source | Where the details came from |\n| Notes | Anything else: alternate frequencies, net manager, linked repeaters, seasons |"
+"| Box | What to enter |\n| Region | `EAN`, `CAN` or `WAN` for an Area net; the area and region for a region or state net, e.g. `EAN/8RN` (MI, OH, WV). Hover over an entry to see the states it covers. Choosing a State fills it in when it is empty. Type your own if none fits |\n| State | Two letters, e.g. `MI`; empty for an area or region net; `NC/SC` for two |\n| Acronym | e.g. `SEMTN`, `8RN` |\n| Net name | The net's full name |\n| Frequency | In MHz, e.g. `3.952` or `146.760 PL 100.0`. Put other frequencies in Notes, e.g. `Alt. 7.232` |\n| Mode | SSB, CW, FM, Digital, ... (type another if needed) |\n| Start time | 24-hour `1930` (or `7:30 PM`) and its zone: **UTC**, or the local zone the net keeps (Eastern, Central, ...). A net in local time follows daylight time; a net in UTC does not. **Your time** shows when that is for you, in the zone chosen under Options > Time Zone, with \"(next day)\" when it falls on another day |\n| Days | Tick **Daily** or the days it meets |\n| Status | **Confirmed** (you have heard or checked in to the net at this time and frequency), **Not heard**, or empty when not checked yet |\n| Checked in | The last date you checked in; **Today** fills it in |\n| Source | Where the details came from |\n| Notes | Anything else: alternate frequencies, net manager, linked repeaters, seasons |"
 ],
 [
 "Where the starting list came from",
-"Each data file gets the starting list once (about 350 nets), the first time the Nets tab opens it. Nets you had already typed in are kept: when one matches a net in the starting list (same frequency and time) its empty boxes are filled in, and no second copy is added.\n\n- Most nets come from the Radio Relay International list \"Affiliated & Non-Affiliated Traffic Nets\", revised October 1, 2024. Canadian and overseas nets are left out.\n- Nets from your note \"Traffic Nets Found\" were added too, or matched with the same net in that list (their acronyms were added).\n\nNet times and frequencies change. Check a net's own web page or the ARRL Net Directory (arrl.org/arrl-net-directory) before relying on it, and correct the list as you go: a net you delete stays deleted."
+"Each data file gets the starting list once (about 350 nets), the first time the Nets tab opens it. Nets you had already typed in are kept: when one matches a net in the starting list (same frequency and time) its empty boxes are filled in, and no second copy is added.\n\n- Most nets come from the Radio Relay International list \"Affiliated & Non-Affiliated Traffic Nets\", revised October 1, 2024. Canadian and overseas nets are left out.\n- Nets from your note \"Traffic Nets Found\" were added too, or matched with the same net in that list (their acronyms were added). Nets the note marked C are Confirmed and NH Not heard.\n\nNet times and frequencies change. Check a net's own web page or the ARRL Net Directory (arrl.org/arrl-net-directory) before relying on it, and correct the list as you go: a net you delete stays deleted."
 ]
 ]
 ],
@@ -4281,6 +4281,7 @@ true
 "days": "Sun",
 "notes": "Alt. 7.233; Manager WX1T",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 1
 },
 {
@@ -4295,6 +4296,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Alt. 7.233; Manager WX1T",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 2
 },
 {
@@ -4309,6 +4311,7 @@ true
 "days": "Daily",
 "notes": "Manager WA1GGN",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 3
 },
 {
@@ -4323,6 +4326,7 @@ true
 "days": "Daily",
 "notes": "Manager KB1NMO",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 4
 },
 {
@@ -4337,6 +4341,7 @@ true
 "days": "Daily",
 "notes": "Manager KB1NMO",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 5
 },
 {
@@ -4351,6 +4356,7 @@ true
 "days": "Daily",
 "notes": "Manager KB1NMO",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 6
 },
 {
@@ -4365,6 +4371,7 @@ true
 "days": "Daily",
 "notes": "Manager W1MCT",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 7
 },
 {
@@ -4379,6 +4386,7 @@ true
 "days": "Sun Mon Tue Thu Fri Sat",
 "notes": "Manager KB1ZBH",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 8
 },
 {
@@ -4393,6 +4401,7 @@ true
 "days": "Wed",
 "notes": "Manager KB1ZBH",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 9
 },
 {
@@ -4407,6 +4416,7 @@ true
 "days": "Daily",
 "notes": "Alt. 3.978; Manager N1LAH",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 10
 },
 {
@@ -4421,6 +4431,7 @@ true
 "days": "Tue",
 "notes": "THOR22; Manager N1ILZ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 11
 },
 {
@@ -4435,6 +4446,7 @@ true
 "days": "Daily",
 "notes": "Manager KW1U",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 12
 },
 {
@@ -4449,6 +4461,7 @@ true
 "days": "Tue Wed Thu Sat",
 "notes": "Manager W1TCD",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 13
 },
 {
@@ -4463,6 +4476,7 @@ true
 "days": "Daily",
 "notes": "Alt. 146.865/103.5; Manager KC1HHO",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 14
 },
 {
@@ -4477,6 +4491,7 @@ true
 "days": "Mon Tue Thu Fri",
 "notes": "Alt. 146.925/100.0; Manager KK1X",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 15
 },
 {
@@ -4491,6 +4506,7 @@ true
 "days": "Daily",
 "notes": "Minuteman linked repeater system; Manager KC1KVY",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 16
 },
 {
@@ -4505,6 +4521,7 @@ true
 "days": "Sun",
 "notes": "Manager KY1C",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 17
 },
 {
@@ -4519,6 +4536,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager K1GUP",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 18
 },
 {
@@ -4533,6 +4551,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager W1JX",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 19
 },
 {
@@ -4547,6 +4566,7 @@ true
 "days": "Daily",
 "notes": "Manager W1KX",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 20
 },
 {
@@ -4561,6 +4581,7 @@ true
 "days": "Sun",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 21
 },
 {
@@ -4575,6 +4596,7 @@ true
 "days": "Sun",
 "notes": "Alt. 145.490/91.5; Manager KB1TCE",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 22
 },
 {
@@ -4589,6 +4611,7 @@ true
 "days": "Sat",
 "notes": "BPSK125, 1500 HZ waterfall",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 23
 },
 {
@@ -4603,6 +4626,7 @@ true
 "days": "Sat",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 24
 },
 {
@@ -4617,6 +4641,7 @@ true
 "days": "Wed",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 25
 },
 {
@@ -4631,6 +4656,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 26
 },
 {
@@ -4645,6 +4671,7 @@ true
 "days": "Sun",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 27
 },
 {
@@ -4659,6 +4686,7 @@ true
 "days": "Sun",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 28
 },
 {
@@ -4673,6 +4701,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 29
 },
 {
@@ -4687,6 +4716,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 30
 },
 {
@@ -4701,6 +4731,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 31
 },
 {
@@ -4715,6 +4746,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 32
 },
 {
@@ -4729,6 +4761,7 @@ true
 "days": "Sun",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 33
 },
 {
@@ -4743,6 +4776,7 @@ true
 "days": "Daily",
 "notes": "Alt. 3.950; Manager K1EIC",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 34
 },
 {
@@ -4757,6 +4791,7 @@ true
 "days": "Daily",
 "notes": "Alt. 3.950; Manager K1EIC",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 35
 },
 {
@@ -4771,6 +4806,7 @@ true
 "days": "Daily",
 "notes": "Manager W1RVY",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 36
 },
 {
@@ -4785,6 +4821,7 @@ true
 "days": "Daily",
 "notes": "Manager W1RVY",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 37
 },
 {
@@ -4799,6 +4836,7 @@ true
 "days": "Sun",
 "notes": "Manager KA2HZP",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 38
 },
 {
@@ -4813,6 +4851,7 @@ true
 "days": "Daily",
 "notes": "Manager KA2HZP",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 39
 },
 {
@@ -4827,6 +4866,7 @@ true
 "days": "Daily",
 "notes": "Nnj Section; Manager WB2VUF",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 40
 },
 {
@@ -4841,6 +4881,7 @@ true
 "days": "Daily",
 "notes": "Nnj Section; Nnj, alt. 145.370/151.4; Manager KY2D",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 41
 },
 {
@@ -4855,6 +4896,7 @@ true
 "days": "Daily",
 "notes": "Snj Section; Manager KC2VXI",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 42
 },
 {
@@ -4869,6 +4911,7 @@ true
 "days": "Daily",
 "notes": "Manager KB2VRO",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 43
 },
 {
@@ -4883,6 +4926,7 @@ true
 "days": "Daily",
 "notes": "Snj Section; Linked to 145.470/127.3 – alt. 147.345/127.3",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 44
 },
 {
@@ -4897,6 +4941,7 @@ true
 "days": "Daily",
 "notes": "W2NJR linked system",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 45
 },
 {
@@ -4911,6 +4956,7 @@ true
 "days": "Daily",
 "notes": "Nnj Section",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 46
 },
 {
@@ -4925,6 +4971,7 @@ true
 "days": "Daily",
 "notes": "Manager W1KX",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 47
 },
 {
@@ -4939,6 +4986,7 @@ true
 "days": "Daily",
 "notes": "Manager W4KX",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 48
 },
 {
@@ -4953,6 +5001,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager AK2E",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 49
 },
 {
@@ -4967,6 +5016,7 @@ true
 "days": "Sun",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 50
 },
 {
@@ -4981,6 +5031,7 @@ true
 "days": "Daily",
 "notes": "Alt. 3.913; Manager WB3CUF",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 51
 },
 {
@@ -4995,6 +5046,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.110, 1.815; Manager WI2G",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 52
 },
 {
@@ -5009,6 +5061,7 @@ true
 "days": "Daily",
 "notes": "Manager WA3AFS",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 53
 },
 {
@@ -5023,6 +5076,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Albany, NY; Alt. 447.075 & 146.640/100.0; Manager K2HAT",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 54
 },
 {
@@ -5037,6 +5091,7 @@ true
 "days": "Sun Sat",
 "notes": "Albany, NY",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 55
 },
 {
@@ -5051,6 +5106,7 @@ true
 "days": "Daily",
 "notes": "AL; T. 7.108, 1.807; Manager KT2D",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 56
 },
 {
@@ -5065,6 +5121,7 @@ true
 "days": "Tue",
 "notes": "Eny Section; Manager N2USM",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 57
 },
 {
@@ -5079,6 +5136,7 @@ true
 "days": "Daily",
 "notes": "Nassau Co, NY AL; T. 147.135/136.5, 443.525/114.8",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 58
 },
 {
@@ -5093,6 +5151,7 @@ true
 "days": "Daily",
 "notes": "Eny Section   AL; T. 147.045/100.0 & 146.895/100.0; Manager N2JBA",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 59
 },
 {
@@ -5107,6 +5166,7 @@ true
 "days": "Tue",
 "notes": "Albany, NY",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 60
 },
 {
@@ -5121,6 +5181,7 @@ true
 "days": "Daily",
 "notes": "Manager AK2Z",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 61
 },
 {
@@ -5135,6 +5196,7 @@ true
 "days": "Daily",
 "notes": "Nyc; Alt. 443.650/77.0",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 62
 },
 {
@@ -5149,6 +5211,7 @@ true
 "days": "Mon",
 "notes": "Nyc; Alt 145.230, 447.625, 449.025 (N2ROW system); Manager N2NOV",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 63
 },
 {
@@ -5163,6 +5226,7 @@ true
 "days": "Daily",
 "notes": "Eny Section; Alt. 145.130/136.5, 147.015/114.8; Manager W2MC",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 64
 },
 {
@@ -5177,6 +5241,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.237 & 1.937; Manager KB2QO",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 65
 },
 {
@@ -5191,6 +5256,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.110 & 1.815; Manager WI2G",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 66
 },
 {
@@ -5205,6 +5271,7 @@ true
 "days": "Sun Sat",
 "notes": "DE/East MD/VA; 1830 EDT/1730 EST; Manager KC3BTV",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 67
 },
 {
@@ -5219,6 +5286,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 68
 },
 {
@@ -5233,6 +5301,7 @@ true
 "days": "Daily",
 "notes": "Alt. 3.821, 1.920, 7.243; Manager W3YVQ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 69
 },
 {
@@ -5247,6 +5316,7 @@ true
 "days": "Daily",
 "notes": "Baltimore, MD; Alt. 145.330; Manager AB3WG",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 70
 },
 {
@@ -5261,6 +5331,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 71
 },
 {
@@ -5275,6 +5346,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 72
 },
 {
@@ -5289,6 +5361,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 73
 },
 {
@@ -5303,6 +5376,7 @@ true
 "days": "Sun",
 "notes": "Epa Section; Alt. 7.227",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 74
 },
 {
@@ -5317,6 +5391,7 @@ true
 "days": "Daily",
 "notes": "Epa Section; Manager WA2BBS",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 75
 },
 {
@@ -5331,6 +5406,7 @@ true
 "days": "Daily",
 "notes": "Wpa Section; Manager K3QNT",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 76
 },
 {
@@ -5345,6 +5421,7 @@ true
 "days": "Daily",
 "notes": "Manager N2GE",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 77
 },
 {
@@ -5359,6 +5436,7 @@ true
 "days": "Mon",
 "notes": "Manager N3SRO",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 78
 },
 {
@@ -5373,6 +5451,7 @@ true
 "days": "Wed",
 "notes": "1ST & 2ND wed. only; Manager NW3X",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 79
 },
 {
@@ -5387,6 +5466,7 @@ true
 "days": "Wed",
 "notes": "4TH wed. only; Manager NW3X",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 80
 },
 {
@@ -5401,6 +5481,7 @@ true
 "days": "Wed",
 "notes": "5TH wed. only on N3FCK linked system; Manager NW3X",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 81
 },
 {
@@ -5415,6 +5496,7 @@ true
 "days": "Sun Wed",
 "notes": "Manager KB3DEN",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 82
 },
 {
@@ -5429,6 +5511,7 @@ true
 "days": "Daily",
 "notes": "Alt. 3.913",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 83
 },
 {
@@ -5443,6 +5526,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 84
 },
 {
@@ -5457,6 +5541,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 85
 },
 {
@@ -5471,6 +5556,7 @@ true
 "days": "Daily",
 "notes": "Manager WC4FSU",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 86
 },
 {
@@ -5485,6 +5571,7 @@ true
 "days": "Daily",
 "notes": "Manager WA4WES",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 87
 },
 {
@@ -5499,6 +5586,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Alt. 145.170/136.5; Manager W2PAX",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 88
 },
 {
@@ -5513,6 +5601,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.238 summer; Manager W2PAX",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 89
 },
 {
@@ -5527,6 +5616,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.117 summer; Manager KZ8Q",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 90
 },
 {
@@ -5541,6 +5631,7 @@ true
 "days": "",
 "notes": "First monday of the month; Manager KG4QCD",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 91
 },
 {
@@ -5555,6 +5646,7 @@ true
 "days": "Daily",
 "notes": "Except first monday; Manager KG4QCD",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 92
 },
 {
@@ -5569,6 +5661,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.242 & 7.247; Manager N4QB",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 93
 },
 {
@@ -5583,6 +5676,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager AF4XZ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 94
 },
 {
@@ -5597,6 +5691,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager WA0CGZ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 95
 },
 {
@@ -5611,6 +5706,7 @@ true
 "days": "Daily",
 "notes": "Manager KE4VPD",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 96
 },
 {
@@ -5625,6 +5721,7 @@ true
 "days": "Daily",
 "notes": "Manager K4GK",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 97
 },
 {
@@ -5639,6 +5736,7 @@ true
 "days": "Daily",
 "notes": "Manager KI4NGD",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 98
 },
 {
@@ -5653,6 +5751,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 99
 },
 {
@@ -5667,6 +5766,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 100
 },
 {
@@ -5681,6 +5781,7 @@ true
 "days": "Daily",
 "notes": "Manager W3OJO",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 101
 },
 {
@@ -5695,6 +5796,7 @@ true
 "days": "Daily",
 "notes": "Manager WK4WC",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 102
 },
 {
@@ -5709,6 +5811,7 @@ true
 "days": "Daily",
 "notes": "Manager N4CNX",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 103
 },
 {
@@ -5723,6 +5826,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 104
 },
 {
@@ -5737,6 +5841,7 @@ true
 "days": "Daily",
 "notes": "Manager W4DNA",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 105
 },
 {
@@ -5751,6 +5856,7 @@ true
 "days": "Daily",
 "notes": "Manager W4TTO",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 106
 },
 {
@@ -5765,6 +5871,7 @@ true
 "days": "Daily",
 "notes": "Manager KC4PGN",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 107
 },
 {
@@ -5779,6 +5886,7 @@ true
 "days": "Daily",
 "notes": "Manager KI4KZS",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 108
 },
 {
@@ -5793,6 +5901,7 @@ true
 "days": "Daily",
 "notes": "Manager KC4PGN",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 109
 },
 {
@@ -5807,6 +5916,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 110
 },
 {
@@ -5821,6 +5931,7 @@ true
 "days": "Daily",
 "notes": "Manager KD4EAQ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 111
 },
 {
@@ -5835,6 +5946,7 @@ true
 "days": "Daily",
 "notes": "Manager KV4AN",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 112
 },
 {
@@ -5849,6 +5961,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 113
 },
 {
@@ -5863,6 +5976,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.222; Manager KD4EAQ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 114
 },
 {
@@ -5877,6 +5991,7 @@ true
 "days": "Daily",
 "notes": "Manager N4CNX",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 115
 },
 {
@@ -5891,6 +6006,7 @@ true
 "days": "Daily",
 "notes": "Move to 7.117 IN spring; Manager WB4FLT",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 116
 },
 {
@@ -5905,6 +6021,7 @@ true
 "days": "Daily",
 "notes": "Move to 7.117 IN spring; Manager WB4FLT",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 117
 },
 {
@@ -5919,6 +6036,7 @@ true
 "days": "Daily",
 "notes": "Manager WB8TQZ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 118
 },
 {
@@ -5933,6 +6051,7 @@ true
 "days": "Sun",
 "notes": "Manager WA8DHB",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 119
 },
 {
@@ -5947,6 +6066,7 @@ true
 "days": "Daily",
 "notes": "Manager WA8DHB; Also in your note \"Traffic Nets Found\"",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 120
 },
 {
@@ -5961,6 +6081,7 @@ true
 "days": "Sun",
 "notes": "Alt. 7.232; Manager WB8RCR",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 121
 },
 {
@@ -5975,6 +6096,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.063 & 1.812; Manager K8BKM",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 122
 },
 {
@@ -5989,6 +6111,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 123
 },
 {
@@ -6003,6 +6126,7 @@ true
 "days": "Daily",
 "notes": "Alt. 1.895; Manager WB8TQZ; Also in your note \"Traffic Nets Found\"",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "Not heard",
 "seed": 124
 },
 {
@@ -6017,6 +6141,7 @@ true
 "days": "Daily",
 "notes": "Manager KD8ZCM; Also in your note \"Traffic Nets Found\"",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 125
 },
 {
@@ -6031,6 +6156,7 @@ true
 "days": "Tue Thu Sat",
 "notes": "1KHZ waterfall spot; Manager N8LBF",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 126
 },
 {
@@ -6045,6 +6171,7 @@ true
 "days": "Mon Wed Fri",
 "notes": "IRA linked system; Manager K8RDN",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 127
 },
 {
@@ -6059,6 +6186,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 128
 },
 {
@@ -6073,6 +6201,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.063 & 1.812; Manager K8BKM",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 129
 },
 {
@@ -6087,6 +6216,7 @@ true
 "days": "Daily",
 "notes": "Manager KD8QPF; Also in your note \"Traffic Nets Found\"",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "Confirmed",
 "seed": 130
 },
 {
@@ -6101,6 +6231,7 @@ true
 "days": "Daily",
 "notes": "Alt. 1.840, 3.968; Manager KC8WH; Also in your note \"Traffic Nets Found\" (Session 1)",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 131
 },
 {
@@ -6115,6 +6246,7 @@ true
 "days": "Daily",
 "notes": "Alt. 1.840, 3.968; Manager KC8WH; Also in your note \"Traffic Nets Found\" (Session 2)",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "Confirmed",
 "seed": 132
 },
 {
@@ -6129,6 +6261,7 @@ true
 "days": "Daily",
 "notes": "Manager N2LC",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 133
 },
 {
@@ -6143,6 +6276,7 @@ true
 "days": "Daily",
 "notes": "Alt. 147.345/103.5; Manager N8TNV",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 134
 },
 {
@@ -6157,6 +6291,7 @@ true
 "days": "Daily",
 "notes": "Manager N2LC",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 135
 },
 {
@@ -6171,6 +6306,7 @@ true
 "days": "Daily",
 "notes": "Alt. 1.840, 3.968; Manager KC8WH; Also in your note \"Traffic Nets Found\" (Session 3 (the RRI list has 18:45))",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 136
 },
 {
@@ -6185,6 +6321,7 @@ true
 "days": "Daily",
 "notes": "Alt. 146.760/123.0, 147.240/179.9, 147.510; Manager KV8Z",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 137
 },
 {
@@ -6199,6 +6336,7 @@ true
 "days": "Daily",
 "notes": "Manager WG8Z",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 138
 },
 {
@@ -6213,6 +6351,7 @@ true
 "days": "Sun Tue Fri",
 "notes": "Manager WB8YYS",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 139
 },
 {
@@ -6227,6 +6366,7 @@ true
 "days": "Mon Thu Sat",
 "notes": "Manager KD8GXL",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 140
 },
 {
@@ -6241,6 +6381,7 @@ true
 "days": "Daily",
 "notes": "Manager WB9LBI",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 141
 },
 {
@@ -6255,6 +6396,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 142
 },
 {
@@ -6269,6 +6411,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.235; Manager ND8W",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 143
 },
 {
@@ -6283,6 +6426,7 @@ true
 "days": "Daily",
 "notes": "Manager ND8W",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 144
 },
 {
@@ -6297,6 +6441,7 @@ true
 "days": "Daily",
 "notes": "Manager ND8W; Also in your note \"Traffic Nets Found\"",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 145
 },
 {
@@ -6311,6 +6456,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.235; Manager ND8W; Also in your note \"Traffic Nets Found\" (Late net)",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 146
 },
 {
@@ -6325,6 +6471,7 @@ true
 "days": "Daily",
 "notes": "Cycle 4; Manager WB9LBI",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 147
 },
 {
@@ -6339,6 +6486,7 @@ true
 "days": "Daily",
 "notes": "Cycle 4; Manager WB9LBI",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 148
 },
 {
@@ -6353,6 +6501,7 @@ true
 "days": "Daily",
 "notes": "Manager KW1U",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 149
 },
 {
@@ -6367,6 +6516,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.052, 7.108, 1.808; Manager KW1U",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 150
 },
 {
@@ -6381,6 +6531,7 @@ true
 "days": "Sun",
 "notes": "Manager KI4ZZD",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 151
 },
 {
@@ -6395,6 +6546,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 152
 },
 {
@@ -6409,6 +6561,7 @@ true
 "days": "Sun",
 "notes": "Alt. 7.100",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 153
 },
 {
@@ -6423,6 +6576,7 @@ true
 "days": "Sun",
 "notes": "Alt. 7.243",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 154
 },
 {
@@ -6437,6 +6591,7 @@ true
 "days": "Daily",
 "notes": "Manager KI4ZZD",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 155
 },
 {
@@ -6451,6 +6606,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager W5DUG",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 156
 },
 {
@@ -6465,6 +6621,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 157
 },
 {
@@ -6479,6 +6636,7 @@ true
 "days": "Daily",
 "notes": "Meets at 18:30 IN summer",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 158
 },
 {
@@ -6493,6 +6651,7 @@ true
 "days": "Sun Mon Wed Fri",
 "notes": "Also in your note \"Traffic Nets Found\"",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "Confirmed",
 "seed": 159
 },
 {
@@ -6507,6 +6666,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 160
 },
 {
@@ -6521,6 +6681,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager KA5DON",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 161
 },
 {
@@ -6535,6 +6696,7 @@ true
 "days": "Sun Sat",
 "notes": "Holidays too; Manager KA5DON",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 162
 },
 {
@@ -6549,6 +6711,7 @@ true
 "days": "Sun",
 "notes": "Manager KA5DON",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 163
 },
 {
@@ -6563,6 +6726,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.238; Manager KA5DON",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 164
 },
 {
@@ -6577,6 +6741,7 @@ true
 "days": "Wed",
 "notes": "Manager KA5DON",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 165
 },
 {
@@ -6591,6 +6756,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 166
 },
 {
@@ -6605,6 +6771,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 167
 },
 {
@@ -6619,6 +6786,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager WD4LAR",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 168
 },
 {
@@ -6633,6 +6801,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager WD4LAR",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 169
 },
 {
@@ -6647,6 +6816,7 @@ true
 "days": "Sun Sat",
 "notes": "Manager WD4LAR",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 170
 },
 {
@@ -6661,6 +6831,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager WD4LAR",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 171
 },
 {
@@ -6675,6 +6846,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager W5RWP",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 172
 },
 {
@@ -6689,6 +6861,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 173
 },
 {
@@ -6703,6 +6876,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 174
 },
 {
@@ -6717,6 +6891,7 @@ true
 "days": "Daily",
 "notes": "Manager WE5TXS",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 175
 },
 {
@@ -6731,6 +6906,7 @@ true
 "days": "Daily",
 "notes": "Manager KC5FAZ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 176
 },
 {
@@ -6745,6 +6921,7 @@ true
 "days": "Daily",
 "notes": "Alt. 3.593; Manager W5DY",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 177
 },
 {
@@ -6759,6 +6936,7 @@ true
 "days": "Sun",
 "notes": "Manager K5GM",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 178
 },
 {
@@ -6773,6 +6951,7 @@ true
 "days": "Tue Thu Fri",
 "notes": "Manager KD5RQB",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 179
 },
 {
@@ -6787,6 +6966,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 180
 },
 {
@@ -6801,6 +6981,7 @@ true
 "days": "Daily",
 "notes": "Alt. 3.593; Manager W5DY",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 181
 },
 {
@@ -6815,6 +6996,7 @@ true
 "days": "Daily",
 "notes": "Manager KC5FAZ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 182
 },
 {
@@ -6829,6 +7011,7 @@ true
 "days": "Mon Wed Fri",
 "notes": "Manager WA4VGZ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 183
 },
 {
@@ -6843,6 +7026,7 @@ true
 "days": "Daily",
 "notes": "Alt. 3.595 & 7.108",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 184
 },
 {
@@ -6857,6 +7041,7 @@ true
 "days": "Daily",
 "notes": "Alt. 3.595 & 7.108",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 185
 },
 {
@@ -6871,6 +7056,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager WB9EDL",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 186
 },
 {
@@ -6885,6 +7071,7 @@ true
 "days": "Sun",
 "notes": "Manager AI9F",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 187
 },
 {
@@ -6899,6 +7086,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager AI9F",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 188
 },
 {
@@ -6913,6 +7101,7 @@ true
 "days": "Daily",
 "notes": "Manager WB9QPM",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 189
 },
 {
@@ -6927,6 +7116,7 @@ true
 "days": "Sun",
 "notes": "Madison Co, IL; Manager AA9FQ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 190
 },
 {
@@ -6941,6 +7131,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.048 & 1.838; Manager WC9P",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 191
 },
 {
@@ -6955,6 +7146,7 @@ true
 "days": "Daily",
 "notes": "Manager K0TQ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 192
 },
 {
@@ -6969,6 +7161,7 @@ true
 "days": "Daily",
 "notes": "Manager WA5LOU",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 193
 },
 {
@@ -6983,6 +7176,7 @@ true
 "days": "Daily",
 "notes": "45 baud rtty; Manager W9BGJ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 194
 },
 {
@@ -6997,6 +7191,7 @@ true
 "days": "Daily",
 "notes": "Manager WA5LOU",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 195
 },
 {
@@ -7011,6 +7206,7 @@ true
 "days": "Daily",
 "notes": "Manager WA9VBG",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 196
 },
 {
@@ -7025,6 +7221,7 @@ true
 "days": "Daily",
 "notes": "Manager K0TQ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 197
 },
 {
@@ -7039,6 +7236,7 @@ true
 "days": "Daily",
 "notes": "Olivia 8/500, 1500 HZ waterfall; Manager WB9FHP",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 198
 },
 {
@@ -7053,6 +7251,7 @@ true
 "days": "Sat",
 "notes": "Manager WB4ZDU",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 199
 },
 {
@@ -7067,6 +7266,7 @@ true
 "days": "Mon",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 200
 },
 {
@@ -7081,6 +7281,7 @@ true
 "days": "Mon",
 "notes": "Manager KC4BQK",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 201
 },
 {
@@ -7095,6 +7296,7 @@ true
 "days": "Tue",
 "notes": "Manager K4TXJ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 202
 },
 {
@@ -7109,6 +7311,7 @@ true
 "days": "Mon",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 203
 },
 {
@@ -7123,6 +7326,7 @@ true
 "days": "Thu",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 204
 },
 {
@@ -7137,6 +7341,7 @@ true
 "days": "Thu",
 "notes": "Walton, KY; Manager AG4BC",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 205
 },
 {
@@ -7151,6 +7356,7 @@ true
 "days": "Mon",
 "notes": "Corbin, KY",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 206
 },
 {
@@ -7165,6 +7371,7 @@ true
 "days": "Thu",
 "notes": "Manager KI4TLY",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 207
 },
 {
@@ -7179,6 +7386,7 @@ true
 "days": "Sun",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 208
 },
 {
@@ -7193,6 +7401,7 @@ true
 "days": "Tue",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 209
 },
 {
@@ -7207,6 +7416,7 @@ true
 "days": "Wed",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 210
 },
 {
@@ -7221,6 +7431,7 @@ true
 "days": "Thu",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 211
 },
 {
@@ -7235,6 +7446,7 @@ true
 "days": "Sun",
 "notes": "Manager KA4AOU",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 212
 },
 {
@@ -7249,6 +7461,7 @@ true
 "days": "Daily",
 "notes": "Manager WB4ZDU",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 213
 },
 {
@@ -7263,6 +7476,7 @@ true
 "days": "Mon",
 "notes": "Manager N4QBE",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 214
 },
 {
@@ -7277,6 +7491,7 @@ true
 "days": "Thu",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 215
 },
 {
@@ -7291,6 +7506,7 @@ true
 "days": "Thu",
 "notes": "E. KY pike; Manager WB4WAU",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 216
 },
 {
@@ -7305,6 +7521,7 @@ true
 "days": "Tue",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 217
 },
 {
@@ -7319,6 +7536,7 @@ true
 "days": "Tue",
 "notes": "E. KY floyd; Manager WB4CLW",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 218
 },
 {
@@ -7333,6 +7551,7 @@ true
 "days": "Wed",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 219
 },
 {
@@ -7347,6 +7566,7 @@ true
 "days": "Wed",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 220
 },
 {
@@ -7361,6 +7581,7 @@ true
 "days": "Mon",
 "notes": "PSK31; Manager KC4BQK",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 221
 },
 {
@@ -7375,6 +7596,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 222
 },
 {
@@ -7389,6 +7611,7 @@ true
 "days": "",
 "notes": "Alt. 147.240/100.0",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 223
 },
 {
@@ -7403,6 +7626,7 @@ true
 "days": "Daily",
 "notes": "Manager W9IXG",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 224
 },
 {
@@ -7417,6 +7641,7 @@ true
 "days": "Sun",
 "notes": "Manager WB9WKO",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 225
 },
 {
@@ -7431,6 +7656,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.268; Manager NX9K",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 226
 },
 {
@@ -7445,6 +7671,7 @@ true
 "days": "Daily",
 "notes": "Alt. 3.982.5; Manager KN9P",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 227
 },
 {
@@ -7459,6 +7686,7 @@ true
 "days": "Daily",
 "notes": "Manager KB9ROB",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 228
 },
 {
@@ -7473,6 +7701,7 @@ true
 "days": "Sun Tue Thu Fri",
 "notes": "Manager KB9ROB",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 229
 },
 {
@@ -7487,6 +7716,7 @@ true
 "days": "Daily",
 "notes": "Manager WB9ICH",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 230
 },
 {
@@ -7501,6 +7731,7 @@ true
 "days": "Daily",
 "notes": "Manager W9RTP",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 231
 },
 {
@@ -7515,6 +7746,7 @@ true
 "days": "Mon Wed Fri",
 "notes": "Manager N9TU",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 232
 },
 {
@@ -7529,6 +7761,7 @@ true
 "days": "Daily",
 "notes": "Manager N9CK",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 233
 },
 {
@@ -7543,6 +7776,7 @@ true
 "days": "Daily",
 "notes": "Manager N9CK",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 234
 },
 {
@@ -7557,6 +7791,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager KB0L",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 235
 },
 {
@@ -7571,6 +7806,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager K0DPL",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 236
 },
 {
@@ -7585,6 +7821,7 @@ true
 "days": "Sun",
 "notes": "Manager WA0UIG",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 237
 },
 {
@@ -7599,6 +7836,7 @@ true
 "days": "Daily",
 "notes": "Manager WB0B",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 238
 },
 {
@@ -7613,6 +7851,7 @@ true
 "days": "Tue",
 "notes": "Olivia 8/500, 1500 HZ waterfall; Manager AE5EI",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 239
 },
 {
@@ -7627,6 +7866,7 @@ true
 "days": "Mon Wed Fri",
 "notes": "Manager AE5EI",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 240
 },
 {
@@ -7641,6 +7881,7 @@ true
 "days": "Mon Wed Fri",
 "notes": "Manager K0RCJ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 241
 },
 {
@@ -7655,6 +7896,7 @@ true
 "days": "Sun Sat",
 "notes": "Manager K0RCJ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 242
 },
 {
@@ -7669,6 +7911,7 @@ true
 "days": "Daily",
 "notes": "Manager K0RCJ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 243
 },
 {
@@ -7683,6 +7926,7 @@ true
 "days": "Daily",
 "notes": "Manager NB0Z",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 244
 },
 {
@@ -7697,6 +7941,7 @@ true
 "days": "Daily",
 "notes": "Manager NB0Z",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 245
 },
 {
@@ -7711,6 +7956,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 246
 },
 {
@@ -7725,6 +7971,7 @@ true
 "days": "Daily",
 "notes": "Manager N0YR",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 247
 },
 {
@@ -7739,6 +7986,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 248
 },
 {
@@ -7753,6 +8001,7 @@ true
 "days": "Daily",
 "notes": "Manager WO0A",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 249
 },
 {
@@ -7767,6 +8016,7 @@ true
 "days": "Daily",
 "notes": "Manager K0WPK",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 250
 },
 {
@@ -7781,6 +8031,7 @@ true
 "days": "Daily",
 "notes": "Manager KF4MXF",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 251
 },
 {
@@ -7795,6 +8046,7 @@ true
 "days": "Daily",
 "notes": "Manager K9ZTV",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 252
 },
 {
@@ -7809,6 +8061,7 @@ true
 "days": "Daily",
 "notes": "Manager K9ZTV",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 253
 },
 {
@@ -7823,6 +8076,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager ND0CW",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 254
 },
 {
@@ -7837,6 +8091,7 @@ true
 "days": "Daily",
 "notes": "17:00 IN winter; Manager ND0CW",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 255
 },
 {
@@ -7851,6 +8106,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager K0RRL",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 256
 },
 {
@@ -7865,6 +8121,7 @@ true
 "days": "Daily",
 "notes": "Manager KA0DOC",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 257
 },
 {
@@ -7879,6 +8136,7 @@ true
 "days": "Daily",
 "notes": "Manager K0CWW",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 258
 },
 {
@@ -7893,6 +8151,7 @@ true
 "days": "Daily",
 "notes": "Manager N6RSH",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 259
 },
 {
@@ -7907,6 +8166,7 @@ true
 "days": "Daily",
 "notes": "Manager AG0L",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 260
 },
 {
@@ -7921,6 +8181,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager AA0W",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 261
 },
 {
@@ -7935,6 +8196,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager W0CLS",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 262
 },
 {
@@ -7949,6 +8211,7 @@ true
 "days": "Daily",
 "notes": "Manager WA0ZWZ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 263
 },
 {
@@ -7963,6 +8226,7 @@ true
 "days": "Mon Wed Fri",
 "notes": "Manager KC0YNS",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 264
 },
 {
@@ -7977,6 +8241,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 265
 },
 {
@@ -7991,6 +8256,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 266
 },
 {
@@ -8005,6 +8271,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 267
 },
 {
@@ -8019,6 +8286,7 @@ true
 "days": "Mon Wed Fri",
 "notes": "Alt. 14.340, 14.325 & 7.243; Manager N9TU",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 268
 },
 {
@@ -8033,6 +8301,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.052, 3.595 & 7.108",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 269
 },
 {
@@ -8047,6 +8316,7 @@ true
 "days": "Daily",
 "notes": "Winter at 03:00 z",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 270
 },
 {
@@ -8061,6 +8331,7 @@ true
 "days": "Thu",
 "notes": "Alt. 3.888; Manager NI6A",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 271
 },
 {
@@ -8075,6 +8346,7 @@ true
 "days": "Daily",
 "notes": "Manager WB6UZX",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 272
 },
 {
@@ -8089,6 +8361,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager KI6BHB",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 273
 },
 {
@@ -8103,6 +8376,7 @@ true
 "days": "Tue Thu Sat",
 "notes": "San Diego, CA; Manager KD6YJB",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 274
 },
 {
@@ -8117,6 +8391,7 @@ true
 "days": "Tue Thu",
 "notes": "LA Section; Email net mgr for freqs; Manager K6HTN",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 275
 },
 {
@@ -8131,6 +8406,7 @@ true
 "days": "Daily",
 "notes": "Manager WB6UZX",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 276
 },
 {
@@ -8145,6 +8421,7 @@ true
 "days": "Mon Wed Fri",
 "notes": "Manager KI6BHB",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 277
 },
 {
@@ -8159,6 +8436,7 @@ true
 "days": "Tue Thu",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 278
 },
 {
@@ -8173,6 +8451,7 @@ true
 "days": "Daily",
 "notes": "Manager K6HTN",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 279
 },
 {
@@ -8187,6 +8466,7 @@ true
 "days": "Daily",
 "notes": "Manager K6HTN",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 280
 },
 {
@@ -8201,6 +8481,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 281
 },
 {
@@ -8215,6 +8496,7 @@ true
 "days": "Thu",
 "notes": "Fairbanks, AK; Alt. 146.940/103.5",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 282
 },
 {
@@ -8229,6 +8511,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 283
 },
 {
@@ -8243,6 +8526,7 @@ true
 "days": "Mon Tue Wed Thu Fri",
 "notes": "16:30 IN summer; Manager KL7IQQ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 284
 },
 {
@@ -8257,6 +8541,7 @@ true
 "days": "Daily",
 "notes": "Will QSY 10.115, 18.115 OR 21.115 on request; Manager AL7N",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 285
 },
 {
@@ -8271,6 +8556,7 @@ true
 "days": "Daily",
 "notes": "Manager N7KFL",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 286
 },
 {
@@ -8285,6 +8571,7 @@ true
 "days": "Daily",
 "notes": "Manager WB6N",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 287
 },
 {
@@ -8299,6 +8586,7 @@ true
 "days": "Daily",
 "notes": "Manager AI7H",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 288
 },
 {
@@ -8313,6 +8601,7 @@ true
 "days": "Daily",
 "notes": "Manager N7CMJ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 289
 },
 {
@@ -8327,6 +8616,7 @@ true
 "days": "Daily",
 "notes": "OR Section; Rri, arrl ARES net; Manager KK7TN",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 290
 },
 {
@@ -8341,6 +8631,7 @@ true
 "days": "Daily",
 "notes": "Independent net; Manager AG7K",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 291
 },
 {
@@ -8355,6 +8646,7 @@ true
 "days": "Daily",
 "notes": "Pdx Area; Rri, arrl local net; Manager W7EES",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 292
 },
 {
@@ -8369,6 +8661,7 @@ true
 "days": "Daily",
 "notes": "OR Section; Rri, arrl section net; Manager WS7L",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 293
 },
 {
@@ -8383,6 +8676,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.038 & 1.818; Manager N7YRT",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 294
 },
 {
@@ -8397,6 +8691,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 295
 },
 {
@@ -8411,6 +8706,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 296
 },
 {
@@ -8425,6 +8721,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.038 & 1.818; Manager N7YRT",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 297
 },
 {
@@ -8439,6 +8736,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 298
 },
 {
@@ -8453,6 +8751,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.038 & 1.818",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 299
 },
 {
@@ -8467,6 +8766,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 300
 },
 {
@@ -8481,6 +8781,7 @@ true
 "days": "Daily",
 "notes": "Rri, NTS, alt. 7.235; Manager NW3D",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 301
 },
 {
@@ -8495,6 +8796,7 @@ true
 "days": "Daily",
 "notes": "Rri, NTS, alt. 3.925; Manager NW3D",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 302
 },
 {
@@ -8509,6 +8811,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.042/1.860; Manager W7IZ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 303
 },
 {
@@ -8523,6 +8826,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.048",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 304
 },
 {
@@ -8537,6 +8841,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.042/1.860; Manager W7IZ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 305
 },
 {
@@ -8551,6 +8856,7 @@ true
 "days": "Daily",
 "notes": "Winter at 17:30 MST; Manager KF7GC",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 306
 },
 {
@@ -8565,6 +8871,7 @@ true
 "days": "Daily",
 "notes": "Manager W7FSC",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 307
 },
 {
@@ -8579,6 +8886,7 @@ true
 "days": "Daily",
 "notes": "See www . eaars . com; Manager W7FSC",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 308
 },
 {
@@ -8593,6 +8901,7 @@ true
 "days": "Sun",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 309
 },
 {
@@ -8607,6 +8916,7 @@ true
 "days": "Daily",
 "notes": "Alt. 147.540/156.7, 441.225/156.7, 3.989, 7.230; Manager WA3QLW",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 310
 },
 {
@@ -8621,6 +8931,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 311
 },
 {
@@ -8635,6 +8946,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 312
 },
 {
@@ -8649,6 +8961,7 @@ true
 "days": "Daily",
 "notes": "Manager KF5MEF",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 313
 },
 {
@@ -8663,6 +8976,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 314
 },
 {
@@ -8677,6 +8991,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 315
 },
 {
@@ -8691,6 +9006,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 316
 },
 {
@@ -8705,6 +9021,7 @@ true
 "days": "Daily",
 "notes": "Manager WB7S",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 317
 },
 {
@@ -8719,6 +9036,7 @@ true
 "days": "Daily",
 "notes": "Manager N5FLD",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 318
 },
 {
@@ -8733,6 +9051,7 @@ true
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 319
 },
 {
@@ -8747,6 +9066,7 @@ true
 "days": "Sun",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 320
 },
 {
@@ -8761,6 +9081,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 321
 },
 {
@@ -8775,6 +9096,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.063; Manager NA7G",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 322
 },
 {
@@ -8789,6 +9111,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.063; Manager NA7G",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 323
 },
 {
@@ -8803,6 +9126,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 324
 },
 {
@@ -8817,6 +9141,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.265; Manager W7TVA",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 325
 },
 {
@@ -8831,6 +9156,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.265; Manager KV7L",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 326
 },
 {
@@ -8845,6 +9171,7 @@ true
 "days": "Mon Wed Fri",
 "notes": "Manager K0MEL",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 327
 },
 {
@@ -8859,6 +9186,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 328
 },
 {
@@ -8873,6 +9201,7 @@ true
 "days": "Daily",
 "notes": "Alt. 7.052; Manager K6YR",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 329
 },
 {
@@ -8887,6 +9216,7 @@ true
 "days": "Daily",
 "notes": "Covers EAN & CAN",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 330
 },
 {
@@ -8901,6 +9231,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 331
 },
 {
@@ -8915,6 +9246,7 @@ true
 "days": "Daily",
 "notes": "Manager K4ZQ",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 332
 },
 {
@@ -8929,6 +9261,7 @@ true
 "days": "Daily",
 "notes": "Manager W9UCR",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 333
 },
 {
@@ -8943,6 +9276,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 334
 },
 {
@@ -8957,6 +9291,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 335
 },
 {
@@ -8971,6 +9306,7 @@ true
 "days": "Daily",
 "notes": "Manager K4EDX",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 336
 },
 {
@@ -8985,6 +9321,7 @@ true
 "days": "Tue Thu",
 "notes": "",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 337
 },
 {
@@ -8999,6 +9336,7 @@ true
 "days": "Daily",
 "notes": "Nights",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 338
 },
 {
@@ -9013,6 +9351,7 @@ true
 "days": "Daily",
 "notes": "Nights",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 339
 },
 {
@@ -9027,6 +9366,7 @@ true
 "days": "Daily",
 "notes": "Nights",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 340
 },
 {
@@ -9041,6 +9381,7 @@ true
 "days": "Daily",
 "notes": "Nights",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 341
 },
 {
@@ -9055,6 +9396,7 @@ true
 "days": "Daily",
 "notes": "All day",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 342
 },
 {
@@ -9069,6 +9411,7 @@ true
 "days": "Daily",
 "notes": "Days",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 343
 },
 {
@@ -9083,6 +9426,7 @@ true
 "days": "Daily",
 "notes": "Days",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 344
 },
 {
@@ -9097,6 +9441,7 @@ true
 "days": "Daily",
 "notes": "Days",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 345
 },
 {
@@ -9111,6 +9456,7 @@ true
 "days": "Daily",
 "notes": "Days",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 346
 },
 {
@@ -9125,6 +9471,7 @@ true
 "days": "Daily",
 "notes": "Days",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 347
 },
 {
@@ -9139,6 +9486,7 @@ true
 "days": "Daily",
 "notes": "Days",
 "source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"status": "",
 "seed": 348
 },
 {
@@ -9153,6 +9501,7 @@ true
 "days": "Daily",
 "notes": "Or 3.805",
 "source": "Your note \"Traffic Nets Found\"",
+"status": "",
 "seed": 349
 },
 {
@@ -9167,6 +9516,7 @@ true
 "days": "",
 "notes": "",
 "source": "Your note \"Traffic Nets Found\"",
+"status": "",
 "seed": 350
 },
 {
@@ -9181,6 +9531,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "Your note \"Traffic Nets Found\"",
+"status": "",
 "seed": 351
 },
 {
@@ -9195,6 +9546,7 @@ true
 "days": "",
 "notes": "",
 "source": "Your note \"Traffic Nets Found\"",
+"status": "",
 "seed": 352
 },
 {
@@ -9209,6 +9561,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "Your note \"Traffic Nets Found\"",
+"status": "",
 "seed": 353
 },
 {
@@ -9223,6 +9576,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "Your note \"Traffic Nets Found\"",
+"status": "",
 "seed": 354
 },
 {
@@ -9237,6 +9591,7 @@ true
 "days": "",
 "notes": "80 m; wvarrl.com/nts",
 "source": "Your note \"Traffic Nets Found\"",
+"status": "Confirmed",
 "seed": 355
 },
 {
@@ -9251,6 +9606,7 @@ true
 "days": "Daily",
 "notes": "",
 "source": "Your note \"Traffic Nets Found\"",
+"status": "",
 "seed": 356
 }
 ]

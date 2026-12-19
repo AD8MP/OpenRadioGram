@@ -79,7 +79,7 @@ Database::Database(const QString &p) : path(p) {
 }
 
 const QStringList Database::NET_FIELDS = {"region", "state", "name", "abbrev", "freq", "mode", "times", "zone",
-                                          "days", "contacted", "remarks", "source", "seed"};
+                                          "days", "status", "contacted", "remarks", "source", "seed"};
 
 QList<Rec> Database::net_list() { return query("SELECT * FROM nts_nets ORDER BY id"); }
 

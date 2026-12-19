@@ -29,3 +29,4 @@ This C++ edition started from the Python program, OpenRadioGram 1.51, so it begi
 | 1.63.0 | 2026-12-09 | Feature | Fonts redone: Program fonts, then Labels, Fields and word blocks, List and PDF for each tab |
 | 1.64.0 | 2026-12-19 | Feature | New radiograms get the next message number for My Station this year; Duplicate and Service messages too |
 | 1.65.0 | 2026-12-19 | Feature | Nets tab: a list of US traffic nets (region, state, name, acronym, frequency, mode, start time in UTC or local zone with your time, days, checked in, notes), about 350 nets to start |
+| 1.66.0 | 2026-12-19 | Feature | Nets tab: Status (Confirmed / Not heard; set from the note's C and NH marks); pick several nets; Export selected, shown or all nets to CSV or PDF |

@@ -8,7 +8,7 @@ def utc(t, z):
 def f3(f):
     try: return round(float(f.split()[0].split('/')[0]), 3)
     except: return None
-# region, state, name, abbrev, freq, mode, time(ET), days, notes ; match=True when the RRI list has it
+# region, state, name, abbrev, freq, mode, time(ET), days, notes ; STATUS below from the note's C / NH marks
 note = [
  ('EAN/8RN','OH','Ohio Single Sideband Net','OSSBN','3.9725','SSB','1030','Daily','Session 1'),
  ('EAN/8RN','WV','West Virginia Midday Net','','7.235','SSB','1045','Daily','Or 3.805'),
@@ -29,7 +29,11 @@ note = [
  ('EAN/8RN','MI','Great Lakes Emergency & Traffic Net','GLETN','3.9325','SSB','2000','',''),
  ('EAN/8RN','MI','Southeastern Michigan Traffic Net','SEMTN','146.760 PL 100.0','FM','2215','',''),
 ]
+STATUS = {('3.9725','1615'):'Confirmed', ('3.810','1800'):'Confirmed', ('3.910','1900'):'Confirmed',
+          ('146.760 PL 100.0','2215'):'Confirmed', ('3.952','1900'):'Not heard'}
+for r in rri: r['status'] = ''
 for reg, st, name, ab, fq, md, t, d, nt in note:
+    stt = STATUS.get((fq, t), '')
     u = utc(t, 'Eastern'); hit = None
     for r in rri:
         fr = f3(r['freq']); fn = f3(fq)
@@ -38,12 +42,13 @@ for reg, st, name, ab, fq, md, t, d, nt in note:
         hit = next(r for r in rri if r['state']=='OH' and r['time']=='1845' and r['freq']=='3.9725')
     if hit:
         if ab and not hit['abbrev']: hit['abbrev'] = ab
+        if stt: hit['status'] = stt
         if fq.startswith('146.760') and 'PL' not in hit['freq']: hit['freq'] = fq
         extra = 'Also in your note "Traffic Nets Found"' + (' (' + nt + ')' if nt else '')
         hit['notes'] = '; '.join(x for x in (hit['notes'], extra) if x)
     else:
         rri.append(dict(region=reg, state=st, name=name, abbrev=ab, freq=fq, mode=md, time=t, zone='Eastern',
-                        days=d, notes=nt, source=SRC))
+                        days=d, notes=nt, source=SRC, status=stt))
 for i, r in enumerate(rri): r['seed'] = i + 1
 json.dump(rri, open(out, 'w'), ensure_ascii=False, indent=0)
 print(len(rri), sum(1 for r in rri if r['source']==SRC))

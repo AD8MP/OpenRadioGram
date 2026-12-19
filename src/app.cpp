@@ -299,6 +299,7 @@ void RadiogramApp::build_menu() {
             add_group("Labels", opt_font_tab[t[1]], QString(), true, tm, same);
             add_group("Fields", opt_font_tab_input[t[1]], QString(), true, tm, same);
             add_group("List", opt_font_tab_list[t[1]], QString(), true, tm, same);
+            add_group("PDF files", opt_font_tab_pdf[t[1]], QString(), true, tm, same);
             continue;
         }
         if (t[1] == "map") {

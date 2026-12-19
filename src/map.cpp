@@ -9,6 +9,7 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
+#include <QPointer>
 #include <QScrollArea>
 #include <QToolTip>
 #include <QVBoxLayout>
@@ -109,6 +110,7 @@ class MapView : public QWidget {
 public:
     std::function<void(int)> on_pick;
     int selected = 0;
+    int state_sel = -1;   // a state or province outlined (from the Nets tab), -1 none
     bool grid = false;
 
     MapView() {
@@ -124,6 +126,28 @@ public:
         // Fit the states and provinces; the far-north territories may run off the top.
         for (int i = 0; i < SHAPE_COUNT; ++i)
             if (SHAPES[i].kind < 2 || QString(SHAPES[i].code) == "YT") home = home.united(shapes[i].boundingRect());
+    }
+    // Highlight region `n` (0 none) and outline `state` when given; zoom to the state, else the region.
+    void show_region(int n, const QString &state) {
+        selected = n;
+        state_sel = -1;
+        QRectF r;
+        for (int i = 0; i < SHAPE_COUNT; ++i)
+            if (!state.isEmpty() && SHAPES[i].kind < 3 && state.compare(SHAPES[i].code, Qt::CaseInsensitive) == 0) {
+                state_sel = i;
+                r = shapes[i].boundingRect();
+            }
+        if (r.isEmpty())
+            for (int i = 0; i < REGION_COUNT; ++i)
+                if (REGIONS[i].number == n) r = regions[i].boundingRect();
+        if (on_pick) on_pick(selected);
+        if (r.isEmpty()) {
+            fit();
+            return;
+        }
+        zoom = std::clamp(std::min(home.width() / r.width(), home.height() / r.height()) * 0.6, 1.0, 150.0);
+        centre = r.center();
+        update();
     }
     void fit() {
         zoom = 1;
@@ -177,6 +201,14 @@ protected:
         p.setPen(region_pen);
         p.setBrush(Qt::NoBrush);
         for (const auto &r : regions) p.drawPath(r);
+        if (state_sel >= 0) {
+            QPen sp(pal.color(QPalette::Highlight), 3.2);
+            sp.setCosmetic(true);
+            sp.setJoinStyle(Qt::RoundJoin);
+            p.setPen(sp);
+            p.drawPath(shapes[state_sel]);
+            p.setPen(region_pen);
+        }
         // Hawaii is shown in a box, away from its true place.
         QRectF hi(QPointF(HAWAII_INSET[0], HAWAII_INSET[1]), QPointF(HAWAII_INSET[2], HAWAII_INSET[3]));
         QPen inset_pen(mix(water, text, 0.55), 1, Qt::DashLine);
@@ -329,6 +361,7 @@ protected:
         int s = shape_at(e->position());
         int r = s >= 0 ? SHAPES[s].region : 0;
         selected = r == selected ? 0 : std::max(r, 0);
+        state_sel = -1;
         if (on_pick) on_pick(selected);
         update();
     }
@@ -510,11 +543,24 @@ protected:
 };
 } // namespace
 
+static QPointer<QWidget> the_map;
+
+void map_show_region(int region, const QString &state) {
+    if (auto *m = static_cast<MapView *>(the_map.data())) m->show_region(region, state);
+}
+
+int map_region_of(const QString &state) {
+    for (int i = 0; i < SHAPE_COUNT; ++i)
+        if (SHAPES[i].kind < 3 && state.compare(SHAPES[i].code, Qt::CaseInsensitive) == 0) return std::max(SHAPES[i].region, 0);
+    return 0;
+}
+
 void build_map_tab(QWidget *page) {
     auto *row = new QHBoxLayout(page);
     row->setContentsMargins(0, 0, 0, 0);
     auto *map = new MapView;
     map->setObjectName("map_view");
+    the_map = map;
     row->addWidget(map, 1);
 
     auto *side = new QWidget;
@@ -562,6 +608,7 @@ void build_map_tab(QWidget *page) {
         auto *c = new Click;
         c->setParent(w);
         c->f = [map, num]() {
+            map->state_sel = -1;
             map->selected = map->selected == num ? 0 : num;
             if (map->on_pick) map->on_pick(map->selected);
             map->update();

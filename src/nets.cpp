@@ -4,6 +4,18 @@
 #include "consts.h"
 #include "core.h"
 #include "pdf.h"
+#include "map.h"
+#include <QApplication>
+#include <QCompleter>
+#include <QDateEdit>
+#include <QDesktopServices>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QFormLayout>
+#include <QMessageBox>
+#include <QSpinBox>
+#include <QStringListModel>
+#include <QUrl>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDate>
@@ -11,7 +23,9 @@
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QActionGroup>
 #include <QMenu>
+#include <climits>
 #include <QPageLayout>
 #include <QPageSize>
 #include <QPdfWriter>
@@ -226,14 +240,19 @@ struct NetsTab {
     RadiogramApp *app;
     QTableWidget *table = nullptr;
     QLineEdit *find = nullptr;
-    QComboBox *f_region = nullptr, *f_mode = nullptr, *f_day = nullptr;
+    QComboBox *f_region = nullptr, *f_mode = nullptr, *f_day = nullptr, *f_when = nullptr;
+    QCheckBox *f_star = nullptr;
     QLabel *count = nullptr, *legend = nullptr;
+    QMap<qint64, QDateTime> reminded;   // net id -> when its last reminder was shown
+    QStringListModel *net_names = nullptr;   // Station log Net boxes offer these
     QTimer timer;
     // the form
     QComboBox *region = nullptr, *state = nullptr, *mode = nullptr, *zone = nullptr, *status = nullptr;
     QLineEdit *name = nullptr, *abbrev = nullptr, *freq = nullptr, *time = nullptr, *contacted = nullptr,
-              *source = nullptr;
-    QLabel *your_time = nullptr;
+              *source = nullptr, *link = nullptr;
+    QLabel *your_time = nullptr, *log_info = nullptr;
+    QCheckBox *star = nullptr;
+    QPushButton *b_log = nullptr, *b_history = nullptr;
     QCheckBox *daily = nullptr;
     QList<QCheckBox *> day_boxes;
     QPlainTextEdit *notes = nullptr;
@@ -426,12 +445,19 @@ struct NetsTab {
             f_region->setCurrentIndex(i < 0 ? 0 : i);
         }
         fill(f_mode, "All modes", modes);
+        update_net_names();
         show_rows();
     }
 
     bool matches(const Rec &r) {
         if (f_region->currentIndex() > 0 && r.value("region") != f_region->currentText()) return false;
         if (f_mode->currentIndex() > 0 && r.value("mode") != f_mode->currentText()) return false;
+        if (f_star->isChecked() && r.value("favorite") != "1") return false;
+        if (int w = f_when->currentIndex(); w > 0) {
+            int m = minutes_to_start(r);   // > -30 whenever it is not 100000
+            if (w == 1 && m > 0) return false;     // on now: started up to 30 minutes ago
+            if (w == 2 && m > 120) return false;   // on now or starting within 2 hours
+        }
         if (int d = f_day->currentIndex(); d > 0) {
             int want = d == 1 ? QDate::currentDate().dayOfWeek() % 7 : d - 2;   // Qt: Mon 1 .. Sun 7
             int m = days_mask(r.value("days"));
@@ -439,7 +465,8 @@ struct NetsTab {
         }
         QString term = find->text().trimmed();
         if (term.isEmpty()) return true;
-        for (const char *k : {"region", "state", "name", "abbrev", "freq", "mode", "days", "status", "remarks", "source"})
+        for (const char *k : {"region", "state", "name", "abbrev", "freq", "mode", "days", "status", "remarks", "source",
+                              "link"})
             if (r.value(k).contains(term, Qt::CaseInsensitive)) return true;
         return false;
     }
@@ -457,28 +484,32 @@ struct NetsTab {
                 it->setFlags(it->flags() & ~Qt::ItemIsEditable);
                 table->setItem(row, col, it);
             };
-            auto *first = new NumItem(r.value("region"), region_key(r.value("region")) * 100.0 +
-                                                             (r.value("state").isEmpty() ? 0 : 1));
+            bool fav = r.value("favorite") == "1";
+            auto *first = new NumItem(fav ? "\u2605" : "\u2606", fav ? 0 : 1);
+            first->setTextAlignment(Qt::AlignCenter);
+            first->setToolTip("Click to star or unstar this net");
             first->setData(Qt::UserRole + 1, r.value("id").toLongLong());
             put(0, first);
-            put(1, new QTableWidgetItem(r.value("state")));
-            put(2, new QTableWidgetItem(r.value("name")));
-            put(3, new QTableWidgetItem(r.value("abbrev")));
-            put(4, new NumItem(r.value("freq"), first_freq(r.value("freq"))));
-            put(5, new QTableWidgetItem(r.value("mode")));
-            put(6, new QTableWidgetItem(r.value("times")));
-            put(7, new QTableWidgetItem(r.value("zone")));
+            put(1, new NumItem(r.value("region"), region_key(r.value("region")) * 100.0 +
+                                                      (r.value("state").isEmpty() ? 0 : 1)));
+            put(2, new QTableWidgetItem(r.value("state")));
+            put(3, new QTableWidgetItem(r.value("name")));
+            put(4, new QTableWidgetItem(r.value("abbrev")));
+            put(5, new NumItem(r.value("freq"), first_freq(r.value("freq"))));
+            put(6, new QTableWidgetItem(r.value("mode")));
+            put(7, new QTableWidgetItem(r.value("times")));
+            put(8, new QTableWidgetItem(r.value("zone")));
             int key = 0;
             QString yt = your_time_text(r, &key);
-            put(8, new NumItem(yt, key));
+            put(9, new NumItem(yt, key));
             int dm = days_mask(r.value("days"));
-            put(9, new QTableWidgetItem(dm ? days_text(dm) : r.value("days")));
-            put(10, new QTableWidgetItem(r.value("status")));
-            put(11, new QTableWidgetItem(r.value("contacted")));
+            put(10, new QTableWidgetItem(dm ? days_text(dm) : r.value("days")));
+            put(11, new QTableWidgetItem(r.value("status")));
+            put(12, new QTableWidgetItem(r.value("contacted")));
             QString nt = r.value("remarks");
             auto *ni = new QTableWidgetItem(nt.section('\n', 0, 0));
             ni->setToolTip(nt + (r.value("source").isEmpty() ? QString() : "\n\nSource: " + r.value("source")));
-            put(12, ni);
+            put(13, ni);
             ++shown;
         }
         table->setSortingEnabled(true);
@@ -537,7 +568,7 @@ struct NetsTab {
                     it->setData(Qt::BackgroundRole, QVariant());
                     it->setData(Qt::ForegroundRole, QVariant());
                 }
-                if (c != 12) it->setToolTip(tip);
+                if (c != 13 && c != 0) it->setToolTip(tip);
             }
         }
         legend->setText(QString("<span style='background:#b9ecb9;color:black'>&nbsp;On now: %1&nbsp;</span> "
@@ -584,6 +615,8 @@ struct NetsTab {
         contacted->setText(r.value("contacted"));
         notes->setPlainText(r.value("remarks"));
         source->setText(r.value("source"));
+        link->setText(r.value("link"));
+        star->setChecked(r.value("favorite") == "1");
         loading = false;
         int dm = days_mask(r.value("days"));
         set_days(dm);
@@ -594,6 +627,7 @@ struct NetsTab {
             loading = false;
         }
         update_your_time();
+        update_log_info();
         dirty = false;
     }
 
@@ -615,6 +649,8 @@ struct NetsTab {
         r["contacted"] = contacted->text().trimmed();
         r["remarks"] = notes->toPlainText().trimmed();
         r["source"] = source->text().trimmed();
+        r["link"] = link->text().trimmed();
+        r["favorite"] = star->isChecked() ? "1" : "";
         return r;
     }
 
@@ -671,6 +707,7 @@ struct NetsTab {
         current = db()->net_store(r, current);
         dirty = false;
         rows = db()->net_list();
+        update_net_names();
         show_rows();
         fill(collect_saved());
         app->setStatus("Saved net: " + r["name"]);
@@ -742,13 +779,15 @@ struct NetsTab {
         if (path.isEmpty()) return;
         if (!path.endsWith("." + ext, Qt::CaseInsensitive)) path += "." + ext;
         const QStringList heads = {"Region", "State", "Net", "Acronym", "Frequency", "Mode", "Start", "Zone",
-                                   "Your time", "Days", "Status", "Checked in", "Notes", "Source"};
+                                   "Your time", "Days", "Status", "Checked in", "Notes", "Source", "Starred",
+                                   "Web page"};
         auto cells = [this](const Rec &r) {
             int dm = days_mask(r.value("days"));
             return QStringList{r.value("region"), r.value("state"), r.value("name"), r.value("abbrev"),
                                r.value("freq"), r.value("mode"), r.value("times"), r.value("zone"),
                                your_time_text(r), dm ? days_text(dm) : r.value("days"), r.value("status"),
-                               r.value("contacted"), r.value("remarks"), r.value("source")};
+                               r.value("contacted"), r.value("remarks"), r.value("source"),
+                               r.value("favorite") == "1" ? "Yes" : "", r.value("link")};
         };
         if (fmt == "CSV") {
             QFile f(path);
@@ -802,6 +841,345 @@ struct NetsTab {
         app->setStatus(QString("Exported %1 nets to %2").arg(list.size()).arg(QDir::toNativeSeparators(path)));
     }
 
+    Rec *row_of(qint64 id) {
+        for (Rec &x : rows)
+            if (x.value("id").toLongLong() == id) return &x;
+        return nullptr;
+    }
+
+    // ---- 2. favorites
+    void toggle_star(qint64 id) {
+        Rec *r = row_of(id);
+        if (!r) return;
+        (*r)["favorite"] = r->value("favorite") == "1" ? "" : "1";
+        db()->net_store(*r, id);
+        if (current && *current == id) {
+            loading = true;
+            star->setChecked(r->value("favorite") == "1");
+            loading = false;
+        }
+        if (f_star->isChecked()) show_rows();
+        else
+            for (int i = 0; i < table->rowCount(); ++i)
+                if (table->item(i, 0)->data(Qt::UserRole + 1).toLongLong() == id) {
+                    bool fav = r->value("favorite") == "1";
+                    table->item(i, 0)->setText(fav ? "\u2605" : "\u2606");
+                    table->item(i, 0)->setData(Qt::UserRole, fav ? 0 : 1);
+                }
+        app->setStatus((r->value("favorite") == "1" ? "Starred: " : "Unstarred: ") + r->value("name"));
+    }
+
+    // ---- 1. reminders before starred nets
+    static bool remind_on() { return load_config().value("nets_remind").toBool(true); }
+    static int remind_minutes() { return load_config().value("nets_remind_min").toInt(10); }
+    static bool remind_sound() { return load_config().value("nets_remind_sound").toBool(true); }
+
+    void check_reminders() {
+        if (!db() || !remind_on()) return;
+        int lead = remind_minutes();
+        QDateTime now = QDateTime::currentDateTimeUtc();
+        QStringList lines;
+        qint64 first = -1;
+        for (const Rec &r : rows) {
+            if (r.value("favorite") != "1") continue;
+            int m = minutes_to_start(r);
+            if (m < 0 || m > lead) continue;
+            qint64 id = r.value("id").toLongLong();
+            if (reminded.contains(id) && reminded[id].secsTo(now) < 90 * 60) continue;
+            reminded[id] = now;
+            if (first < 0) first = id;
+            QString nm = r.value("name") + (r.value("abbrev").isEmpty() ? QString() : " (" + r.value("abbrev") + ")");
+            lines << QString("%1 starts %2 on %3 %4, at %5.")
+                         .arg(nm, m == 0 ? QString("now") : QString("in %1 min").arg(m), r.value("freq"),
+                              r.value("mode"), your_time_text(r));
+        }
+        if (lines.isEmpty()) return;
+        if (remind_sound()) QApplication::beep();
+        QApplication::alert(app);
+        auto *box = new QMessageBox(QMessageBox::Information, "Net reminder", lines.join("\n\n"), QMessageBox::Ok, app);
+        box->setAttribute(Qt::WA_DeleteOnClose);
+        box->setWindowModality(Qt::NonModal);
+        QPushButton *go = box->addButton("Show in Nets tab", QMessageBox::ActionRole);
+        QObject::connect(go, &QPushButton::clicked, app, [this, first]() { show_net(first); });
+        box->show();
+        box->raise();
+        app->setStatus("Net reminder: " + lines.first());
+    }
+
+    // ---- 3. check-in log
+    void update_log_info() {
+        bool have = current.has_value();
+        b_log->setEnabled(have);
+        b_history->setEnabled(have);
+        if (!have) {
+            log_info->setText("Save the net first to log check-ins");
+            return;
+        }
+        QList<Rec> log = db()->net_log_list(*current);
+        if (log.isEmpty()) {
+            log_info->setText("No check-ins logged yet");
+            return;
+        }
+        int sent = 0, rcvd = 0;
+        for (const Rec &e : log) sent += e.value("sent").toInt(), rcvd += e.value("rcvd").toInt();
+        QDate d = QDate::fromString(log.first().value("log_date"), "yyyy-MM-dd");
+        log_info->setText(QString("%1 check-in%2, last %3 %4Z; messages sent %5, received %6")
+                              .arg(log.size()).arg(log.size() == 1 ? "" : "s")
+                              .arg(d.toString("MM/dd/yyyy"), log.first().value("log_time"))
+                              .arg(sent).arg(rcvd));
+    }
+
+    // Add (no entry) or change one check-in. Returns true when saved.
+    bool log_dialog(QWidget *parent, std::optional<Rec> entry = std::nullopt) {
+        QDialog dlg(parent);
+        dlg.setWindowTitle(entry ? "Change check-in" : "Log check-in");
+        auto *form = new QFormLayout(&dlg);
+        Rec net = collect_saved();
+        form->addRow(new QLabel("<b>" + net.value("name").toHtmlEscaped() + "</b> " + net.value("freq").toHtmlEscaped()));
+        QDateTime now = QDateTime::currentDateTimeUtc();
+        auto *date = new QDateEdit(entry ? QDate::fromString(entry->value("log_date"), "yyyy-MM-dd") : QDate::currentDate());
+        date->setCalendarPopup(true);
+        date->setDisplayFormat("MM/dd/yyyy");
+        auto *tm = new QLineEdit(entry ? entry->value("log_time") : now.toString("HHmm"));
+        tm->setMaximumWidth(80);
+        tm->setToolTip("UTC, 24-hour HHMM");
+        auto *sent = new QSpinBox;
+        auto *rcvd = new QSpinBox;
+        for (QSpinBox *b : {sent, rcvd}) b->setRange(0, 999);
+        sent->setValue(entry ? entry->value("sent").toInt() : 0);
+        rcvd->setValue(entry ? entry->value("rcvd").toInt() : 0);
+        auto *nt = new QLineEdit(entry ? entry->value("notes") : QString());
+        nt->setMinimumWidth(320);
+        nt->setPlaceholderText("e.g. NCS W8XYZ, relayed 2 to 8RN");
+        form->addRow("Date", date);
+        form->addRow("Time (UTC)", tm);
+        form->addRow("Messages sent", sent);
+        form->addRow("Messages received", rcvd);
+        form->addRow("Notes", nt);
+        auto *bb = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel);
+        form->addRow(bb);
+        QObject::connect(bb, &QDialogButtonBox::accepted, &dlg, [&]() {
+            if (parse_time(tm->text()).isEmpty()) {
+                mb::showwarning("Check-in", "Type the time as HHMM (UTC), e.g. 2330.", &dlg);
+                return;
+            }
+            dlg.accept();
+        });
+        QObject::connect(bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+        if (dlg.exec() != QDialog::Accepted) return false;
+        Rec e;
+        e["net_id"] = QString::number(*current);
+        e["log_date"] = date->date().toString("yyyy-MM-dd");
+        e["log_time"] = parse_time(tm->text());
+        e["sent"] = QString::number(sent->value());
+        e["rcvd"] = QString::number(rcvd->value());
+        e["notes"] = nt->text().trimmed();
+        db()->net_log_store(e, entry ? std::optional<qint64>(entry->value("id").toLongLong()) : std::nullopt);
+        log_changed();
+        return true;
+    }
+
+    // Checked in follows the newest check-in in the log
+    void log_changed() {
+        QList<Rec> log = db()->net_log_list(*current);
+        Rec *r = row_of(*current);
+        if (r && !log.isEmpty()) {
+            QString last = QDate::fromString(log.first().value("log_date"), "yyyy-MM-dd").toString("MM/dd/yyyy");
+            if (r->value("contacted") != last) {
+                (*r)["contacted"] = last;
+                db()->net_store(*r, *current);
+                loading = true;
+                contacted->setText(last);
+                loading = false;
+                show_rows();
+            }
+        }
+        update_log_info();
+    }
+
+    void log_check_in() {
+        if (!current || !ok_to_leave()) return;
+        if (log_dialog(app)) app->setStatus("Check-in logged: " + collect_saved().value("name"));
+    }
+
+    void show_history() {
+        if (!current || !ok_to_leave()) return;
+        QDialog dlg(app);
+        dlg.setWindowTitle("Check-in log: " + collect_saved().value("name"));
+        dlg.resize(640, 380);
+        auto *col = new QVBoxLayout(&dlg);
+        auto *tbl = new QTableWidget(0, 5);
+        tbl->setHorizontalHeaderLabels({"Date", "Time (UTC)", "Sent", "Received", "Notes"});
+        tbl->setSelectionBehavior(QAbstractItemView::SelectRows);
+        tbl->setSelectionMode(QAbstractItemView::SingleSelection);
+        tbl->setEditTriggers(QAbstractItemView::NoEditTriggers);
+        tbl->verticalHeader()->setVisible(false);
+        tbl->horizontalHeader()->setStretchLastSection(true);
+        col->addWidget(tbl, 1);
+        auto *sum = new QLabel;
+        col->addWidget(sum);
+        QList<Rec> log;
+        auto load = [&]() {
+            log = db()->net_log_list(*current);
+            tbl->setRowCount(0);
+            int s = 0, r = 0;
+            for (const Rec &e : log) {
+                int i = tbl->rowCount();
+                tbl->insertRow(i);
+                tbl->setItem(i, 0, new QTableWidgetItem(QDate::fromString(e.value("log_date"), "yyyy-MM-dd").toString("MM/dd/yyyy")));
+                tbl->setItem(i, 1, new QTableWidgetItem(e.value("log_time")));
+                tbl->setItem(i, 2, new QTableWidgetItem(e.value("sent")));
+                tbl->setItem(i, 3, new QTableWidgetItem(e.value("rcvd")));
+                tbl->setItem(i, 4, new QTableWidgetItem(e.value("notes")));
+                s += e.value("sent").toInt();
+                r += e.value("rcvd").toInt();
+            }
+            sum->setText(QString("%1 check-ins; messages sent %2, received %3").arg(log.size()).arg(s).arg(r));
+        };
+        load();
+        auto *btns = new QHBoxLayout;
+        auto *add = new QPushButton("Add...");
+        auto *edit = new QPushButton("Change...");
+        auto *del = new QPushButton("Delete");
+        auto *close = new QPushButton("Close");
+        btns->addWidget(add);
+        btns->addWidget(edit);
+        btns->addWidget(del);
+        btns->addStretch(1);
+        btns->addWidget(close);
+        col->addLayout(btns);
+        auto pick_one = [&]() -> std::optional<Rec> {
+            int i = tbl->currentRow();
+            if (i < 0 || i >= log.size()) return std::nullopt;
+            return log[i];
+        };
+        QObject::connect(add, &QPushButton::clicked, &dlg, [&]() { if (log_dialog(&dlg)) load(); });
+        auto change = [&]() {
+            if (auto e = pick_one(); e && log_dialog(&dlg, e)) load();
+        };
+        QObject::connect(edit, &QPushButton::clicked, &dlg, change);
+        QObject::connect(tbl, &QTableWidget::cellDoubleClicked, &dlg, change);
+        QObject::connect(del, &QPushButton::clicked, &dlg, [&]() {
+            auto e = pick_one();
+            if (!e || !mb::askyesno("Delete check-in", "Delete the check-in of " + tbl->item(tbl->currentRow(), 0)->text() + "?", &dlg))
+                return;
+            db()->net_log_delete(e->value("id").toLongLong());
+            log_changed();
+            load();
+        });
+        QObject::connect(close, &QPushButton::clicked, &dlg, &QDialog::accept);
+        dlg.exec();
+    }
+
+    // ---- 4. the Station log Net boxes on the RadioGram tab
+    static QString short_name(const Rec &r) { return r.value("abbrev").isEmpty() ? r.value("name") : r.value("abbrev"); }
+
+    void update_net_names() {
+        if (!net_names) return;
+        QStringList names;
+        for (const Rec &r : rows) names << short_name(r);
+        names.removeDuplicates();
+        names.removeAll(QString());
+        names.sort(Qt::CaseInsensitive);
+        net_names->setStringList(names);
+    }
+
+    // the net a Net box names: same acronym or name, the one meeting nearest now
+    std::optional<qint64> find_net(const QString &text) {
+        QString t = text.trimmed();
+        if (t.isEmpty()) return std::nullopt;
+        std::optional<qint64> best;
+        int best_score = INT_MAX;
+        for (const Rec &r : rows) {
+            int rank = r.value("abbrev").compare(t, Qt::CaseInsensitive) == 0 || r.value("name").compare(t, Qt::CaseInsensitive) == 0 ? 0
+                     : r.value("name").contains(t, Qt::CaseInsensitive) ? 1 : -1;
+            if (rank < 0) continue;
+            int score = rank * 1000000 + std::abs(minutes_to_start(r));
+            if (score < best_score) best_score = score, best = r.value("id").toLongLong();
+        }
+        return best;
+    }
+
+    void show_net(qint64 id) {
+        app->show_tab("nets");
+        if (!ok_to_leave()) return;
+        bool visible = false;
+        for (int i = 0; i < table->rowCount(); ++i)
+            if (table->item(i, 0)->data(Qt::UserRole + 1).toLongLong() == id) visible = true;
+        if (!visible) {
+            QSignalBlocker b1(find), b2(f_region), b3(f_mode), b4(f_day), b5(f_when), b6(f_star);
+            find->clear();
+            for (QComboBox *c : {f_region, f_mode, f_day, f_when}) c->setCurrentIndex(0);
+            f_star->setChecked(false);
+            show_rows();
+        }
+        current = id;
+        select_id(id);
+        fill(collect_saved());
+    }
+
+    void hook_station_log(const QString &key) {
+        QLineEdit *e = app->entry(key);
+        if (!e || !app->v.count(key)) return;
+        Var *var = app->v.at(key).get();
+        auto *c = new QCompleter(net_names, e);
+        c->setCaseSensitivity(Qt::CaseInsensitive);
+        c->setFilterMode(Qt::MatchContains);
+        c->setCompletionMode(QCompleter::PopupCompletion);
+        e->setCompleter(c);
+        QObject::connect(c, QOverload<const QString &>::of(&QCompleter::activated), e, [var](const QString &s) { var->set(s); });
+        e->setToolTip("The net: type its acronym or name and pick it from the list. Right-click for the nets on now, "
+                      "or to see this net in the Nets tab.");
+        e->setContextMenuPolicy(Qt::CustomContextMenu);
+        QObject::connect(e, &QWidget::customContextMenuRequested, e, [this, e, var](const QPoint &pos) {
+            QMenu *m = e->createStandardContextMenu();
+            m->setAttribute(Qt::WA_DeleteOnClose);
+            m->addSeparator();
+            QMenu *now = m->addMenu("Nets on now or within the hour");
+            QList<QPair<int, const Rec *>> list;
+            for (const Rec &r : rows)
+                if (int mins = minutes_to_start(r); mins <= 60) list << qMakePair(mins, &r);
+            std::sort(list.begin(), list.end(), [](const auto &a, const auto &b) { return a.first < b.first; });
+            for (const auto &[mins, r] : list) {
+                QString when = mins <= 0 ? QString("on now") : QString("in %1 min").arg(mins);
+                QString s = short_name(*r);
+                QString label = r->value("abbrev").isEmpty() ? QString("%1, %2 (%3)").arg(r->value("name"), r->value("freq"), when)
+                                : QString("%1  -  %2, %3 (%4)").arg(s, r->value("name"), r->value("freq"), when);
+                now->addAction(label.replace("&", "&&"), e,
+                               [var, s]() { var->set(s); });
+            }
+            if (list.isEmpty()) now->addAction("(none)")->setEnabled(false);
+            QAction *show = m->addAction("Show this net in the Nets tab");
+            auto id = find_net(e->text());
+            show->setEnabled(id.has_value());
+            if (id) QObject::connect(show, &QAction::triggered, e, [this, id]() { show_net(*id); });
+            m->popup(e->mapToGlobal(pos));
+        });
+    }
+
+    // ---- 6. the net's region on the Map tab
+    void show_on_map() {
+        Rec r = collect();
+        int n = region_key(r.value("region"));
+        QString st = r.value("state").left(2);
+        if (n > 12) n = map_region_of(st);
+        app->show_tab("map");
+        map_show_region(n, st);
+        app->setStatus(n ? QString("Map: Region %1%2").arg(n).arg(st.isEmpty() ? QString() : ", " + st)
+                         : "Map: " + r.value("region") + " is an area net; it covers several regions");
+    }
+
+    // ---- 7. the net's web page
+    void open_link() {
+        QString u = link->text().trimmed();
+        if (u.isEmpty()) {
+            mb::showinfo("Web page", "Type or paste the net's web page address in the box first.", app);
+            return;
+        }
+        if (!QDesktopServices::openUrl(QUrl::fromUserInput(u)))
+            mb::showwarning("Web page", "Could not open " + u, app);
+    }
+
     void selected() {
         int row = table->currentRow();
         if (row < 0 || !table->item(row, 0) || !table->item(row, 0)->isSelected()) return;
@@ -850,6 +1228,16 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     bar->addWidget(t->f_region);
     bar->addWidget(t->f_mode);
     bar->addWidget(t->f_day);
+    t->f_when = new QComboBox;
+    t->f_when->addItems({"Any time", "On now", "Next 2 hours"});
+    t->f_when->setToolTip("On now: started in the last 30 minutes. Next 2 hours: on now or starting within 2 hours. "
+                          "The list updates every minute.");
+    bar->addWidget(t->f_when);
+    t->f_star = new QCheckBox("Starred only");
+    bar->addWidget(t->f_star);
+    auto *b_rem = new QPushButton("Reminders");
+    b_rem->setToolTip("A reminder pops up before each starred net");
+    bar->addWidget(b_rem);
     t->count = new QLabel;
     bar->addWidget(t->count);
     t->legend = new QLabel;
@@ -859,9 +1247,9 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     col->addLayout(bar);
 
     auto *split = new QSplitter(Qt::Vertical);
-    t->table = new QTableWidget(0, 13);
+    t->table = new QTableWidget(0, 14);
     t->table->setObjectName("nets_table");
-    t->table->setHorizontalHeaderLabels({"Region", "State", "Net", "Acronym", "Frequency", "Mode", "Start", "Zone",
+    t->table->setHorizontalHeaderLabels({"\u2605", "Region", "State", "Net", "Acronym", "Frequency", "Mode", "Start", "Zone",
                                          "Your time", "Days", "Status", "Checked in", "Notes"});
     t->table->setSelectionBehavior(QAbstractItemView::SelectRows);
     t->table->setSelectionMode(QAbstractItemView::ExtendedSelection);
@@ -870,9 +1258,10 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     t->table->setWordWrap(false);
     t->table->verticalHeader()->setDefaultSectionSize(t->table->fontMetrics().height() + 6);
     t->table->setAlternatingRowColors(true);
-    t->table->sortByColumn(8, Qt::AscendingOrder);
-    for (auto [c, w] : QList<QPair<int, int>>{{0, 95}, {1, 50}, {2, 250}, {3, 70}, {4, 120}, {5, 60}, {6, 50}, {7, 70},
-                                               {8, 160}, {9, 130}, {10, 80}, {11, 80}})
+    t->table->sortByColumn(9, Qt::AscendingOrder);
+    t->table->horizontalHeaderItem(0)->setToolTip("Starred nets: click a star to set or clear it");
+    for (auto [c, w] : QList<QPair<int, int>>{{0, 28}, {1, 95}, {2, 50}, {3, 250}, {4, 70}, {5, 120}, {6, 60}, {7, 50},
+                                               {8, 70}, {9, 160}, {10, 130}, {11, 80}, {12, 80}})
         t->table->setColumnWidth(c, w);
     split->addWidget(t->table);
 
@@ -920,6 +1309,12 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     t->contacted->setMaximumWidth(110);
     t->contacted->setToolTip("The last date you checked in, mm/dd/yyyy");
     t->source = new QLineEdit;
+    t->link = new QLineEdit;
+    t->link->setPlaceholderText("https://...");
+    t->link->setToolTip("The net's web page, to check its current time and frequency");
+    t->star = new QCheckBox("\u2605 Starred");
+    t->star->setToolTip("Starred nets get a reminder before they start (Reminders button) and show with Starred only");
+    t->log_info = new QLabel;
     t->notes = new QPlainTextEdit;
     t->notes->setTabChangesFocus(true);
     t->notes->setMaximumHeight(70);
@@ -953,6 +1348,8 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     labelled("Days", dw, g, 4, 0, 5);
     auto *crow = new QHBoxLayout;
     crow->setContentsMargins(0, 0, 0, 0);
+    crow->addWidget(t->star);
+    crow->addSpacing(16);
     crow->addWidget(new QLabel("Status"));
     crow->addWidget(t->status);
     crow->addSpacing(16);
@@ -967,7 +1364,29 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     auto *cw = new QWidget;
     cw->setLayout(crow);
     labelled("", cw, g, 5, 0, 5);
-    labelled("Notes", t->notes, g, 6, 0, 5);
+    auto *lrow = new QHBoxLayout;
+    lrow->setContentsMargins(0, 0, 0, 0);
+    lrow->addWidget(t->link, 1);
+    auto *b_open = new QPushButton("Open");
+    b_open->setToolTip("Open the web page in your browser");
+    lrow->addWidget(b_open);
+    auto *lw = new QWidget;
+    lw->setLayout(lrow);
+    labelled("Web page", lw, g, 6, 0, 5);
+    auto *krow = new QHBoxLayout;
+    krow->setContentsMargins(0, 0, 0, 0);
+    t->b_log = new QPushButton("Log check-in...");
+    t->b_log->setToolTip("Record a check-in to this net: date, time and the messages sent and received");
+    t->b_history = new QPushButton("Check-in log...");
+    t->b_history->setToolTip("See, change or delete this net's check-ins");
+    krow->addWidget(t->b_log);
+    krow->addWidget(t->b_history);
+    krow->addSpacing(10);
+    krow->addWidget(t->log_info, 1);
+    auto *kw = new QWidget;
+    kw->setLayout(krow);
+    labelled("Check-ins", kw, g, 7, 0, 5);
+    labelled("Notes", t->notes, g, 8, 0, 5);
     g->setColumnStretch(1, 3);
     g->setColumnStretch(3, 1);
     g->setColumnStretch(5, 0);
@@ -978,11 +1397,15 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     btns->addWidget(b_new);
     btns->addWidget(b_save);
     btns->addWidget(b_del);
+    btns->addSpacing(16);
+    auto *b_map = new QPushButton("Show on map");
+    b_map->setToolTip("Show the net's region (and state or province) on the Map tab");
+    btns->addWidget(b_map);
     btns->addStretch(1);
     auto *b_exp = new QPushButton("Export...");
     b_exp->setToolTip("Write the selected nets, the nets shown in the list, or all nets to a CSV file or a PDF");
     btns->addWidget(b_exp);
-    g->addLayout(btns, 7, 0, 1, 6);
+    g->addLayout(btns, 9, 0, 1, 6);
     split->addWidget(box);
     split->setStretchFactor(0, 3);
     split->setStretchFactor(1, 1);
@@ -990,8 +1413,49 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
 
     // wiring
     QObject::connect(t->find, &QLineEdit::textChanged, page, [t]() { t->show_rows(); });
-    for (QComboBox *c : {t->f_region, t->f_mode, t->f_day})
+    for (QComboBox *c : {t->f_region, t->f_mode, t->f_day, t->f_when})
         QObject::connect(c, &QComboBox::currentIndexChanged, page, [t]() { t->show_rows(); });
+    QObject::connect(t->f_star, &QCheckBox::toggled, page, [t]() { t->show_rows(); });
+    QObject::connect(t->table, &QTableWidget::cellClicked, page, [t](int row, int col) {
+        if (col == 0 && t->table->item(row, 0)) t->toggle_star(t->table->item(row, 0)->data(Qt::UserRole + 1).toLongLong());
+    });
+    QObject::connect(t->star, &QCheckBox::toggled, page, [t]() { t->changed(); });
+    QObject::connect(t->link, &QLineEdit::textEdited, page, [t]() { t->changed(); });
+    QObject::connect(t->link, &QLineEdit::returnPressed, page, [t]() { t->open_link(); });
+    QObject::connect(b_open, &QPushButton::clicked, page, [t]() { t->open_link(); });
+    QObject::connect(t->b_log, &QPushButton::clicked, page, [t]() { t->log_check_in(); });
+    QObject::connect(t->b_history, &QPushButton::clicked, page, [t]() { t->show_history(); });
+    QObject::connect(b_map, &QPushButton::clicked, page, [t]() { t->show_on_map(); });
+    auto *rmenu = new QMenu(b_rem);
+    QAction *a_on = rmenu->addAction("Remind me before starred nets");
+    a_on->setCheckable(true);
+    QMenu *lead = rmenu->addMenu("How long before");
+    auto *lead_group = new QActionGroup(lead);
+    for (int mins : {5, 10, 15, 30, 60}) {
+        QAction *a = lead->addAction(QString("%1 minutes").arg(mins));
+        a->setCheckable(true);
+        a->setData(mins);
+        lead_group->addAction(a);
+    }
+    QAction *a_sound = rmenu->addAction("Play a sound");
+    a_sound->setCheckable(true);
+    QObject::connect(rmenu, &QMenu::aboutToShow, rmenu, [a_on, a_sound, lead_group]() {
+        a_on->setChecked(NetsTab::remind_on());
+        a_sound->setChecked(NetsTab::remind_sound());
+        for (QAction *a : lead_group->actions()) a->setChecked(a->data().toInt() == NetsTab::remind_minutes());
+    });
+    auto set_cfg = [](const QString &k, const QJsonValue &v) {
+        QJsonObject cfg = load_config();
+        cfg[k] = v;
+        save_config(cfg);
+    };
+    QObject::connect(a_on, &QAction::toggled, rmenu, [set_cfg](bool on) { set_cfg("nets_remind", on); });
+    QObject::connect(a_sound, &QAction::toggled, rmenu, [set_cfg](bool on) { set_cfg("nets_remind_sound", on); });
+    QObject::connect(lead_group, &QActionGroup::triggered, rmenu, [set_cfg, t](QAction *a) {
+        set_cfg("nets_remind_min", a->data().toInt());
+        t->reminded.clear();
+    });
+    b_rem->setMenu(rmenu);
     QObject::connect(t->table, &QTableWidget::itemSelectionChanged, page, [t]() { t->selected(); });
     for (QLineEdit *e : {t->name, t->abbrev, t->freq, t->time, t->contacted, t->source})
         QObject::connect(e, &QLineEdit::textEdited, page, [t]() { t->changed(); });
@@ -1049,11 +1513,19 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
         t->fill(Rec());
     };
     t->timer.setInterval(60 * 1000);
-    QObject::connect(&t->timer, &QTimer::timeout, page, [t]() { t->recolor(); });
+    QObject::connect(&t->timer, &QTimer::timeout, page, [t]() {
+        if (t->f_when->currentIndex() > 0) t->show_rows();
+        else t->recolor();
+        t->check_reminders();
+    });
     t->timer.start();
     app->nets_retime = [t]() {
         t->show_rows();
         t->update_your_time();
     };
+    t->net_names = new QStringListModel(page);
+    t->hook_station_log("rcvd_net");
+    t->hook_station_log("sent_net");
     app->nets_refresh();
+    QTimer::singleShot(5000, page, [t]() { t->check_reminders(); });
 }

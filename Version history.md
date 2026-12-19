@@ -32,3 +32,4 @@ This C++ edition started from the Python program, OpenRadioGram 1.51, so it begi
 | 1.66.0 | 2026-12-19 | Feature | Nets tab: Status (Confirmed / Not heard; set from the note's C and NH marks); pick several nets; Export selected, shown or all nets to CSV or PDF |
 | 1.67.0 | 2026-12-19 | Feature | Nets tab: nets on now (up to 30 minutes after the start) in green, nets starting within the hour in blue, checked every minute |
 | 1.68.0 | 2026-12-19 | Feature | Nets tab: regions listed as 1RN to 12RN with their area (e.g. 8RN / EAN), sorted by number; net list updated to the RRI list of Nov 6, 2026; Region 11 (Eastern Canada) and other Canadian nets added |
+| 1.69.0 | 2026-12-19 | Feature | Nets tab: starred nets with a reminder (and sound) before they start; check-in log for each net; On now / Next 2 hours and Starred only filters; web page box with Open; Show on map; RadioGram Station log Net boxes pick from the net list |

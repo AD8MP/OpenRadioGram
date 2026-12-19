@@ -74,12 +74,42 @@ Database::Database(const QString &p) : path(p) {
         for (const auto &c : NET_FIELDS)
             if (!have.contains(c)) exec("ALTER TABLE nts_nets ADD COLUMN " + c + " TEXT DEFAULT ''");
     }
+    exec("CREATE TABLE IF NOT EXISTS net_log (id INTEGER PRIMARY KEY AUTOINCREMENT, net_id INTEGER, "
+         "log_date TEXT DEFAULT '', log_time TEXT DEFAULT '', sent TEXT DEFAULT '', rcvd TEXT DEFAULT '', "
+         "notes TEXT DEFAULT '', created TEXT)");
     exec("CREATE TABLE IF NOT EXISTS app_meta (key TEXT PRIMARY KEY, value TEXT DEFAULT '')");
     commit();
 }
 
 const QStringList Database::NET_FIELDS = {"region", "state", "name", "abbrev", "freq", "mode", "times", "zone",
-                                          "days", "status", "contacted", "remarks", "source", "seed"};
+                                          "days", "status", "contacted", "remarks", "source", "seed",
+                                          "favorite", "link"};
+
+QList<Rec> Database::net_log_list(std::optional<qint64> net_id) {
+    if (net_id) return query("SELECT * FROM net_log WHERE net_id=? ORDER BY log_date DESC, log_time DESC, id DESC", {*net_id});
+    return query("SELECT * FROM net_log ORDER BY log_date DESC, log_time DESC, id DESC");
+}
+
+qint64 Database::net_log_store(const Rec &rec, std::optional<qint64> id) {
+    QVariantList args = {rec.value("net_id").toLongLong(), rec.value("log_date"), rec.value("log_time"),
+                         rec.value("sent"), rec.value("rcvd"), rec.value("notes")};
+    if (id) {
+        args << *id;
+        exec("UPDATE net_log SET net_id=?, log_date=?, log_time=?, sent=?, rcvd=?, notes=? WHERE id=?", args);
+        commit();
+        return *id;
+    }
+    args << now();
+    exec("INSERT INTO net_log (net_id, log_date, log_time, sent, rcvd, notes, created) VALUES (?, ?, ?, ?, ?, ?, ?)", args);
+    qint64 rid = last_rowid();
+    commit();
+    return rid;
+}
+
+void Database::net_log_delete(qint64 id) {
+    exec("DELETE FROM net_log WHERE id=?", {id});
+    commit();
+}
 
 QList<Rec> Database::net_list() { return query("SELECT * FROM nts_nets ORDER BY id"); }
 
@@ -110,6 +140,7 @@ qint64 Database::net_store(const Rec &rec, std::optional<qint64> id) {
 
 void Database::net_delete(qint64 id) {
     exec("DELETE FROM nts_nets WHERE id=?", {id});
+    exec("DELETE FROM net_log WHERE net_id=?", {id});
     commit();
 }
 

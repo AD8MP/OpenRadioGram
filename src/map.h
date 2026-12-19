@@ -35,3 +35,7 @@ extern const float HAWAII_INSET[4];
 
 // Builds the Map tab's contents (map plus legend) inside `page`.
 void build_map_tab(QWidget *page);
+// Highlights NTS region `region` (1-12, 0 none) on the Map tab and outlines `state` when given.
+void map_show_region(int region, const QString &state = QString());
+// The NTS region (1-12) of a state or province code, 0 when none.
+int map_region_of(const QString &state);

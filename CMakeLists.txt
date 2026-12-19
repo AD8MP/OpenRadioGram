@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.19)
-project(OpenRadioGram VERSION 1.68.0 LANGUAGES C CXX)
+project(OpenRadioGram VERSION 1.69.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)

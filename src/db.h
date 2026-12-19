@@ -72,7 +72,12 @@ public:
     static const QStringList NET_FIELDS;
     QList<Rec> net_list();
     qint64 net_store(const Rec &rec, std::optional<qint64> id = std::nullopt);
-    void net_delete(qint64 id);
+    void net_delete(qint64 id);   // and its check-in log
+    // Check-in log (table net_log): net_id, log_date (yyyy-MM-dd), log_time (HHMM UTC), sent, rcvd
+    // (message counts), notes. Newest first; all nets when net_id is not given.
+    QList<Rec> net_log_list(std::optional<qint64> net_id = std::nullopt);
+    qint64 net_log_store(const Rec &rec, std::optional<qint64> id = std::nullopt);
+    void net_log_delete(qint64 id);
     QString meta(const QString &key);
     void set_meta(const QString &key, const QString &value);
 

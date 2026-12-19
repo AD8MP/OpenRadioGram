@@ -1,5 +1,5 @@
 {
-"APP_TITLE": "OpenRadioGram Ver 1.66.0",
+"APP_TITLE": "OpenRadioGram Ver 1.67.0",
 "DB_FILE_NAME": "arrl_radiograms.db",
 "BASE_PRECEDENCES": [
 "R",
@@ -3851,7 +3851,7 @@ true
 [
 [
 "The list of traffic nets",
-"The **Nets** tab keeps a running list of traffic nets across the US: the NTS Eastern, Central and Western Area nets, the region nets (1RN to 9RN, TEN, TWN) and the state (section) nets, plus local VHF nets and other traffic nets. The list is kept in the data file, so a backup keeps it too.\n\n- Click a column title to sort; **Your time** (the default) puts the nets in the order they meet for you.\n- **Find** searches the name, acronym, state, frequency and notes. The boxes beside it show one region, one mode, or the nets that meet on a given day (**Today** uses your computer's date).\n- Click a net to see it in the box below the list, change it, and click **Save**. Ctrl+click or Shift+click picks several nets (for Export). **New net** starts an empty one; **Delete** takes the selected net out of the list.\n- Hover over a net's Notes to see all of its notes and where it came from.\n\n**Export** writes the nets to a CSV file (for a spreadsheet) or a PDF (to print). Choose **Selected nets**, **Nets shown in the list** (after Find and the filters, in the list's order) or **All nets**. The PDF lists them by Your time."
+"The **Nets** tab keeps a running list of traffic nets across the US: the NTS Eastern, Central and Western Area nets, the region nets (1RN to 9RN, TEN, TWN) and the state (section) nets, plus local VHF nets and other traffic nets. The list is kept in the data file, so a backup keeps it too.\n\n- Click a column title to sort; **Your time** (the default) puts the nets in the order they meet for you.\n- **Find** searches the name, acronym, state, frequency and notes. The boxes beside it show one region, one mode, or the nets that meet on a given day (**Today** uses your computer's date).\n- Click a net to see it in the box below the list, change it, and click **Save**. Ctrl+click or Shift+click picks several nets (for Export). **New net** starts an empty one; **Delete** takes the selected net out of the list.\n- **Green** rows are on now: the net started up to 30 minutes ago. **Blue** rows start within the next hour. The counts are beside the filters. The colours go by each net's days and time zone and are checked every minute; a net with no time or days is not coloured (a net with no days ticked counts as every day). Hover over a coloured row to see how many minutes.\n- Hover over a net's Notes to see all of its notes and where it came from.\n\n**Export** writes the nets to a CSV file (for a spreadsheet) or a PDF (to print). Choose **Selected nets**, **Nets shown in the list** (after Find and the filters, in the list's order) or **All nets**. The PDF lists them by Your time."
 ],
 [
 "The boxes",

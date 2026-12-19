@@ -33,6 +33,7 @@
 #include <QSplitter>
 #include <QTableWidget>
 #include <QTimeZone>
+#include <QTimer>
 #include <QVBoxLayout>
 #include <memory>
 
@@ -189,7 +190,8 @@ struct NetsTab {
     QTableWidget *table = nullptr;
     QLineEdit *find = nullptr;
     QComboBox *f_region = nullptr, *f_mode = nullptr, *f_day = nullptr;
-    QLabel *count = nullptr;
+    QLabel *count = nullptr, *legend = nullptr;
+    QTimer timer;
     // the form
     QComboBox *region = nullptr, *state = nullptr, *mode = nullptr, *zone = nullptr, *status = nullptr;
     QLineEdit *name = nullptr, *abbrev = nullptr, *freq = nullptr, *time = nullptr, *contacted = nullptr,
@@ -396,7 +398,66 @@ struct NetsTab {
         }
         table->setSortingEnabled(true);
         count->setText(QString("%1 of %2 nets").arg(shown).arg(rows.size()));
+        recolor();
         if (current) select_id(*current);
+    }
+
+    // Minutes from now to the net's nearest start (negative once it has started), or a large number
+    // when it has no time. Looks at yesterday, today and tomorrow in the net's own zone, so a net
+    // that started before midnight, or starts after it, is found too.
+    int minutes_to_start(const Rec &r) {
+        static const QRegularExpression re("^(\\d{2})(\\d{2})$");
+        auto m = re.match(r.value("times"));
+        QString z = r.value("zone");
+        if (!m.hasMatch() || z.isEmpty()) return 100000;
+        int off = offset_secs(z);
+        QDateTime now = QDateTime::currentDateTimeUtc();
+        QDate local_today = now.addSecs(off).date();
+        int mask = days_mask(r.value("days"));
+        int best = 100000;
+        for (int d = -1; d <= 1; ++d) {
+            QDate day = local_today.addDays(d);
+            if (mask && !(mask & (1 << (day.dayOfWeek() % 7)))) continue;   // Qt: Mon 1 .. Sun 7
+            QDateTime start(day, QTime(m.captured(1).toInt(), m.captured(2).toInt()), QTimeZone::utc());
+            start = start.addSecs(-off);   // the net's local time -> UTC
+            int delta = int(now.secsTo(start) / 60);
+            if (delta > -30 && std::abs(delta) < std::abs(best)) best = delta;
+        }
+        return best;
+    }
+
+    // green: met in the last 30 minutes (on now); blue: starts within the hour
+    void recolor() {
+        static const QColor green("#b9ecb9"), blue("#bcd8ff");
+        QMap<qint64, const Rec *> by_id;
+        for (const Rec &r : rows) by_id[r.value("id").toLongLong()] = &r;
+        int on = 0, soon = 0;
+        for (int i = 0; i < table->rowCount(); ++i) {
+            QTableWidgetItem *first = table->item(i, 0);
+            if (!first) continue;
+            const Rec *r = by_id.value(first->data(Qt::UserRole + 1).toLongLong());
+            int mins = r ? minutes_to_start(*r) : 100000;
+            bool active = mins <= 0 && mins > -30, coming = mins > 0 && mins <= 60;
+            on += active;
+            soon += coming;
+            QString tip = active ? QString("On now: started %1 min ago").arg(-mins)
+                        : coming ? QString("Starts in %1 min").arg(mins) : QString();
+            for (int c = 0; c < table->columnCount(); ++c) {
+                QTableWidgetItem *it = table->item(i, c);
+                if (!it) continue;
+                if (active || coming) {
+                    it->setBackground(active ? green : blue);
+                    it->setForeground(QColor(Qt::black));
+                } else {
+                    it->setData(Qt::BackgroundRole, QVariant());
+                    it->setData(Qt::ForegroundRole, QVariant());
+                }
+                if (c != 12) it->setToolTip(tip);
+            }
+        }
+        legend->setText(QString("<span style='background:#b9ecb9;color:black'>&nbsp;On now: %1&nbsp;</span> "
+                                "<span style='background:#bcd8ff;color:black'>&nbsp;Within the hour: %2&nbsp;</span>")
+                            .arg(on).arg(soon));
     }
 
     void select_id(qint64 id) {
@@ -706,6 +767,10 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     bar->addWidget(t->f_day);
     t->count = new QLabel;
     bar->addWidget(t->count);
+    t->legend = new QLabel;
+    t->legend->setToolTip("Green: the net started up to 30 minutes ago. Blue: it starts within the next hour. "
+                          "Checked every minute, using the net's days and time zone.");
+    bar->addWidget(t->legend);
     col->addLayout(bar);
 
     auto *split = new QSplitter(Qt::Vertical);
@@ -896,6 +961,9 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
         t->reload();
         t->fill(Rec());
     };
+    t->timer.setInterval(60 * 1000);
+    QObject::connect(&t->timer, &QTimer::timeout, page, [t]() { t->recolor(); });
+    t->timer.start();
     app->nets_retime = [t]() {
         t->show_rows();
         t->update_your_time();

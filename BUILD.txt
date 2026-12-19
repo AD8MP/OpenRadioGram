@@ -27,9 +27,9 @@ Static Windows build from Linux (Ubuntu 24.04), as used for the releases:
     -DQT_HOST_PATH=/usr/lib/qt6 -DQT_HOST_PATH_CMAKE_DIR=/usr/lib/x86_64-linux-gnu/cmake -DCMAKE_BUILD_TYPE=Release
   cmake --build build-win && x86_64-w64-mingw32-strip build-win/OpenRadioGram.exe
 
-Releases: the ready-built program is not kept in the source. Each version is published as a
-GitHub release (tag v<version>) with OpenRadioGram-Windows.zip holding OpenRadioGram.exe,
-README.txt and LICENSE.txt. Version numbers follow the rules in "Version history.md".
+Releases: each version replaces download/OpenRadioGram-Windows.zip (OpenRadioGram.exe,
+README.txt and LICENSE.txt; the exe itself is not kept in the source) and is tagged v<version>.
+Version numbers follow the rules in "Version history.md".
 
 Splash picture: resources/ORGLarge.png is built in (python3 tools/embed.py
 resources/ORGLarge.png src/splash_data.cpp SPLASH_PNG). Icon: resources/AD8MPSmall.ico.

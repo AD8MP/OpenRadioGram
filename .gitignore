@@ -6,4 +6,3 @@ build*/**/*.exe
 PDFs/
 bin/
 *.exe
-*.zip

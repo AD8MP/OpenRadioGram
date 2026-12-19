@@ -6,7 +6,7 @@ OpenRadioGram writes, stores and sends ARRL radiograms, ICS 213 General Messages
 
 You need 64-bit Windows 10 or 11. There is nothing to install.
 
-1. Open the [latest release](https://github.com/AD8MP/OpenRadioGram/releases/latest) and download **OpenRadioGram-Windows.zip**.
+1. Download **[OpenRadioGram-Windows.zip](https://github.com/AD8MP/OpenRadioGram/raw/main/download/OpenRadioGram-Windows.zip)** (about 13 MB). It holds only what you need to run the program: `OpenRadioGram.exe`, a short `README.txt` and the license.
 2. Unzip it into a folder of your own, such as `Documents\OpenRadioGram`. Don't use `Program Files`: the program keeps its data file (`arrl_radiograms.db`) beside itself.
 3. Run `OpenRadioGram.exe`. It is one file, with no DLLs.
 4. Enter your call sign and address under **Options > My Station...**. New radiograms then start with your station's next message number.
@@ -54,6 +54,7 @@ See [`BUILD.txt`](BUILD.txt) for details, including the one-file static Windows 
 | `resources` | Icon, splash picture and Windows version details |
 | `third_party/sqlite` | SQLite, built into the program |
 | `tools` | Scripts that make the built-in splash picture and map data |
+| `download` | The ready-built Windows program, zipped (not needed to change the program) |
 | `tests` | Checks of the C++ rules and formats against the Python program |
 | [`Version history.md`](Version%20history.md) | What changed in each version |
 

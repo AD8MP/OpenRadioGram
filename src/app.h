@@ -28,6 +28,8 @@ public:
     void db_remove(qint64 key) override { db->remove(key); }
     Rec empty_record() override;
     Rec blank_record() override;
+    Rec new_record() override;
+    QString next_number();   // next message number for my station this year, or ""
     void update_derived() override;
     void fill_form(const Rec &rec) override;
     bool save() override;

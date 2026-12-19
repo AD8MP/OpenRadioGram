@@ -83,6 +83,7 @@ public:
     virtual QString describe(const Rec &rec) { return "#" + rec.value("number") + " to " + rec.value("to_name"); }
     virtual Rec blank_record() = 0;
     virtual Rec empty_record() { return blank_record(); }
+    virtual Rec new_record() { return blank_record(); }   // File > New
     virtual void update_derived() {}
     virtual void fill_form(const Rec &rec) = 0;
     virtual bool save() = 0;

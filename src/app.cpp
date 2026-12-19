@@ -1555,6 +1555,32 @@ Rec RadiogramApp::blank_record() {
     return r;
 }
 
+Rec RadiogramApp::new_record() {
+    Rec r = blank_record();
+    r["number"] = next_number();
+    return r;
+}
+
+// The next message number for my station: one more than the highest number on the radiograms
+// saved with my station as the station of origin and filed this year. Numbers start again at 1
+// each year (ARRL MPG 1.1.1). Empty when no station is saved under Options > My Station.
+QString RadiogramApp::next_number() {
+    QString mine = my_station().value("rx_station").trimmed().toUpper();
+    if (mine.isEmpty() || !db) return QString();
+    static const QRegularExpression num_re("^(?:SVC ?)?(\\d+)$", QRegularExpression::CaseInsensitiveOption);
+    const QString this_year = QString::number(QDate::currentDate().year());
+    int top = 0;
+    for (const auto &r : db->list()) {
+        if (r.value("station_origin").trimmed().toUpper() != mine) continue;
+        QString year = r.value("date_filed_year");
+        if (year.isEmpty()) year = guess_year(r.value("date_filed").trimmed(), r.value("created"));
+        if (year != this_year) continue;
+        auto m = num_re.match(r.value("number").trimmed());
+        if (m.hasMatch()) top = std::max(top, m.captured(1).toInt());
+    }
+    return QString::number(top + 1);
+}
+
 Rec RadiogramApp::my_station() {
     QJsonValue saved = load_config().value("my_station");
     if (!saved.isObject()) return Rec();
@@ -1600,6 +1626,8 @@ void RadiogramApp::focus_start() { focus("number"); }
 void RadiogramApp::duplicate() {
     Rec rec = collect();
     for (const char *k : {"number", "rcvd_from", "rcvd_dt", "sent_to", "sent_dt", "locked", "book_id"}) rec[k] = "";
+    if (rec["station_origin"].trimmed().toUpper() == my_station().value("rx_station").trimmed().toUpper())
+        rec["number"] = next_number();
     duplicate_rec(rec);
 }
 

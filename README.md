@@ -2,34 +2,65 @@
 
 OpenRadioGram writes, stores and sends ARRL radiograms, ICS 213 General Messages and notes, and turns each into a PDF, plain text, WinLink text or a voice script.
 
-This is the C++17 / Qt 6 edition. Messages are kept in one SQLite data file (`arrl_radiograms.db`).
+## Download and run
 
-## Features
+You need 64-bit Windows 10 or 11. There is nothing to install.
 
-- RadioGram, Service Message, ICS 213, ICS 213 Radiogram and Notes tabs
+1. Open the [latest release](https://github.com/AD8MP/OpenRadioGram/releases/latest) and download **OpenRadioGram-Windows.zip**.
+2. Unzip it into a folder of your own, such as `Documents\OpenRadioGram`. Don't use `Program Files`: the program keeps its data file (`arrl_radiograms.db`) beside itself.
+3. Run `OpenRadioGram.exe`. It is one file, with no DLLs.
+4. Enter your call sign and address under **Options > My Station...**. New radiograms then start with your station's next message number.
+
+The program is not signed, so Windows may show "Windows protected your PC" the first time. Choose **More info > Run anyway** if you trust the download.
+
+Choose **Help > User Guide** in the program for the full guide.
+
+### Updating
+
+Close OpenRadioGram and replace `OpenRadioGram.exe` with the new one. Your messages are in `arrl_radiograms.db` and are not touched.
+
+## What it does
+
+- RadioGram, Service Message, ICS 213, ICS 213 Radiogram, Notes and Map tabs
+- Message numbers filled in for you: the next number for your station this year
 - PDF, text, WinLink text and a voice script for each message
 - Books, the station log, ORIG / DLVD records and the NTS 2.0 delivery standard
 - ICS 309 Communications Log
 - Import and Export of RadioGrams, ICS 213 messages and Notes, with date ranges
-- A built-in User Guide (Help > User Guide)
+- Map of the ARRL NTS regions, US counties and Maidenhead grid squares
+- Themes and fonts for each tab
 
-## Building
+## Change the program
 
-You need Qt 6.4 or later and CMake 3.19 or later.
+The source is C++17 with Qt 6 Widgets. Get it with **Code > Download ZIP** above, or:
+
+```
+git clone https://github.com/AD8MP/OpenRadioGram.git
+```
+
+You need Qt 6.4 or later and CMake 3.19 or later:
 
 ```
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
-See `BUILD.txt` for details, including the static Windows build.
+See [`BUILD.txt`](BUILD.txt) for details, including the one-file static Windows build.
 
-## Windows program
-
-`bin/OpenRadioGram.exe` is the ready-built Windows program: one file, nothing to install. Put it in a folder and run it.
+| Folder or file | What it holds |
+|---|---|
+| `src` | The program's source code |
+| `consts.json` | Constant tables and the User Guide text; built in as `src/consts_data.cpp` |
+| `resources` | Icon, splash picture and Windows version details |
+| `third_party/sqlite` | SQLite, built into the program |
+| `tools` | Scripts that make the built-in splash picture and map data |
+| `tests` | Checks of the C++ rules and formats against the Python program |
+| [`Version history.md`](Version%20history.md) | What changed in each version |
 
 ## License
 
-GNU General Public License v3.0. See `LICENSE`.
+GNU General Public License v3.0. See [LICENSE](LICENSE). Copyright (C) 2026 AD8MP.
+
+Map data: Natural Earth (public domain). The database is [SQLite](https://sqlite.org) (public domain).
 
 Created by David M Peterson (AD8MP) with assistance from Claude.

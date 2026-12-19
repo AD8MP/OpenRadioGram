@@ -1,4 +1,4 @@
-OpenRadioGram 1.51 - C++ / Qt 6 edition
+OpenRadioGram 1.64.0 - C++ / Qt 6 edition
 =======================================
 A port of openradiogram.py (Python / Tkinter) to C++17 with Qt 6 Widgets. Same features,
 same data file (arrl_radiograms.db, SQLite) and same settings file
@@ -10,6 +10,26 @@ Build (any platform with Qt 6.4+ and CMake 3.19+):
 
 The Windows OpenRadioGram.exe was cross-built with MinGW-w64 against a static Qt 6.4.2, so it
 is one file with no DLLs to install.
+
+Static Windows build from Linux (Ubuntu 24.04), as used for the releases:
+  sudo apt install mingw-w64 qt6-base-dev qt6-base-dev-tools ninja-build cmake
+  git clone --depth 1 --branch v6.4.2 https://github.com/qt/qtbase
+  toolchain file mingw.cmake: CMAKE_SYSTEM_NAME Windows, compilers x86_64-w64-mingw32-gcc-posix /
+    g++-posix, CMAKE_RC_COMPILER x86_64-w64-mingw32-windres, CMAKE_FIND_ROOT_PATH /usr/x86_64-w64-mingw32
+  cmake qtbase -B qtbuild -G Ninja -DCMAKE_TOOLCHAIN_FILE=mingw.cmake -DQT_HOST_PATH=/usr/lib/qt6
+    -DQT_HOST_PATH_CMAKE_DIR=/usr/lib/x86_64-linux-gnu/cmake -DCMAKE_INSTALL_PREFIX=$HOME/qt-mingw-static
+    -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release -DQT_BUILD_EXAMPLES=OFF -DQT_BUILD_TESTS=OFF
+    -DFEATURE_sql=OFF -DFEATURE_network=OFF -DFEATURE_testlib=OFF -DFEATURE_dbus=OFF
+    -DFEATURE_printsupport=OFF -DFEATURE_concurrent=OFF -DFEATURE_xml=OFF -DFEATURE_system_zlib=OFF
+    (leave OpenGL on: the Windows platform plugin of Qt 6.4.2 does not build without it)
+  ninja -C qtbuild && ninja -C qtbuild install
+  cmake -S . -B build-win -G Ninja -DCMAKE_TOOLCHAIN_FILE=mingw.cmake -DCMAKE_PREFIX_PATH=$HOME/qt-mingw-static
+    -DQT_HOST_PATH=/usr/lib/qt6 -DQT_HOST_PATH_CMAKE_DIR=/usr/lib/x86_64-linux-gnu/cmake -DCMAKE_BUILD_TYPE=Release
+  cmake --build build-win && x86_64-w64-mingw32-strip build-win/OpenRadioGram.exe
+
+Releases: the ready-built program is not kept in the source. Each version is published as a
+GitHub release (tag v<version>) with OpenRadioGram-Windows.zip holding OpenRadioGram.exe,
+README.txt and LICENSE.txt. Version numbers follow the rules in "Version history.md".
 
 Splash picture: resources/ORGLarge.png is built in (python3 tools/embed.py
 resources/ORGLarge.png src/splash_data.cpp SPLASH_PNG). Icon: resources/AD8MPSmall.ico.

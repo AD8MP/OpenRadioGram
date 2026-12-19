@@ -338,7 +338,7 @@ void FormPanel::start_fresh(const Rec &rec, const QString &message, bool make_di
 
 void FormPanel::new_radiogram(bool force) {
     if (!force && !confirm_discard("Do you want to save the current " + kind + " before starting a new one?")) return;
-    start_fresh(blank_record(), "New " + kind + " (not yet saved)");
+    start_fresh(new_record(), "New " + kind + " (not yet saved)");
     focus_start();
 }
 
@@ -1522,7 +1522,7 @@ void ServicePanel::start() {
     Rec my = app->my_station();
     auto [now_date, now_time] = app->now_parts();
     Rec nw = app->blank_record();
-    nw["number"] = svc.getBool() ? "SVC " : "";
+    nw["number"] = (svc.getBool() ? "SVC " : "") + app->next_number();
     nw["precedence"] = r["precedence"];
     nw["station_origin"] = my.value("rx_station");
     nw["place_origin"] = place_from_city(my.value("rx_city"));
@@ -1537,7 +1537,7 @@ void ServicePanel::start() {
     nw["signature"] = sig.join(" ");
     app->show_tab("arrl");
     app->start_fresh(nw, "Service message for radiogram " + r["number"] +
-                             " (not yet saved): add your message number, then Save",
+                             " (not yet saved): check the message number, then Save",
                      true);
     app->focus("number");
 }

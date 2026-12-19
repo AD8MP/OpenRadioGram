@@ -28,7 +28,7 @@ Static Windows build from Linux (Ubuntu 24.04), as used for the releases:
   cmake --build build-win && x86_64-w64-mingw32-strip build-win/OpenRadioGram.exe
 
 Releases: each version replaces download/OpenRadioGram-Windows.zip (OpenRadioGram.exe,
-README.txt and LICENSE.txt; the exe itself is not kept in the source) and is tagged v<version>.
+README.txt and LICENSE.txt; the exe itself is not kept in the source). The commit message starts with the version.
 Version numbers follow the rules in "Version history.md".
 
 Splash picture: resources/ORGLarge.png is built in (python3 tools/embed.py

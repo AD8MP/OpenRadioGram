@@ -16,6 +16,16 @@
 #include <QSpinBox>
 #include <QStringListModel>
 #include <QUrl>
+#include <QJsonDocument>
+#include <QProcess>
+#include <QStandardPaths>
+#include <QTextBrowser>
+#ifdef Q_OS_WIN
+#define NOMINMAX
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <urlmon.h>
+#endif
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDate>
@@ -1180,6 +1190,194 @@ struct NetsTab {
             mb::showwarning("Web page", "Could not open " + u, app);
     }
 
+    // ---- Check sources: the newest net list, published with the program on GitHub
+    static constexpr const char *SOURCES_URL =
+        "https://raw.githubusercontent.com/AD8MP/OpenRadioGram/main/download/nets.json";
+
+    // Downloads `url` to `path`; returns an error text, empty when it worked.
+    static QString download(const QString &url, const QString &path) {
+        QFile::remove(path);
+#ifdef Q_OS_WIN
+        HRESULT hr = URLDownloadToFileW(nullptr, reinterpret_cast<LPCWSTR>(url.utf16()),
+                                        reinterpret_cast<LPCWSTR>(QDir::toNativeSeparators(path).utf16()), 0, nullptr);
+        if (FAILED(hr)) return QString("the download failed (error 0x%1)").arg(quint32(hr), 8, 16, QChar('0'));
+#else
+        QProcess p;
+        p.start("curl", {"-sSfL", "--max-time", "60", "-o", path, url});
+        if (!p.waitForFinished(70000) || p.exitCode() != 0)
+            return "the download failed: " + QString::fromLocal8Bit(p.readAllStandardError()).trimmed();
+#endif
+        return QFileInfo(path).size() > 0 ? QString() : QString("nothing was downloaded");
+    }
+
+    struct SourceChange {
+        enum Kind { Update, Differs, Add, Gone } kind;
+        qint64 id = 0;
+        Rec rec;          // Update: the row with the new values; Add: the new net
+        QString line;     // what the notes get
+        QString what;     // what the list shows
+    };
+
+    void check_sources() {
+        if (!db() || !ok_to_leave()) return;
+        QString tmp = QStandardPaths::writableLocation(QStandardPaths::TempLocation) + "/openradiogram-nets.json";
+        QString url = qEnvironmentVariable("ORG_NETS_URL", SOURCES_URL) + "?t=" + QString::number(QDateTime::currentSecsSinceEpoch());
+        QApplication::setOverrideCursor(Qt::WaitCursor);
+        app->setStatus("Checking net sources...");
+        QApplication::processEvents();
+        QString err = download(url, tmp);
+        QApplication::restoreOverrideCursor();
+        QJsonObject top;
+        if (err.isEmpty()) {
+            QFile f(tmp);
+            if (f.open(QIODevice::ReadOnly)) top = QJsonDocument::fromJson(f.readAll()).object();
+            if (top.value("nets").toArray().isEmpty()) err = "the file downloaded was not a net list";
+        }
+        if (!err.isEmpty()) {
+            mb::showwarning("Check sources", "Could not get the net list from GitHub: " + err +
+                                                 ".\n\nCheck the internet connection and try again.", app);
+            app->setStatus("Check sources: " + err);
+            return;
+        }
+        QString list_date = top.value("list_date").toString();
+        QString today = QDate::currentDate().toString("MM/dd/yyyy");
+        // the built-in list: what each net looked like when it was added (to tell your own changes)
+        // and what the last Check sources applied, which then counts as the source's own values
+        QMap<QString, Rec> builtin;
+        for (const QJsonValue &v : consts::get("NETS_SEED").toArray()) {
+            Rec b = seed_rec(v.toObject());
+            builtin[b["seed"]] = b;
+        }
+        for (const QJsonValue &v : QJsonDocument::fromJson(db()->meta("nets_source_list").toUtf8()).array()) {
+            Rec b = seed_rec(v.toObject());
+            builtin[b["seed"]] = b;
+        }
+        QMap<QString, Rec> fresh;
+        QList<Rec> fresh_order;
+        for (const QJsonValue &v : top.value("nets").toArray()) {
+            Rec n = seed_rec(v.toObject());
+            fresh[n["seed"]] = n;
+            fresh_order << n;
+        }
+        QMap<QString, const Rec *> by_seed;
+        for (const Rec &r : rows)
+            if (!r.value("seed").isEmpty()) by_seed[r.value("seed")] = &r;
+        static const QList<QPair<QString, QString>> FIELDS = {
+            {"name", "Name"}, {"abbrev", "Acronym"}, {"freq", "Frequency"}, {"mode", "Mode"}, {"times", "Time"},
+            {"zone", "Zone"}, {"days", "Days"}, {"region", "Region"}, {"state", "State"}};
+        auto norm = [](const QString &k, const QString &v) {
+            if (k == "days") return days_text(days_mask(v)) + (days_mask(v) ? QString() : v);
+            return v.trimmed();
+        };
+        QList<SourceChange> changes;
+        for (const Rec &n : fresh_order) {
+            const Rec *have = by_seed.value(n["seed"]);
+            if (!have) {
+                if (builtin.contains(n["seed"])) continue;   // a net you deleted stays deleted
+                SourceChange c{SourceChange::Add, 0, n, today + " source update: added from " + n["source"] + ".",
+                               "Add " + n["name"] + " " + n["freq"] + " " + n["times"] + " " + n["zone"]};
+                c.rec["remarks"] = (n["remarks"] + "\n" + c.line).trimmed();
+                changes << c;
+                continue;
+            }
+            Rec upd = *have;
+            QStringList took, differ;
+            const Rec base = builtin.value(n["seed"]);
+            for (const auto &[k, label] : FIELDS) {
+                QString mine = norm(k, have->value(k)), src = norm(k, n[k]);
+                if (mine == src || src.isEmpty()) continue;
+                if (k == "freq" && std::abs(first_freq(mine) - first_freq(src)) < 0.0005) continue;
+                bool yours = !base.isEmpty() && mine != norm(k, base.value(k));   // you changed it
+                if (yours) {
+                    // only the things that decide when and where to listen are worth a note
+                    if (k != "freq" && k != "times" && k != "zone" && k != "days") continue;
+                    if (!have->value("remarks").contains(label + " " + n[k]))
+                        differ << QString("%1 %2 (you have %3)").arg(label, n[k], have->value(k).isEmpty() ? "none" : have->value(k));
+                } else {
+                    took << QString("%1 %2 -> %3").arg(label, have->value(k).isEmpty() ? "none" : have->value(k), n[k]);
+                    upd[k] = n[k];
+                }
+            }
+            if (!took.isEmpty()) {
+                SourceChange c{SourceChange::Update, have->value("id").toLongLong(), upd,
+                               today + " source update: " + took.join("; ") + ".", have->value("name") + ": " + took.join("; ")};
+                if (!differ.isEmpty()) c.line += " Source also lists " + differ.join("; ") + ".";
+                changes << c;
+            } else if (!differ.isEmpty()) {
+                changes << SourceChange{SourceChange::Differs, have->value("id").toLongLong(), upd,
+                                        today + " source lists " + differ.join("; ") + "; not changed.",
+                                        have->value("name") + ": source lists " + differ.join("; ")};
+            }
+        }
+        for (const Rec &r : rows) {
+            QString sd = r.value("seed");
+            if (sd.isEmpty() || fresh.contains(sd) || !r.value("source").startsWith("RRI ")) continue;
+            if (r.value("remarks").contains("no longer on the source list")) continue;
+            changes << SourceChange{SourceChange::Gone, r.value("id").toLongLong(), r,
+                                    today + " source update: no longer on the source list (" + list_date +
+                                        "); check before relying on it.",
+                                    r.value("name") + " " + r.value("freq") + ": no longer on the list"};
+        }
+        db()->set_meta("nets_sources_checked", today);
+        auto remember = [&]() {
+            db()->set_meta("nets_source_list", QString::fromUtf8(QJsonDocument(top.value("nets").toArray()).toJson(QJsonDocument::Compact)));
+        };
+        if (changes.isEmpty()) {
+            remember();
+            mb::showinfo("Check sources", "Your net list is up to date with the sources (" + list_date + ").", app);
+            app->setStatus("Check sources: no changes");
+            return;
+        }
+        // show what would change, then apply
+        QDialog dlg(app);
+        dlg.setWindowTitle("Check sources");
+        dlg.resize(820, 520);
+        auto *col = new QVBoxLayout(&dlg);
+        int na = 0, nu = 0, nd = 0, ng = 0;
+        QString html = "<p>Net list on GitHub: <b>" + list_date.toHtmlEscaped() + "</b>.</p>";
+        auto section = [&](SourceChange::Kind k, const QString &title) {
+            QString part;
+            for (const auto &c : changes)
+                if (c.kind == k) part += "<li>" + c.what.toHtmlEscaped() + "</li>";
+            if (!part.isEmpty()) html += "<p><b>" + title + "</b></p><ul>" + part + "</ul>";
+        };
+        for (const auto &c : changes)
+            (c.kind == SourceChange::Add ? na : c.kind == SourceChange::Update ? nu : c.kind == SourceChange::Differs ? nd : ng)++;
+        section(SourceChange::Update, QString("Updated (%1): boxes you never changed take the new values").arg(nu));
+        section(SourceChange::Add, QString("New nets (%1)").arg(na));
+        section(SourceChange::Differs, QString("Different from what you typed (%1): only noted, not changed").arg(nd));
+        section(SourceChange::Gone, QString("No longer on the source list (%1): only noted, not deleted").arg(ng));
+        auto *view = new QTextBrowser;
+        view->setHtml(html);
+        col->addWidget(view, 1);
+        col->addWidget(new QLabel("Each net changed or noted gets a dated line added to the end of its notes."));
+        auto *bb = new QDialogButtonBox;
+        bb->addButton("Apply changes", QDialogButtonBox::AcceptRole);
+        bb->addButton(QDialogButtonBox::Cancel);
+        col->addWidget(bb);
+        QObject::connect(bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+        QObject::connect(bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+        if (dlg.exec() != QDialog::Accepted) {
+            app->setStatus("Check sources: nothing changed");
+            return;
+        }
+        for (const auto &c : changes) {
+            if (c.kind == SourceChange::Add) {
+                db()->net_store(c.rec);
+                continue;
+            }
+            Rec r = c.rec;
+            r["remarks"] = (r.value("remarks") + "\n" + c.line).trimmed();
+            db()->net_store(r, c.id);
+        }
+        remember();
+        rows = db()->net_list();
+        update_net_names();
+        show_rows();
+        if (current) fill(collect_saved());
+        app->setStatus(QString("Check sources: %1 updated, %2 added, %3 noted").arg(nu).arg(na).arg(nd + ng));
+    }
+
     void selected() {
         int row = table->currentRow();
         if (row < 0 || !table->item(row, 0) || !table->item(row, 0)->isSelected()) return;
@@ -1402,6 +1600,10 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     b_map->setToolTip("Show the net's region (and state or province) on the Map tab");
     btns->addWidget(b_map);
     btns->addStretch(1);
+    auto *b_src = new QPushButton("Check sources");
+    b_src->setToolTip("Get the newest net list (kept on GitHub with the program, from the RRI and other net lists), "
+                      "see what changed, and update your nets. Each change adds a dated line to the net's notes.");
+    btns->addWidget(b_src);
     auto *b_exp = new QPushButton("Export...");
     b_exp->setToolTip("Write the selected nets, the nets shown in the list, or all nets to a CSV file or a PDF");
     btns->addWidget(b_exp);
@@ -1426,6 +1628,7 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     QObject::connect(t->b_log, &QPushButton::clicked, page, [t]() { t->log_check_in(); });
     QObject::connect(t->b_history, &QPushButton::clicked, page, [t]() { t->show_history(); });
     QObject::connect(b_map, &QPushButton::clicked, page, [t]() { t->show_on_map(); });
+    QObject::connect(b_src, &QPushButton::clicked, page, [t]() { t->check_sources(); });
     auto *rmenu = new QMenu(b_rem);
     QAction *a_on = rmenu->addAction("Remind me before starred nets");
     a_on->setCheckable(true);

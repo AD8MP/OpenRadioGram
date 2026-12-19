@@ -66,3 +66,7 @@ GNU General Public License v3.0. See [LICENSE](LICENSE). Copyright (C) 2026 AD8M
 Map data: Natural Earth (public domain). The database is [SQLite](https://sqlite.org) (public domain).
 
 Created by David M Peterson (AD8MP) with assistance from Claude.
+
+## Net list
+
+`download/nets.json` is the traffic-net list the Nets tab's **Check sources** button reads. Rebuild it with `tools/parse_rri.py`, `tools/merge.py` (plus `tools/extra_nets.json`) and `tools/make_nets_json.py`.

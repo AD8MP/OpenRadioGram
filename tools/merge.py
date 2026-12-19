@@ -1,5 +1,14 @@
 import json, sys
 rri = json.load(open(sys.argv[1])); out = sys.argv[2]
+# optional: argv[3] = an older seed file, so note-only nets keep their seed numbers;
+#           argv[4] = extra nets (JSON list) from other sources
+old = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else []
+extras = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else []
+# region names: NTS region number first, then its area
+RENAME = {'EAN/1RN':'1RN / EAN','EAN/2RN':'2RN / EAN','EAN/3RN':'3RN / EAN','EAN/4RN':'4RN / EAN',
+          'CAN/5RN':'5RN / CAN','WAN/6RN':'6RN / WAN','WAN/7RN':'7RN / WAN','EAN/8RN':'8RN / EAN',
+          'CAN/9RN':'9RN / CAN','CAN/TEN':'10RN / CAN','EAN/ECN':'11RN / EAN','ECN':'11RN / EAN',
+          'WAN/TWN':'12RN / WAN'}
 OFF = {'UTC':0,'Eastern':-5,'Central':-6,'Mountain':-7,'Pacific':-8}
 SRC = 'Your note "Traffic Nets Found"'
 def utc(t, z):
@@ -39,7 +48,7 @@ for reg, st, name, ab, fq, md, t, d, nt in note:
         fr = f3(r['freq']); fn = f3(fq)
         if fr and fn and abs(fr - fn) < 0.0015 and utc(r['time'], r['zone']) == u: hit = r; break
     if hit is None and 'Session 3' in nt:
-        hit = next(r for r in rri if r['state']=='OH' and r['time']=='1845' and r['freq']=='3.9725')
+        hit = next((r for r in rri if r['state']=='OH' and r['time']=='1845' and r['freq']=='3.9725'), None)
     if hit:
         if ab and not hit['abbrev']: hit['abbrev'] = ab
         if stt: hit['status'] = stt
@@ -49,6 +58,16 @@ for reg, st, name, ab, fq, md, t, d, nt in note:
     else:
         rri.append(dict(region=reg, state=st, name=name, abbrev=ab, freq=fq, mode=md, time=t, zone='Eastern',
                         days=d, notes=nt, source=SRC, status=stt))
-for i, r in enumerate(rri): r['seed'] = i + 1
+n_rri = len(rri) - sum(1 for r in rri if r['source'] == SRC)
+for i, r in enumerate(rri[:n_rri]): r['seed'] = (1001 if old else 1) + i
+nxt = 3001
+for r in rri[n_rri:]:
+    o = next((x for x in old if x['source'] == SRC and x['name'] == r['name'] and x['time'] == r['time']), None)
+    if o: r['seed'] = o['seed']
+    else: r['seed'] = nxt; nxt += 1
+for i, r in enumerate(extras):
+    r.setdefault('status', ''); r.setdefault('abbrev', ''); r['seed'] = 2001 + i
+    rri.append(r)
+for r in rri: r['region'] = RENAME.get(r['region'], r['region'])
 json.dump(rri, open(out, 'w'), ensure_ascii=False, indent=0)
 print(len(rri), sum(1 for r in rri if r['source']==SRC))

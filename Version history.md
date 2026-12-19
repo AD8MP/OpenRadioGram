@@ -31,3 +31,4 @@ This C++ edition started from the Python program, OpenRadioGram 1.51, so it begi
 | 1.65.0 | 2026-12-19 | Feature | Nets tab: a list of US traffic nets (region, state, name, acronym, frequency, mode, start time in UTC or local zone with your time, days, checked in, notes), about 350 nets to start |
 | 1.66.0 | 2026-12-19 | Feature | Nets tab: Status (Confirmed / Not heard; set from the note's C and NH marks); pick several nets; Export selected, shown or all nets to CSV or PDF |
 | 1.67.0 | 2026-12-19 | Feature | Nets tab: nets on now (up to 30 minutes after the start) in green, nets starting within the hour in blue, checked every minute |
+| 1.68.0 | 2026-12-19 | Feature | Nets tab: regions listed as 1RN to 12RN with their area (e.g. 8RN / EAN), sorted by number; net list updated to the RRI list of Nov 6, 2026; Region 11 (Eastern Canada) and other Canadian nets added |

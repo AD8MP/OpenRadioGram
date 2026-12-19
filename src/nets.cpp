@@ -35,6 +35,7 @@
 #include <QTimeZone>
 #include <QTimer>
 #include <QVBoxLayout>
+#include <algorithm>
 #include <memory>
 
 namespace nets {
@@ -51,17 +52,53 @@ static const QList<QPair<QString, QString>> ZONES = {
     {"Alaska", "Alaska (UTC-9)"},
     {"Hawaii", "Hawaii (UTC-10, no daylight time)"},
 };
-// a region code and what it covers, for the Region box
+// a region and what it covers, for the Region box: NTS region number first, then its area
 static const QList<QPair<QString, QString>> REGIONS = {
-    {"EAN", "Eastern Area Net"},          {"CAN", "Central Area Net"},
-    {"WAN", "Western Area Net"},          {"IATN", "International / interarea traffic network"},
-    {"EAN/1RN", "CT MA ME NH RI VT"},     {"EAN/2RN", "NJ NY"},
-    {"EAN/3RN", "DE DC MD PA"},           {"EAN/4RN", "FL GA NC PR SC VA VI"},
-    {"EAN/8RN", "MI OH WV"},              {"CAN/5RN", "AL AR LA MS OK TN TX"},
-    {"CAN/9RN", "IL IN KY WI"},           {"CAN/TEN", "IA KS MN MO ND NE SD"},
-    {"WAN/6RN", "CA HI NV"},              {"WAN/7RN", "AK ID MT OR WA"},
-    {"WAN/TWN", "AZ CO NM UT WY"},        {"Independent", "Not part of a region"},
+    {"1RN / EAN", "First Region: CT MA ME NH RI VT"},
+    {"2RN / EAN", "Second Region: NJ NY (also takes Eastern Canada traffic since ECN closed)"},
+    {"3RN / EAN", "Third Region: DE DC MD PA"},
+    {"4RN / EAN", "Fourth Region: FL GA NC PR SC VA VI"},
+    {"5RN / CAN", "Fifth Region: AL AR LA MS OK TN TX"},
+    {"6RN / WAN", "Sixth Region: CA HI NV"},
+    {"7RN / WAN", "Seventh Region: AK ID MT OR WA AB BC"},
+    {"8RN / EAN", "Eighth Region: MI OH WV"},
+    {"9RN / CAN", "Ninth Region: IL IN KY WI"},
+    {"10RN / CAN", "Tenth Region (TEN): IA KS MN MO ND NE SD MB SK"},
+    {"11RN / EAN", "Eleventh Region, Eastern Canada (ECN): ON QC NB NS PE NL. ECN no longer meets; "
+                   "its section nets connect through 2RN"},
+    {"12RN / WAN", "Twelfth Region (TWN): AZ CO NM UT WY"},
+    {"EAN", "Eastern Area Net"},
+    {"CAN", "Central Area Net"},
+    {"WAN", "Western Area Net"},
+    {"IATN", "International / interarea traffic network"},
+    {"Independent", "Not part of a region"},
 };
+
+// older region names (1.65 - 1.67) and the NTS short names, to today's "xRN / Area"
+static QString canon_region(const QString &r) {
+    static const QMap<QString, QString> old = {
+        {"EAN/1RN", "1RN / EAN"}, {"EAN/2RN", "2RN / EAN"},  {"EAN/3RN", "3RN / EAN"}, {"EAN/4RN", "4RN / EAN"},
+        {"CAN/5RN", "5RN / CAN"}, {"WAN/6RN", "6RN / WAN"},  {"WAN/7RN", "7RN / WAN"}, {"EAN/8RN", "8RN / EAN"},
+        {"CAN/9RN", "9RN / CAN"}, {"CAN/TEN", "10RN / CAN"}, {"TEN", "10RN / CAN"},   {"EAN/ECN", "11RN / EAN"},
+        {"ECN", "11RN / EAN"},    {"WAN/TWN", "12RN / WAN"}, {"TWN", "12RN / WAN"},
+    };
+    QString t = r.trimmed();
+    if (old.contains(t.toUpper())) return old.value(t.toUpper());
+    static const QRegularExpression rn("^(\\d{1,2})RN$", QRegularExpression::CaseInsensitiveOption);
+    if (auto m = rn.match(t); m.hasMatch())
+        for (const auto &x : REGIONS)
+            if (x.first.startsWith(m.captured(1) + "RN ")) return x.first;
+    return t;
+}
+
+// sort order: regions 1-12 by number, then the area nets, then anything else
+static int region_key(const QString &r) {
+    static const QRegularExpression rn("^(\\d{1,2})RN\\b");
+    if (auto m = rn.match(r); m.hasMatch()) return m.captured(1).toInt();
+    for (int i = 0; i < REGIONS.size(); ++i)
+        if (REGIONS[i].first.compare(r, Qt::CaseInsensitive) == 0) return 100 + i;
+    return r.isEmpty() ? 1000 : 500;
+}
 
 int days_mask(const QString &text) {
     QString t = text.trimmed().toUpper();
@@ -249,52 +286,44 @@ struct NetsTab {
         }
     }
 
-    void seed() {
-        static const int SEED_VERSION = 2;
-        int done = db()->meta("nets_seed").toInt();
-        if (done >= SEED_VERSION) return;
-        if (done >= 1) {
-            // version 2: the Status of the nets David's note marked C (Confirmed) or NH (Not heard)
-            QMap<QString, QString> status;
-            for (const QJsonValue &v : consts::get("NETS_SEED").toArray())
-                if (!v.toObject().value("status").toString().isEmpty())
-                    status[QString::number(v.toObject().value("seed").toInt())] = v.toObject().value("status").toString();
-            for (Rec r : db()->net_list())
-                if (status.contains(r.value("seed")) && r.value("status").isEmpty()) {
-                    r["status"] = status[r.value("seed")];
-                    db()->net_store(r, r.value("id").toLongLong());
-                }
-            db()->set_meta("nets_seed", QString::number(SEED_VERSION));
-            return;
-        }
+    // Rec from one NETS_SEED entry
+    static Rec seed_rec(const QJsonObject &o) {
+        Rec s;
+        s["region"] = canon_region(o.value("region").toString());
+        s["state"] = o.value("state").toString();
+        s["name"] = o.value("name").toString();
+        s["abbrev"] = o.value("abbrev").toString();
+        s["freq"] = o.value("freq").toString();
+        s["mode"] = o.value("mode").toString();
+        s["times"] = o.value("time").toString();
+        s["zone"] = o.value("zone").toString();
+        s["days"] = o.value("days").toString();
+        s["remarks"] = o.value("notes").toString();
+        s["source"] = o.value("source").toString();
+        s["status"] = o.value("status").toString();
+        s["seed"] = QString::number(o.value("seed").toInt());
+        return s;
+    }
+
+    // Add the NETS_SEED nets not yet in the list. A net already in the list (typed in by hand, or kept
+    // from an older list) gets its empty boxes filled instead of a second row.
+    int add_seed_nets() {
+        QJsonArray seed_list = consts::get("NETS_SEED").toArray();
+        QSet<QString> current_seeds;
+        for (const QJsonValue &v : seed_list) current_seeds << QString::number(v.toObject().value("seed").toInt());
         QList<Rec> have = db()->net_list();
         QSet<QString> seeded;
         for (const Rec &r : have)
-            if (!r.value("seed").isEmpty()) seeded << r.value("seed");
+            if (current_seeds.contains(r.value("seed"))) seeded << r.value("seed");
         int added = 0;
-        for (const QJsonValue &v : consts::get("NETS_SEED").toArray()) {
-            QJsonObject o = v.toObject();
-            Rec s;
-            s["region"] = o.value("region").toString();
-            s["state"] = o.value("state").toString();
-            s["name"] = o.value("name").toString();
-            s["abbrev"] = o.value("abbrev").toString();
-            s["freq"] = o.value("freq").toString();
-            s["mode"] = o.value("mode").toString();
-            s["times"] = o.value("time").toString();
-            s["zone"] = o.value("zone").toString();
-            s["days"] = o.value("days").toString();
-            s["remarks"] = o.value("notes").toString();
-            s["source"] = o.value("source").toString();
-            s["status"] = o.value("status").toString();
-            s["seed"] = QString::number(o.value("seed").toInt());
+        for (const QJsonValue &v : seed_list) {
+            Rec s = seed_rec(v.toObject());
             if (seeded.contains(s["seed"])) continue;
-            // already in the list (typed in by hand)? fill in its empty boxes instead
             int su = utc_minutes(s["times"], s["zone"]);
             double sf = first_freq(s["freq"]);
             bool merged = false;
             for (Rec &r : have) {
-                if (!r.value("seed").isEmpty()) continue;
+                if (current_seeds.contains(r.value("seed"))) continue;
                 if (su < 0 || utc_minutes(r.value("times"), r.value("zone")) != su) continue;
                 if (sf <= 0 || std::abs(first_freq(r.value("freq")) - sf) > 0.0005) continue;
                 if (!r.value("state").isEmpty() && !s["state"].isEmpty() && r.value("state") != s["state"]) continue;
@@ -303,6 +332,7 @@ struct NetsTab {
                 for (const char *k : {"region", "state", "abbrev", "mode", "days", "source", "status"})
                     if (r.value(k).isEmpty()) r[k] = s[k];
                 if (r.value("remarks").isEmpty()) r["remarks"] = s["remarks"];
+                if (r.value("source").startsWith("RRI ")) r["source"] = s["source"];   // now from the newer list
                 r["seed"] = s["seed"];
                 db()->net_store(r, r.value("id").toLongLong());
                 merged = true;
@@ -313,8 +343,44 @@ struct NetsTab {
                 ++added;
             }
         }
+        return added;
+    }
+
+    void seed() {
+        // 1: first list (RRI Oct 2024 + David's note). 2: Status from the note's C / NH marks.
+        // 3: regions renamed "xRN / Area"; RRI list of Nov 6 2026 replaces the 2024 one; Region 11
+        //    (Eastern Canada) and other Canadian nets added.
+        static const int SEED_VERSION = 3;
+        int done = db()->meta("nets_seed").toInt();
+        if (done >= SEED_VERSION) return;
+        // (a list still at step 1 gets its Status marks from the newer list, which carries them)
+        int added = 0, dropped = 0;
+        if (done == 0) {
+            added = add_seed_nets();
+        } else {
+            // nets from the 2024 list that were never changed give way to the 2026 list
+            for (const Rec &r : db()->net_list()) {
+                int sn = r.value("seed").toInt();
+                if (sn >= 1 && sn <= 348 && r.value("created") == r.value("updated") && r.value("status").isEmpty() &&
+                    r.value("contacted").isEmpty()) {
+                    db()->net_delete(r.value("id").toLongLong());
+                    ++dropped;
+                }
+            }
+            added = add_seed_nets();
+        }
+        for (Rec r : db()->net_list()) {
+            QString c = canon_region(r.value("region"));
+            if (c != r.value("region")) {
+                r["region"] = c;
+                db()->net_store(r, r.value("id").toLongLong());
+            }
+        }
         db()->set_meta("nets_seed", QString::number(SEED_VERSION));
-        if (added) app->setStatus(QString("Nets tab: added %1 traffic nets to this data file").arg(added));
+        if (added && done == 0) app->setStatus(QString("Nets tab: added %1 traffic nets to this data file").arg(added));
+        else if (added || dropped)
+            app->setStatus(QString("Nets tab: net list updated to the Nov 2026 RRI list plus Canadian nets "
+                                   "(%1 added, %2 old entries replaced)").arg(added).arg(dropped));
     }
 
     void reload() {
@@ -340,7 +406,25 @@ struct NetsTab {
             regs << r.value("region");
             modes << r.value("mode");
         }
-        fill(f_region, "All regions", regs);
+        {
+            QString keep = f_region->currentText();
+            regs.removeDuplicates();
+            regs.removeAll(QString());
+            std::sort(regs.begin(), regs.end(), [](const QString &a, const QString &b) {
+                int ka = region_key(a), kb = region_key(b);
+                return ka != kb ? ka < kb : a.compare(b, Qt::CaseInsensitive) < 0;
+            });
+            QSignalBlocker b(f_region);
+            f_region->clear();
+            f_region->addItem("All regions");
+            for (const QString &r : regs) {
+                f_region->addItem(r);
+                for (const auto &x : REGIONS)
+                    if (x.first == r) f_region->setItemData(f_region->count() - 1, x.second, Qt::ToolTipRole);
+            }
+            int i = f_region->findText(keep);
+            f_region->setCurrentIndex(i < 0 ? 0 : i);
+        }
         fill(f_mode, "All modes", modes);
         show_rows();
     }
@@ -373,7 +457,8 @@ struct NetsTab {
                 it->setFlags(it->flags() & ~Qt::ItemIsEditable);
                 table->setItem(row, col, it);
             };
-            auto *first = new QTableWidgetItem(r.value("region"));
+            auto *first = new NumItem(r.value("region"), region_key(r.value("region")) * 100.0 +
+                                                             (r.value("state").isEmpty() ? 0 : 1));
             first->setData(Qt::UserRole + 1, r.value("id").toLongLong());
             put(0, first);
             put(1, new QTableWidgetItem(r.value("state")));
@@ -517,7 +602,7 @@ struct NetsTab {
         if (current)
             for (const Rec &x : rows)
                 if (x.value("id").toLongLong() == *current) r = x;
-        r["region"] = region->currentText().trimmed();
+        r["region"] = canon_region(region->currentText());
         r["state"] = state->currentText().trimmed().toUpper();
         r["name"] = name->text().trimmed();
         r["abbrev"] = abbrev->text().trimmed().toUpper();
@@ -748,7 +833,7 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     col->setContentsMargins(6, 4, 6, 4);
 
     auto *title = new QLabel("<b>Traffic nets</b>: NTS area, region and section nets and other traffic nets across "
-                             "the US. Click a net to see or change it; click a column title to sort.");
+                             "the US and Canada. Click a net to see or change it; click a column title to sort.");
     title->setWordWrap(true);
     col->addWidget(title);
 
@@ -786,7 +871,7 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     t->table->verticalHeader()->setDefaultSectionSize(t->table->fontMetrics().height() + 6);
     t->table->setAlternatingRowColors(true);
     t->table->sortByColumn(8, Qt::AscendingOrder);
-    for (auto [c, w] : QList<QPair<int, int>>{{0, 70}, {1, 50}, {2, 260}, {3, 70}, {4, 120}, {5, 60}, {6, 50}, {7, 70},
+    for (auto [c, w] : QList<QPair<int, int>>{{0, 95}, {1, 50}, {2, 250}, {3, 70}, {4, 120}, {5, 60}, {6, 50}, {7, 70},
                                                {8, 160}, {9, 130}, {10, 80}, {11, 80}})
         t->table->setColumnWidth(c, w);
     split->addWidget(t->table);
@@ -801,15 +886,17 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
         t->region->addItem(r.first);
         t->region->setItemData(t->region->count() - 1, r.second, Qt::ToolTipRole);
     }
-    t->region->setToolTip("EAN / CAN / WAN: Eastern, Central and Western Area. 1RN-9RN, TEN, TWN: the NTS regions. "
-                          "Type your own if none fits.");
+    t->region->setToolTip("1RN to 12RN: the NTS regions, with the area each reports to (EAN / CAN / WAN = "
+                          "Eastern, Central and Western Area). Region 10 was TEN, 11 was ECN (Eastern Canada), "
+                          "12 is TWN. Type your own if none fits.");
     t->state = new QComboBox;
     t->state->setEditable(true);
     t->state->setMinimumContentsLength(6);
     t->state->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
     t->state->addItem("");
     for (const auto &kv : consts::dictItems("STATES")) t->state->addItem(kv.first.toString());
-    t->state->setToolTip("Two-letter state; leave empty for an area or region net. Two states: NC/SC");
+    for (const char *p : {"AB", "BC", "MB", "SK", "ON", "QC", "NB", "NS", "PE", "NL"}) t->state->addItem(p);
+    t->state->setToolTip("Two-letter state or Canadian province; leave empty for an area or region net. Two states: NC/SC");
     t->name = new QLineEdit;
     t->abbrev = new QLineEdit;
     t->abbrev->setMaximumWidth(110);
@@ -916,7 +1003,7 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
         if (t->loading || !t->region->currentText().trimmed().isEmpty()) return;
         QString st = s.trimmed().toUpper().left(2);
         for (const auto &r : REGIONS)
-            if (r.first.contains('/') && r.second.split(' ').contains(st)) {
+            if (r.first.contains('/') && r.second.split(QRegularExpression("[^A-Z]+")).contains(st)) {
                 t->region->setCurrentText(r.first);
                 return;
             }

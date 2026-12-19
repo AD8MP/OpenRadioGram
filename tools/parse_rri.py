@@ -1,5 +1,6 @@
 import re, json, sys
 src, out = sys.argv[1], sys.argv[2]
+SOURCE = sys.argv[3] if len(sys.argv) > 3 else 'RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024'
 L = open(src, encoding='utf-8').read().split('\n')
 COLS = ['AREA/RGN','STATE','TIME','TZ','DAYS','FREQ','NET','COVERAGE','NOTES','MGR ','MGR EMAIL']
 NON_US = {'AB','BC','MB','SK','ON','QC','PQ','NB','NS','PE','NL','NF','LB','YT','NT','NU'}
@@ -57,15 +58,27 @@ def mode(freq, name, notes):
 rows = []; hdr = None
 for l in L:
     if l.lstrip().startswith('AREA/RGN'): hdr = l; continue
-    if not hdr or not l.strip() or 'RADIO-RELAY' in l or l.startswith('ALL ADD') or re.match(r'^\w+ -\s', l): continue
+    if not hdr or not l.strip() or ('RADIO-RELAY' in l or 'RADIO RELAY' in l) or l.startswith('ALL ADD') or re.match(r'^\w+ -\s', l): continue
     pos = [hdr.index(c) for c in COLS]
     f = [l[pos[i]:(pos[i+1] if i+1 < len(pos) else None)].strip() for i in range(len(pos))]
     area, st, tm, tz, dy, fq, net, cov, notes, mgr = f[:10]
-    head = l[:pos[2]].split()
+    pre = l[:pos[5]].rstrip()
+    pm = re.search(r'(?:^|\s)(\d\d:\d\d|NIGHTS|ALL DAY|DAYS)(?=\s|$)', pre)
+    if pm:
+        tm = pm[1]; hd = pre[:pm.start()]
+        rest = pre[pm.end():].split(None, 1)
+        if rest and rest[0] in ZONES or rest and rest[0] == 'NZ': tz = rest[0]; dy = rest[1].strip() if len(rest) > 1 else ''
+        else: tz = ''; dy = ' '.join(rest).strip()
+    else:
+        tm = ''; zm = re.search(r'\s(Z|NZ)\s', pre + ' ')
+        hd = pre[:zm.start()] if zm else pre; tz = zm[1] if zm else ''
+        dy = pre[zm.end():].strip() if zm else ''
+    head = hd.split()
+    pm = True
     area = head[0] if head else ''
     st = head[1] if len(head) > 1 else ''
     if area and re.fullmatch(r'[A-Z]{2}(/[A-Z]{2})?', area) and len(head) == 1: area, st = '', area
-    if area.startswith(('EU','OC')) or st in ('EU','OC') or st in NON_US or tz == 'NZ': continue
+    if area.startswith(('EU','OC')) or st in ('EU','OC') or tz == 'NZ': continue
     # frequency text that ran into the net name
     m = re.match(r'^(VAR\.\s?VHF/UHF)\s*(.*)$', fq + ' ' + net) if fq.upper().startswith('VAR') else None
     if m: fq, net = 'VHF/UHF (varies)', m[2]
@@ -80,7 +93,9 @@ for l in L:
     if cov: nn.append(title(cov))
     for x in (extra, notes):
         if x: nn.append(sentence(x))
-    mgr = mgr.split()[0] if mgr.split() else ''
+    mt = mgr.split()
+    if len(mt) > 1 and mt[0].isdigit() and nn and re.search(r'\d\.\d+$', nn[-1]): nn[-1] += mt.pop(0)   # notes ran into MGR
+    mgr = mt[0] if mt else ''
     if mgr: nn.append('Manager ' + mgr)
     name = title(net)
     ab = ''
@@ -92,6 +107,6 @@ for l in L:
     if region == 'IATN': name = 'IATN ' + name
     rows.append(dict(region=region, state=st, name=name, abbrev=ab, freq=fq, mode=mode(fq, net, notes + ' ' + cov),
                      time=t, zone=zone, days=d, notes='; '.join(n.rstrip('.') for n in nn),
-                     source='RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024'))
+                     source=SOURCE))
 json.dump(rows, open(out, 'w'), indent=0)
 print(len(rows))

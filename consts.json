@@ -1,5 +1,5 @@
 {
-"APP_TITLE": "OpenRadioGram Ver 1.67.0",
+"APP_TITLE": "OpenRadioGram Ver 1.68.0",
 "DB_FILE_NAME": "arrl_radiograms.db",
 "BASE_PRECEDENCES": [
 "R",
@@ -3851,15 +3851,15 @@ true
 [
 [
 "The list of traffic nets",
-"The **Nets** tab keeps a running list of traffic nets across the US: the NTS Eastern, Central and Western Area nets, the region nets (1RN to 9RN, TEN, TWN) and the state (section) nets, plus local VHF nets and other traffic nets. The list is kept in the data file, so a backup keeps it too.\n\n- Click a column title to sort; **Your time** (the default) puts the nets in the order they meet for you.\n- **Find** searches the name, acronym, state, frequency and notes. The boxes beside it show one region, one mode, or the nets that meet on a given day (**Today** uses your computer's date).\n- Click a net to see it in the box below the list, change it, and click **Save**. Ctrl+click or Shift+click picks several nets (for Export). **New net** starts an empty one; **Delete** takes the selected net out of the list.\n- **Green** rows are on now: the net started up to 30 minutes ago. **Blue** rows start within the next hour. The counts are beside the filters. The colours go by each net's days and time zone and are checked every minute; a net with no time or days is not coloured (a net with no days ticked counts as every day). Hover over a coloured row to see how many minutes.\n- Hover over a net's Notes to see all of its notes and where it came from.\n\n**Export** writes the nets to a CSV file (for a spreadsheet) or a PDF (to print). Choose **Selected nets**, **Nets shown in the list** (after Find and the filters, in the list's order) or **All nets**. The PDF lists them by Your time."
+"The **Nets** tab keeps a running list of traffic nets across the US and Canada: the NTS Eastern, Central and Western Area nets, the region nets (1RN to 12RN) and the state and province (section) nets, plus local VHF nets and other traffic nets. The list is kept in the data file, so a backup keeps it too.\n\n- Click a column title to sort; **Your time** (the default) puts the nets in the order they meet for you.\n- **Find** searches the name, acronym, state, frequency and notes. The boxes beside it show one region (listed by region number, 1RN to 12RN, then the Area nets), one mode, or the nets that meet on a given day (**Today** uses your computer's date).\n- Click a net to see it in the box below the list, change it, and click **Save**. Ctrl+click or Shift+click picks several nets (for Export). **New net** starts an empty one; **Delete** takes the selected net out of the list.\n- **Green** rows are on now: the net started up to 30 minutes ago. **Blue** rows start within the next hour. The counts are beside the filters. The colours go by each net's days and time zone and are checked every minute; a net with no time or days is not coloured (a net with no days ticked counts as every day). Hover over a coloured row to see how many minutes.\n- Hover over a net's Notes to see all of its notes and where it came from.\n\n**Export** writes the nets to a CSV file (for a spreadsheet) or a PDF (to print). Choose **Selected nets**, **Nets shown in the list** (after Find and the filters, in the list's order) or **All nets**. The PDF lists them by Your time."
 ],
 [
 "The boxes",
-"| Box | What to enter |\n| Region | `EAN`, `CAN` or `WAN` for an Area net; the area and region for a region or state net, e.g. `EAN/8RN` (MI, OH, WV). Hover over an entry to see the states it covers. Choosing a State fills it in when it is empty. Type your own if none fits |\n| State | Two letters, e.g. `MI`; empty for an area or region net; `NC/SC` for two |\n| Acronym | e.g. `SEMTN`, `8RN` |\n| Net name | The net's full name |\n| Frequency | In MHz, e.g. `3.952` or `146.760 PL 100.0`. Put other frequencies in Notes, e.g. `Alt. 7.232` |\n| Mode | SSB, CW, FM, Digital, ... (type another if needed) |\n| Start time | 24-hour `1930` (or `7:30 PM`) and its zone: **UTC**, or the local zone the net keeps (Eastern, Central, ...). A net in local time follows daylight time; a net in UTC does not. **Your time** shows when that is for you, in the zone chosen under Options > Time Zone, with \"(next day)\" when it falls on another day |\n| Days | Tick **Daily** or the days it meets |\n| Status | **Confirmed** (you have heard or checked in to the net at this time and frequency), **Not heard**, or empty when not checked yet |\n| Checked in | The last date you checked in; **Today** fills it in |\n| Source | Where the details came from |\n| Notes | Anything else: alternate frequencies, net manager, linked repeaters, seasons |"
+"| Box | What to enter |\n| Region | `EAN`, `CAN` or `WAN` for an Area net; the region number and its area for a region, state or province net, e.g. `8RN / EAN` (MI, OH, WV). Region 10 was called TEN, 11 ECN (Eastern Canada) and 12 TWN; typing `TEN`, `ECN` or `TWN` (or `8RN`) gives the full name. Hover over an entry to see the states it covers. Choosing a State fills it in when it is empty. Type your own if none fits |\n| State | Two letters, e.g. `MI`, or a Canadian province, e.g. `ON`; empty for an area or region net; `NC/SC` for two |\n| Acronym | e.g. `SEMTN`, `8RN` |\n| Net name | The net's full name |\n| Frequency | In MHz, e.g. `3.952` or `146.760 PL 100.0`. Put other frequencies in Notes, e.g. `Alt. 7.232` |\n| Mode | SSB, CW, FM, Digital, ... (type another if needed) |\n| Start time | 24-hour `1930` (or `7:30 PM`) and its zone: **UTC**, or the local zone the net keeps (Eastern, Central, ...). A net in local time follows daylight time; a net in UTC does not. **Your time** shows when that is for you, in the zone chosen under Options > Time Zone, with \"(next day)\" when it falls on another day |\n| Days | Tick **Daily** or the days it meets |\n| Status | **Confirmed** (you have heard or checked in to the net at this time and frequency), **Not heard**, or empty when not checked yet |\n| Checked in | The last date you checked in; **Today** fills it in |\n| Source | Where the details came from |\n| Notes | Anything else: alternate frequencies, net manager, linked repeaters, seasons |"
 ],
 [
 "Where the starting list came from",
-"Each data file gets the starting list once (about 350 nets), the first time the Nets tab opens it. Nets you had already typed in are kept: when one matches a net in the starting list (same frequency and time) its empty boxes are filled in, and no second copy is added.\n\n- Most nets come from the Radio Relay International list \"Affiliated & Non-Affiliated Traffic Nets\", revised October 1, 2024. Canadian and overseas nets are left out.\n- Nets from your note \"Traffic Nets Found\" were added too, or matched with the same net in that list (their acronyms were added). Nets the note marked C are Confirmed and NH Not heard.\n\nNet times and frequencies change. Check a net's own web page or the ARRL Net Directory (arrl.org/arrl-net-directory) before relying on it, and correct the list as you go: a net you delete stays deleted."
+"Each data file gets the starting list once (about 360 nets), the first time the Nets tab opens it. Nets you had already typed in are kept: when one matches a net in the starting list (same frequency and time) its empty boxes are filled in, and no second copy is added.\n\n- Most nets come from the Radio Relay International list \"Affiliated & Non-Affiliated Traffic Nets\", revised November 6, 2026 (US and Canadian nets; overseas nets are left out).\n- **Region 11 (Eastern Canada).** The Eastern Canada Net (ECN) no longer meets: since 2008 the Second Region Net (2RN) takes Eastern Canada's traffic. The Ontario, Quebec, Maritime and Newfoundland nets under **11RN / EAN** come from Radio Amateurs of Canada's net list (rac.ca/Nets) and the Ontario Phone Net's own page. Alberta and BC nets (7RN) and Canada-wide nets (Independent) were added from the same RAC list and K7BFL's Western nets list.\n- **Region 12** is the Twelfth Region Net (TWN): Arizona, Colorado, New Mexico, Utah and Wyoming, listed as **12RN / WAN**.\n- Nets from your note \"Traffic Nets Found\" were added too, or matched with the same net in that list (their acronyms were added). Nets the note marked C are Confirmed and NH Not heard.\n\n**Version 1.68.0** updated lists made by earlier versions: regions were renamed (e.g. `EAN/8RN` became `8RN / EAN`), nets from the 2024 list that you never changed were replaced by the 2026 list, and the Canadian nets were added. Nets you changed, checked into or marked are kept.\n\nNet times and frequencies change. Check a net's own web page or the ARRL Net Directory (arrl.org/arrl-net-directory) before relying on it, and correct the list as you go: a net you delete stays deleted."
 ]
 ]
 ],
@@ -4270,7 +4270,7 @@ true
 "SPLASH_MS": 5000,
 "NETS_SEED": [
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "CT",
 "name": "CT Phone Net - Snowdesk",
 "abbrev": "",
@@ -4280,12 +4280,12 @@ true
 "zone": "Eastern",
 "days": "Sun",
 "notes": "Alt. 7.233; Manager WX1T",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 1
+"seed": 1001
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "CT",
 "name": "CT Phone Net",
 "abbrev": "",
@@ -4295,12 +4295,12 @@ true
 "zone": "Eastern",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Alt. 7.233; Manager WX1T",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 2
+"seed": 1002
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "CT",
 "name": "CT Net",
 "abbrev": "",
@@ -4310,12 +4310,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager WA1GGN",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 3
+"seed": 1003
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "CT",
 "name": "Western CT Traffic Net",
 "abbrev": "",
@@ -4325,12 +4325,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager KB1NMO",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 4
+"seed": 1004
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "CT",
 "name": "Western CT Traffic Net",
 "abbrev": "",
@@ -4340,12 +4340,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager KB1NMO",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 5
+"seed": 1005
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "CT",
 "name": "Western CT Traffic Net",
 "abbrev": "",
@@ -4355,12 +4355,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager KB1NMO",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 6
+"seed": 1006
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "CT",
 "name": "Eastern CT Traffic Net",
 "abbrev": "",
@@ -4370,12 +4370,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager W1MCT",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 7
+"seed": 1007
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "CT",
 "name": "Nutmeg VHF Traffic Net",
 "abbrev": "",
@@ -4385,12 +4385,12 @@ true
 "zone": "Eastern",
 "days": "Sun Mon Tue Thu Fri Sat",
 "notes": "Manager KB1ZBH",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 8
+"seed": 1008
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "CT",
 "name": "Nutmeg VHF Traffic Net",
 "abbrev": "",
@@ -4400,12 +4400,12 @@ true
 "zone": "Eastern",
 "days": "Wed",
 "notes": "Manager KB1ZBH",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 9
+"seed": 1009
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "MA",
 "name": "Massachusetts/Rhode Island Phone Net",
 "abbrev": "",
@@ -4415,12 +4415,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 3.978; Manager N1LAH",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 10
+"seed": 1010
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "MA",
 "name": "Massachusetts/Rhode Island Digital Net",
 "abbrev": "",
@@ -4430,12 +4430,12 @@ true
 "zone": "Eastern",
 "days": "Tue",
 "notes": "THOR22; Manager N1ILZ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 11
+"seed": 1011
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "MA",
 "name": "Massachusetts/Rhode Island CW Net",
 "abbrev": "",
@@ -4445,12 +4445,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager KW1U",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 12
+"seed": 1012
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "MA",
 "name": "Cape & Islands Traffic Net",
 "abbrev": "",
@@ -4460,12 +4460,12 @@ true
 "zone": "Eastern",
 "days": "Tue Wed Thu Sat",
 "notes": "Manager W1TCD",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 13
+"seed": 1013
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "MA",
 "name": "Eastern Massachusetts 2 Meter Net",
 "abbrev": "",
@@ -4475,12 +4475,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 146.865/103.5; Manager KC1HHO",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 14
+"seed": 1014
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "MA",
 "name": "Central Massachusetts 2 Meter Net",
 "abbrev": "",
@@ -4490,14 +4490,14 @@ true
 "zone": "Eastern",
 "days": "Mon Tue Thu Fri",
 "notes": "Alt. 146.925/100.0; Manager KK1X",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 15
+"seed": 1015
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "MA",
-"name": "He Avy Hitters Traffic Net",
+"name": "Heavy Hitters Traffic Net",
 "abbrev": "",
 "freq": "VHF/UHF (varies)",
 "mode": "FM",
@@ -4505,12 +4505,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Minuteman linked repeater system; Manager KC1KVY",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 16
+"seed": 1016
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "ME",
 "name": "Maine Public Service Net",
 "abbrev": "",
@@ -4519,13 +4519,13 @@ true
 "time": "0900",
 "zone": "Eastern",
 "days": "Sun",
-"notes": "Manager KY1C",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager NT1N",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 17
+"seed": 1017
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "ME",
 "name": "Sea Gull Net",
 "abbrev": "",
@@ -4535,12 +4535,12 @@ true
 "zone": "Eastern",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager K1GUP",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 18
+"seed": 1018
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "ME",
 "name": "Maine Slow Speed Net",
 "abbrev": "",
@@ -4549,13 +4549,13 @@ true
 "time": "1800",
 "zone": "Eastern",
 "days": "Mon Tue Wed Thu Fri",
-"notes": "Manager W1JX",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager WA1HHK",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 19
+"seed": 1019
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "ME",
 "name": "Pine Tree Net",
 "abbrev": "",
@@ -4565,12 +4565,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager W1KX",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 20
+"seed": 1020
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "ME",
 "name": "Maine Emergency Communications Net",
 "abbrev": "",
@@ -4580,12 +4580,12 @@ true
 "zone": "Eastern",
 "days": "Sun",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 21
+"seed": 1021
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "ME",
 "name": "Pre-Chimes Traffic Net",
 "abbrev": "",
@@ -4595,12 +4595,12 @@ true
 "zone": "Eastern",
 "days": "Sun",
 "notes": "Alt. 145.490/91.5; Manager KB1TCE",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 22
+"seed": 1022
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "NH",
 "name": "New Hampshire Digital Net",
 "abbrev": "",
@@ -4610,12 +4610,12 @@ true
 "zone": "Eastern",
 "days": "Sat",
 "notes": "BPSK125, 1500 HZ waterfall",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 23
+"seed": 1023
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "NH",
 "name": "New Hampshire ARES Net",
 "abbrev": "",
@@ -4625,12 +4625,12 @@ true
 "zone": "Eastern",
 "days": "Sat",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 24
+"seed": 1024
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "NH",
 "name": "New Hampshire Slow Net",
 "abbrev": "",
@@ -4640,12 +4640,12 @@ true
 "zone": "Eastern",
 "days": "Wed",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 25
+"seed": 1025
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "NH",
 "name": "Granite State Traffic Net",
 "abbrev": "",
@@ -4655,12 +4655,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 26
+"seed": 1026
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "VT",
 "name": "Vermont Phone Emergency Net",
 "abbrev": "",
@@ -4670,12 +4670,12 @@ true
 "zone": "Eastern",
 "days": "Sun",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 27
+"seed": 1027
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "VT",
 "name": "Vermont Phone Net",
 "abbrev": "",
@@ -4685,12 +4685,12 @@ true
 "zone": "Eastern",
 "days": "Sun",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 28
+"seed": 1028
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "VT",
 "name": "Vermont Green Mountain Net",
 "abbrev": "",
@@ -4700,12 +4700,12 @@ true
 "zone": "Eastern",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 29
+"seed": 1029
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "VT",
 "name": "Vermont Net",
 "abbrev": "",
@@ -4715,12 +4715,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 30
+"seed": 1030
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "VT",
 "name": "Vermont Phone Traffic Net",
 "abbrev": "",
@@ -4730,12 +4730,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 31
+"seed": 1031
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "VT/NH",
 "name": "Vermont/New Hampshire Traffic Net",
 "abbrev": "",
@@ -4745,12 +4745,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 32
+"seed": 1032
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "",
 "name": "New England Phone Net",
 "abbrev": "",
@@ -4760,44 +4760,44 @@ true
 "zone": "Eastern",
 "days": "Sun",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 33
+"seed": 1033
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "",
-"name": "First Region Net",
+"name": "First Region Early Phone Net",
 "abbrev": "",
 "freq": "7.243",
 "mode": "SSB",
-"time": "1445",
+"time": "1400",
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 3.950; Manager K1EIC",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 34
+"seed": 1034
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "",
-"name": "First Region Net",
+"name": "First Region Late Phone Net",
 "abbrev": "",
-"freq": "7.243",
+"freq": "3.950",
 "mode": "SSB",
-"time": "1630",
+"time": "1600",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Alt. 3.950; Manager K1EIC",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager K1EIC",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 35
+"seed": 1035
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "",
-"name": "First Region Net",
+"name": "First Region CW Net",
 "abbrev": "",
 "freq": "3.598",
 "mode": "CW",
@@ -4805,14 +4805,14 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager W1RVY",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 36
+"seed": 1036
 },
 {
-"region": "EAN/1RN",
+"region": "1RN / EAN",
 "state": "",
-"name": "First Region Net",
+"name": "First Region CW Net",
 "abbrev": "",
 "freq": "3.598",
 "mode": "CW",
@@ -4820,12 +4820,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager W1RVY",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 37
+"seed": 1037
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NJ",
 "name": "NJ Phone",
 "abbrev": "",
@@ -4835,12 +4835,12 @@ true
 "zone": "Eastern",
 "days": "Sun",
 "notes": "Manager KA2HZP",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 38
+"seed": 1038
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NJ",
 "name": "NJ Phone",
 "abbrev": "",
@@ -4850,12 +4850,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager KA2HZP",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 39
+"seed": 1039
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NJ",
 "name": "NJN",
 "abbrev": "NJN",
@@ -4865,12 +4865,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Nnj Section; Manager WB2VUF",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 40
+"seed": 1040
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NJ",
 "name": "North Jersey VHF Net",
 "abbrev": "",
@@ -4879,13 +4879,13 @@ true
 "time": "1930",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Nnj Section; Nnj, alt. 145.370/151.4; Manager KY2D",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Nnj Section; Nnj, alt. 145.370/151.4; Manager K3YAK",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 41
+"seed": 1041
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NJ",
 "name": "Jersey Shore Traffic Net",
 "abbrev": "",
@@ -4895,12 +4895,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Snj Section; Manager KC2VXI",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 42
+"seed": 1042
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NJ",
 "name": "Central Jersey Traffic Net",
 "abbrev": "",
@@ -4910,29 +4910,14 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager KB2VRO",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 43
+"seed": 1043
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NJ",
-"name": "South Jersey Traffic Net",
-"abbrev": "",
-"freq": "147.150 PL 127.3",
-"mode": "FM",
-"time": "2000",
-"zone": "Eastern",
-"days": "Daily",
-"notes": "Snj Section; Linked to 145.470/127.3 – alt. 147.345/127.3",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 44
-},
-{
-"region": "EAN/2RN",
-"state": "NJ",
-"name": "U Nion County Traffic Net",
+"name": "Union County Traffic Net",
 "abbrev": "",
 "freq": "VHF/UHF (varies)",
 "mode": "",
@@ -4940,12 +4925,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "W2NJR linked system",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 45
+"seed": 1044
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NJ",
 "name": "New Jersey VHF Late",
 "abbrev": "",
@@ -4955,12 +4940,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Nnj Section",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 46
+"seed": 1045
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Hit & Bounce Slow",
 "abbrev": "",
@@ -4970,12 +4955,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager W1KX",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 47
+"seed": 1046
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Hit & Bounce",
 "abbrev": "",
@@ -4985,12 +4970,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager W4KX",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 48
+"seed": 1047
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Carrier Net",
 "abbrev": "",
@@ -5000,12 +4985,12 @@ true
 "zone": "Eastern",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager AK2E",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 49
+"seed": 1048
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "NYS County",
 "abbrev": "",
@@ -5015,12 +5000,12 @@ true
 "zone": "Eastern",
 "days": "Sun",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 50
+"seed": 1049
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "NY Public Operations Net",
 "abbrev": "",
@@ -5030,12 +5015,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 3.913; Manager WB3CUF",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 51
+"seed": 1050
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Empire Slow Speed Net",
 "abbrev": "",
@@ -5044,13 +5029,13 @@ true
 "time": "1800",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Alt. 7.110, 1.815; Manager WI2G",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Alt. 7.112, 1.808; Manager WI2G",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 52
+"seed": 1051
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "NYS Phone Traffic & Emergency Net",
 "abbrev": "",
@@ -5060,12 +5045,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager WA3AFS",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 53
+"seed": 1052
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Capitol District Traffic Net",
 "abbrev": "",
@@ -5075,12 +5060,12 @@ true
 "zone": "Eastern",
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Albany, NY; Alt. 447.075 & 146.640/100.0; Manager K2HAT",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 54
+"seed": 1053
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Capitol District Traffic Net",
 "abbrev": "",
@@ -5090,12 +5075,12 @@ true
 "zone": "Eastern",
 "days": "Sun Sat",
 "notes": "Albany, NY",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 55
+"seed": 1054
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "NYS",
 "abbrev": "NYS",
@@ -5105,12 +5090,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "AL; T. 7.108, 1.807; Manager KT2D",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 56
+"seed": 1055
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Columbia-Greene Emergency Services Net",
 "abbrev": "",
@@ -5120,12 +5105,12 @@ true
 "zone": "Eastern",
 "days": "Tue",
 "notes": "Eny Section; Manager N2USM",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 57
+"seed": 1056
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Nassau CO VHF (Nli Section)",
 "abbrev": "",
@@ -5135,12 +5120,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Nassau Co, NY AL; T. 147.135/136.5, 443.525/114.8",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 58
+"seed": 1057
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Hudson Valley Net",
 "abbrev": "",
@@ -5150,12 +5135,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Eny Section   AL; T. 147.045/100.0 & 146.895/100.0; Manager N2JBA",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 59
+"seed": 1058
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Albany Emergency Services Net",
 "abbrev": "",
@@ -5165,12 +5150,12 @@ true
 "zone": "Eastern",
 "days": "Tue",
 "notes": "Albany, NY",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 60
+"seed": 1059
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Oneida County Traffic & Emergency Net",
 "abbrev": "",
@@ -5180,27 +5165,27 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager AK2Z",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 61
+"seed": 1060
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Big Apple Traffic Net",
 "abbrev": "",
-"freq": "440.600 PL 141.3",
+"freq": "446.675 PL 114.8",
 "mode": "FM",
 "time": "2000",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Nyc; Alt. 443.650/77.0",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Nyc; Alt. 443.650/77.0, 440.600/141.3",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 62
+"seed": 1061
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Nyc-Arecs Emcomm/Traffic Net",
 "abbrev": "",
@@ -5209,13 +5194,13 @@ true
 "time": "2030",
 "zone": "Eastern",
 "days": "Mon",
-"notes": "Nyc; Alt 145.230, 447.625, 449.025 (N2ROW system); Manager N2NOV",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Nyc; Alt. 145.230, 447.625, 449.025 (N2ROW system); Manager N2NOV",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 63
+"seed": 1062
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "NY",
 "name": "Southern District Net",
 "abbrev": "",
@@ -5225,12 +5210,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Eny Section; Alt. 145.130/136.5, 147.015/114.8; Manager W2MC",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 64
+"seed": 1063
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "",
 "name": "Second Region Phone Net",
 "abbrev": "",
@@ -5239,13 +5224,13 @@ true
 "time": "1830",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Alt. 7.237 & 1.937; Manager KB2QO",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Alt. 7.237 & 1.937; Manager K3YAK",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 65
+"seed": 1064
 },
 {
-"region": "EAN/2RN",
+"region": "2RN / EAN",
 "state": "",
 "name": "Second Region CW Net",
 "abbrev": "",
@@ -5254,13 +5239,13 @@ true
 "time": "1945",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Alt. 7.110 & 1.815; Manager WI2G",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Alt. 7.110 & 1.815; Manager KA2GJV",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 66
+"seed": 1065
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "DE",
 "name": "Delmarva Emergency Net",
 "abbrev": "",
@@ -5268,29 +5253,29 @@ true
 "mode": "SSB",
 "time": "2230",
 "zone": "UTC",
-"days": "Sun Sat",
-"notes": "DE/East MD/VA; 1830 EDT/1730 EST; Manager KC3BTV",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"days": "Sun",
+"notes": "DE/East MD/VA; 1730 EST and 1830 EDT; Manager KC3BTV",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 67
+"seed": 1066
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "DE",
-"name": "Delaware Phone Net",
+"name": "Delaware Traffic Net",
 "abbrev": "",
 "freq": "3.905",
 "mode": "SSB",
-"time": "1830",
-"zone": "Eastern",
-"days": "Mon Tue Wed Thu Fri",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"time": "2230",
+"zone": "UTC",
+"days": "Mon Tue Wed Thu Fri Sat",
+"notes": "1730 EST and 1830 EDT; Manager AD3J",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 68
+"seed": 1067
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "MD",
 "name": "Maryland Emergency Phone Net",
 "abbrev": "",
@@ -5300,12 +5285,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 3.821, 1.920, 7.243; Manager W3YVQ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 69
+"seed": 1068
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "MD",
 "name": "Baltimore Traffic Net",
 "abbrev": "",
@@ -5315,12 +5300,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Baltimore, MD; Alt. 145.330; Manager AB3WG",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 70
+"seed": 1069
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "MD",
 "name": "Maryland-DC-Delaware Net",
 "abbrev": "",
@@ -5330,12 +5315,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 71
+"seed": 1070
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "MD",
 "name": "Maryland Slow",
 "abbrev": "",
@@ -5345,12 +5330,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 72
+"seed": 1071
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "MD",
 "name": "Maryland-DC-Delaware Net",
 "abbrev": "",
@@ -5360,12 +5345,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 73
+"seed": 1072
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "PA",
 "name": "Epa RACES Net",
 "abbrev": "",
@@ -5375,12 +5360,12 @@ true
 "zone": "Eastern",
 "days": "Sun",
 "notes": "Epa Section; Alt. 7.227",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 74
+"seed": 1073
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "PA",
 "name": "Eastern PA Emergency Phone & Traffic Net",
 "abbrev": "",
@@ -5390,12 +5375,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Epa Section; Manager WA2BBS",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 75
+"seed": 1074
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "PA",
 "name": "Moe Mckendree Traffic Net",
 "abbrev": "",
@@ -5405,12 +5390,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Wpa Section; Manager K3QNT",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 76
+"seed": 1075
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "PA",
 "name": "Pennsylvania Traffic Net",
 "abbrev": "",
@@ -5419,13 +5404,13 @@ true
 "time": "1900",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Manager N2GE",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager N3GE",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 77
+"seed": 1076
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "PA",
 "name": "Luzerne Co. ARES Traffic & Training Net",
 "abbrev": "",
@@ -5435,12 +5420,12 @@ true
 "zone": "Eastern",
 "days": "Mon",
 "notes": "Manager N3SRO",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 78
+"seed": 1077
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "PA",
 "name": "Lackawana Co. ARES Traffic & Training Net",
 "abbrev": "",
@@ -5450,12 +5435,12 @@ true
 "zone": "Eastern",
 "days": "Wed",
 "notes": "1ST & 2ND wed. only; Manager NW3X",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 79
+"seed": 1078
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "PA",
 "name": "Lackawana Co. ARES Traffic & Training Net",
 "abbrev": "",
@@ -5465,12 +5450,12 @@ true
 "zone": "Eastern",
 "days": "Wed",
 "notes": "4TH wed. only; Manager NW3X",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 80
+"seed": 1079
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "PA",
 "name": "Lackawana Co. ARES Traffic & Training Net",
 "abbrev": "",
@@ -5480,12 +5465,12 @@ true
 "zone": "Eastern",
 "days": "Wed",
 "notes": "5TH wed. only on N3FCK linked system; Manager NW3X",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 81
+"seed": 1080
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "PA",
 "name": "Rf Hill Southeastern PA Practice & Traffic Net",
 "abbrev": "",
@@ -5495,27 +5480,27 @@ true
 "zone": "Eastern",
 "days": "Sun Wed",
 "notes": "Manager KB3DEN",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 82
+"seed": 1081
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "",
 "name": "Third Region Net",
 "abbrev": "",
-"freq": "3.917",
+"freq": "3.918",
 "mode": "SSB",
 "time": "1600",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Alt. 3.913",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Alt. 3.913; Manager WA3QPX",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 83
+"seed": 1082
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "",
 "name": "Third Region Net",
 "abbrev": "",
@@ -5525,12 +5510,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 84
+"seed": 1083
 },
 {
-"region": "EAN/3RN",
+"region": "3RN / EAN",
 "state": "",
 "name": "Third Region Net",
 "abbrev": "",
@@ -5539,13 +5524,13 @@ true
 "time": "2130",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager N3GE",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 85
+"seed": 1084
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "FL",
 "name": "Florida Phone Traffic Net",
 "abbrev": "",
@@ -5555,12 +5540,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager WC4FSU",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 86
+"seed": 1085
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "FL",
 "name": "Northern Florida ARES Net",
 "abbrev": "",
@@ -5570,12 +5555,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager WA4WES",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 87
+"seed": 1086
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "FL",
 "name": "Southwest Florida Traffic Net",
 "abbrev": "",
@@ -5585,12 +5570,12 @@ true
 "zone": "Eastern",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Alt. 145.170/136.5; Manager W2PAX",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 88
+"seed": 1087
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "FL",
 "name": "Tropical Florida All Sideband Traffic Net",
 "abbrev": "",
@@ -5600,12 +5585,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 7.238 summer; Manager W2PAX",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 89
+"seed": 1088
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "FL",
 "name": "All-Florida CW Traffic Net",
 "abbrev": "",
@@ -5615,12 +5600,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 7.117 summer; Manager KZ8Q",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 90
+"seed": 1089
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "FL",
 "name": "Seminole VHF Traffic Net",
 "abbrev": "",
@@ -5630,12 +5615,12 @@ true
 "zone": "Eastern",
 "days": "",
 "notes": "First monday of the month; Manager KG4QCD",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 91
+"seed": 1090
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "FL",
 "name": "Seminole VHF Traffic Net",
 "abbrev": "",
@@ -5645,12 +5630,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Except first monday; Manager KG4QCD",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 92
+"seed": 1091
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "FL",
 "name": "Northern Florida Phone Net",
 "abbrev": "",
@@ -5660,12 +5645,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 7.242 & 7.247; Manager N4QB",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 93
+"seed": 1092
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "GA",
 "name": "Georgia Cracker Net",
 "abbrev": "",
@@ -5675,12 +5660,12 @@ true
 "zone": "Eastern",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager AF4XZ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 94
+"seed": 1093
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "GA",
 "name": "Georgia Traffic Net",
 "abbrev": "",
@@ -5689,13 +5674,13 @@ true
 "time": "1300",
 "zone": "Eastern",
 "days": "Mon Tue Wed Thu Fri Sat",
-"notes": "Manager WA0CGZ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 95
+"seed": 1094
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "GA",
 "name": "Georgia SSB Net",
 "abbrev": "",
@@ -5704,13 +5689,13 @@ true
 "time": "2300",
 "zone": "UTC",
 "days": "Daily",
-"notes": "Manager KE4VPD",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager W4WTC",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 96
+"seed": 1095
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "GA",
 "name": "Georgia State Net",
 "abbrev": "",
@@ -5719,43 +5704,43 @@ true
 "time": "1900",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Manager K4GK",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager K4BAI",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 97
+"seed": 1096
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "GA",
-"name": "Georgia Traffic & Emergency Net",
+"name": "Georgia SSB Traffic and Emergency Net",
 "abbrev": "",
 "freq": "3.9825",
 "mode": "SSB",
 "time": "1915",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Manager KI4NGD",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager W4WTC",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 98
+"seed": 1097
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "GA",
-"name": "Georgia Training Net",
+"name": "Georgia CW Training Net",
 "abbrev": "",
 "freq": "3.549",
 "mode": "CW",
 "time": "2100",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager WE4GA",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 99
+"seed": 1098
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "GA",
 "name": "Georgia State Net",
 "abbrev": "",
@@ -5764,13 +5749,13 @@ true
 "time": "2200",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager K4BAI",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 100
+"seed": 1099
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "NC",
 "name": "North Carolina Morning Net",
 "abbrev": "",
@@ -5780,12 +5765,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager W3OJO",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 101
+"seed": 1100
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "NC",
 "name": "North Carolina Evening Net",
 "abbrev": "",
@@ -5795,12 +5780,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager WK4WC",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 102
+"seed": 1101
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "NC",
 "name": "Central Western Traffic Net",
 "abbrev": "",
@@ -5810,12 +5795,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager N4CNX",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 103
+"seed": 1102
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "NC",
 "name": "North Carolina SSB Net",
 "abbrev": "",
@@ -5825,12 +5810,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 104
+"seed": 1103
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "NC",
 "name": "Eastern NC Traffic Net",
 "abbrev": "",
@@ -5840,12 +5825,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager W4DNA",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 105
+"seed": 1104
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "NC",
 "name": "Piedmont Coastal Traffic Net",
 "abbrev": "",
@@ -5855,12 +5840,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager W4TTO",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 106
+"seed": 1105
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "NC/SC",
 "name": "Carolinas Net - Early",
 "abbrev": "",
@@ -5870,12 +5855,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager KC4PGN",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 107
+"seed": 1106
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "NC/SC",
 "name": "Carolinas Slow Net",
 "abbrev": "",
@@ -5885,12 +5870,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager KI4KZS",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 108
+"seed": 1107
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "NC/SC",
 "name": "Carolinas Net - Late",
 "abbrev": "",
@@ -5900,12 +5885,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager KC4PGN",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 109
+"seed": 1108
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "SC",
 "name": "South Carolina Traffic Net",
 "abbrev": "",
@@ -5915,12 +5900,27 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 110
+"seed": 1109
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
+"state": "VA",
+"name": "Virginia Fone Net",
+"abbrev": "",
+"freq": "3.947",
+"mode": "SSB",
+"time": "1600",
+"zone": "Eastern",
+"days": "Daily",
+"notes": "Manager W4GMF",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1110
+},
+{
+"region": "4RN / EAN",
 "state": "VA",
 "name": "Virginia Sideband Net",
 "abbrev": "VSBN",
@@ -5929,43 +5929,58 @@ true
 "time": "1800",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Manager KD4EAQ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager KK4PUX",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 111
+"seed": 1111
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "VA",
 "name": "Virginia CW Net",
 "abbrev": "VN",
-"freq": "3.569",
+"freq": "3.553",
 "mode": "CW",
 "time": "1900",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Manager KV4AN",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager N3SW",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 112
+"seed": 1112
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "VA",
-"name": "Virginia Late Net",
-"abbrev": "VLN",
+"name": "Virginia Fone Net",
+"abbrev": "",
 "freq": "3.947",
 "mode": "SSB",
-"time": "2200",
+"time": "1930",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager W4GMF",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 113
+"seed": 1113
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
+"state": "VA",
+"name": "Northern Virginia Traffic Net",
+"abbrev": "",
+"freq": "147.300",
+"mode": "FM",
+"time": "1930",
+"zone": "Eastern",
+"days": "Daily",
+"notes": "DC Metro; Bluemont VA repeater; Manager W8NO",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1114
+},
+{
+"region": "4RN / EAN",
 "state": "",
 "name": "Fourth Region Net",
 "abbrev": "",
@@ -5975,12 +5990,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 7.222; Manager KD4EAQ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 114
+"seed": 1115
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "",
 "name": "Fourth Region Net",
 "abbrev": "",
@@ -5990,12 +6005,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager N4CNX",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 115
+"seed": 1116
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "",
 "name": "Fourth Region Net",
 "abbrev": "",
@@ -6005,12 +6020,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Move to 7.117 IN spring; Manager WB4FLT",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 116
+"seed": 1117
 },
 {
-"region": "EAN/4RN",
+"region": "4RN / EAN",
 "state": "",
 "name": "Fourth Region Net",
 "abbrev": "",
@@ -6020,12 +6035,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Move to 7.117 IN spring; Manager WB4FLT",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 117
+"seed": 1118
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Michigan ACS",
 "abbrev": "",
@@ -6035,12 +6050,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager WB8TQZ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 118
+"seed": 1119
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Upper Peninsula Net",
 "abbrev": "",
@@ -6050,12 +6065,12 @@ true
 "zone": "Eastern",
 "days": "Sun",
 "notes": "Manager WA8DHB",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 119
+"seed": 1120
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Upper Peninsula Net",
 "abbrev": "UPN",
@@ -6065,12 +6080,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager WA8DHB; Also in your note \"Traffic Nets Found\"",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 120
+"seed": 1121
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Michigan ARPSC",
 "abbrev": "",
@@ -6079,28 +6094,28 @@ true
 "time": "1700",
 "zone": "Eastern",
 "days": "Sun",
-"notes": "Alt. 7.232; Manager WB8RCR",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Alt. 7.232",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 121
+"seed": 1122
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Michigan Net",
-"abbrev": "",
+"abbrev": "QMN",
 "freq": "3.563",
 "mode": "CW",
 "time": "1830",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Alt. 7.063 & 1.812; Manager K8BKM",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Alt. 7.063 & 1.812; Manager W8MK",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 122
+"seed": 1123
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Northern Lower Eastern Upper Peninsula Net",
 "abbrev": "",
@@ -6110,12 +6125,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 123
+"seed": 1124
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Michigan Traffic Net",
 "abbrev": "MTN",
@@ -6125,12 +6140,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 1.895; Manager WB8TQZ; Also in your note \"Traffic Nets Found\"",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "Not heard",
-"seed": 124
+"seed": 1125
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Great Lakes Emerg & Traffic Net",
 "abbrev": "GLETN",
@@ -6140,12 +6155,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager KD8ZCM; Also in your note \"Traffic Nets Found\"",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 125
+"seed": 1126
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Michigan Digital Traffic Net",
 "abbrev": "",
@@ -6155,12 +6170,12 @@ true
 "zone": "Eastern",
 "days": "Tue Thu Sat",
 "notes": "1KHZ waterfall spot; Manager N8LBF",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 126
+"seed": 1127
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Michigan VHF Traffic Net",
 "abbrev": "",
@@ -6170,12 +6185,12 @@ true
 "zone": "Eastern",
 "days": "Mon Wed Fri",
 "notes": "IRA linked system; Manager K8RDN",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 127
+"seed": 1128
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Thumb Mid-Michigan Traffic Net",
 "abbrev": "",
@@ -6185,27 +6200,27 @@ true
 "zone": "Eastern",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 128
+"seed": 1129
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Michigan Net",
-"abbrev": "",
+"abbrev": "QMN",
 "freq": "3.563",
 "mode": "CW",
 "time": "2200",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Alt. 7.063 & 1.812; Manager K8BKM",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Alt. 7.063 & 1.812; Manager W8MK",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 129
+"seed": 1130
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Southeastern Michigan Traffic Net",
 "abbrev": "SEMTN",
@@ -6214,13 +6229,13 @@ true
 "time": "2215",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Manager KD8QPF; Also in your note \"Traffic Nets Found\"",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager W8ROY; Also in your note \"Traffic Nets Found\"",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "Confirmed",
-"seed": 130
+"seed": 1131
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "OH",
 "name": "Ohio Single Sideband Net",
 "abbrev": "OSSBN",
@@ -6230,12 +6245,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 1.840, 3.968; Manager KC8WH; Also in your note \"Traffic Nets Found\" (Session 1)",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 131
+"seed": 1132
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "OH",
 "name": "Ohio Single Sideband Net",
 "abbrev": "OSSBN",
@@ -6245,12 +6260,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 1.840, 3.968; Manager KC8WH; Also in your note \"Traffic Nets Found\" (Session 2)",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "Confirmed",
-"seed": 132
+"seed": 1133
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "OH",
 "name": "Ohio Slow Net",
 "abbrev": "",
@@ -6260,27 +6275,27 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager N2LC",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 133
+"seed": 1134
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "OH",
-"name": "Northwest Ohio Traffic Net",
+"name": "Northwest Ohio Traffic and Training Net",
 "abbrev": "",
-"freq": "146.940 PL 103.5",
+"freq": "147.375 PL 103.5",
 "mode": "FM",
 "time": "1830",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Alt. 147.345/103.5; Manager N8TNV",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Alt. 146.610/103.5, 146.940/103.5; Manager KE8VJP",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 134
+"seed": 1135
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "OH",
 "name": "Buckeye Net",
 "abbrev": "",
@@ -6290,12 +6305,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager N2LC",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 135
+"seed": 1136
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "OH",
 "name": "Ohio Single Sideband Net",
 "abbrev": "OSSBN",
@@ -6305,12 +6320,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 1.840, 3.968; Manager KC8WH; Also in your note \"Traffic Nets Found\" (Session 3 (the RRI list has 18:45))",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 136
+"seed": 1137
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "OH",
 "name": "Central Ohio Traffic Net",
 "abbrev": "",
@@ -6320,12 +6335,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 146.760/123.0, 147.240/179.9, 147.510; Manager KV8Z",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 137
+"seed": 1138
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "OH",
 "name": "Tri-State Amateur Traffic Net",
 "abbrev": "",
@@ -6335,12 +6350,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager WG8Z",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 138
+"seed": 1139
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "OH",
 "name": "Tri-County Traffic and Training Net",
 "abbrev": "",
@@ -6350,12 +6365,12 @@ true
 "zone": "Eastern",
 "days": "Sun Tue Fri",
 "notes": "Manager WB8YYS",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 139
+"seed": 1140
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "OH",
 "name": "Burning River Traffic Net",
 "abbrev": "",
@@ -6365,12 +6380,12 @@ true
 "zone": "Eastern",
 "days": "Mon Thu Sat",
 "notes": "Manager KD8GXL",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 140
+"seed": 1141
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "OH",
 "name": "Buckeye Net",
 "abbrev": "",
@@ -6380,12 +6395,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager WB9LBI",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 141
+"seed": 1142
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "WV",
 "name": "West Virgina Net",
 "abbrev": "",
@@ -6395,12 +6410,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 142
+"seed": 1143
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "",
 "name": "Eighth Region Net",
 "abbrev": "",
@@ -6410,12 +6425,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 7.235; Manager ND8W",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 143
+"seed": 1144
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "",
 "name": "Eighth Region Net",
 "abbrev": "",
@@ -6425,12 +6440,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager ND8W",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 144
+"seed": 1145
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "",
 "name": "Eighth Region Net",
 "abbrev": "8RN",
@@ -6440,12 +6455,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager ND8W; Also in your note \"Traffic Nets Found\"",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 145
+"seed": 1146
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "",
 "name": "Eighth Region Net",
 "abbrev": "8RN",
@@ -6455,12 +6470,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Alt. 7.235; Manager ND8W; Also in your note \"Traffic Nets Found\" (Late net)",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 146
+"seed": 1147
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "",
 "name": "Eighth Region Net",
 "abbrev": "",
@@ -6470,12 +6485,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Cycle 4; Manager WB9LBI",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 147
+"seed": 1148
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "",
 "name": "Eighth Region Net",
 "abbrev": "",
@@ -6485,9 +6500,9 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Cycle 4; Manager WB9LBI",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 148
+"seed": 1149
 },
 {
 "region": "EAN",
@@ -6496,13 +6511,13 @@ true
 "abbrev": "",
 "freq": "7.243",
 "mode": "SSB",
-"time": "1930",
+"time": "1915",
 "zone": "UTC",
 "days": "Daily",
-"notes": "Manager KW1U",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager W8YS",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 149
+"seed": 1150
 },
 {
 "region": "EAN",
@@ -6514,13 +6529,13 @@ true
 "time": "2030",
 "zone": "Eastern",
 "days": "Daily",
-"notes": "Alt. 7.052, 7.108, 1.808; Manager KW1U",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Alt. 7.052, (7.108/7.112 during contests), 1.808; Manager KW1U",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 150
+"seed": 1151
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "AL",
 "name": "Alabama Traffic Net Mike",
 "abbrev": "",
@@ -6530,12 +6545,12 @@ true
 "zone": "Central",
 "days": "Sun",
 "notes": "Manager KI4ZZD",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 151
+"seed": 1152
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "AL",
 "name": "Alabama Day Net",
 "abbrev": "",
@@ -6545,12 +6560,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 152
+"seed": 1153
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "AL",
 "name": "Alabama Digital Emergency Net",
 "abbrev": "",
@@ -6560,12 +6575,12 @@ true
 "zone": "Central",
 "days": "Sun",
 "notes": "Alt. 7.100",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 153
+"seed": 1154
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "AL",
 "name": "Alabama Emergency Net",
 "abbrev": "",
@@ -6575,27 +6590,27 @@ true
 "zone": "Central",
 "days": "Sun",
 "notes": "Alt. 7.243",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 154
+"seed": 1155
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "AL",
 "name": "Alabama Traffic Net Mike",
 "abbrev": "",
 "freq": "3.965",
 "mode": "SSB",
-"time": "1830",
+"time": "1800",
 "zone": "Central",
 "days": "Daily",
-"notes": "Manager KI4ZZD",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager W4MJH",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 155
+"seed": 1156
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "AR",
 "name": "Arkansas Phone Net",
 "abbrev": "",
@@ -6605,12 +6620,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager W5DUG",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 156
+"seed": 1157
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "AR",
 "name": "Mockingbird Net",
 "abbrev": "",
@@ -6620,12 +6635,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 157
+"seed": 1158
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "AR",
 "name": "Arkansas Razorback Net",
 "abbrev": "",
@@ -6635,12 +6650,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Meets at 18:30 IN summer",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 158
+"seed": 1159
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "LA",
 "name": "Louisiana SSB Traffic Net",
 "abbrev": "",
@@ -6650,12 +6665,12 @@ true
 "zone": "Central",
 "days": "Sun Mon Wed Fri",
 "notes": "Also in your note \"Traffic Nets Found\"",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "Confirmed",
-"seed": 159
+"seed": 1160
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "LA",
 "name": "Southwest Traffic Net",
 "abbrev": "",
@@ -6665,12 +6680,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 160
+"seed": 1161
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "MS",
 "name": "Magnolia Section Net",
 "abbrev": "",
@@ -6680,12 +6695,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager KA5DON",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 161
+"seed": 1162
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "MS",
 "name": "Magnolia Section Net",
 "abbrev": "",
@@ -6695,12 +6710,12 @@ true
 "zone": "Central",
 "days": "Sun Sat",
 "notes": "Holidays too; Manager KA5DON",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 162
+"seed": 1163
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "MS",
 "name": "Mississippi Baptist Net",
 "abbrev": "",
@@ -6710,12 +6725,12 @@ true
 "zone": "UTC",
 "days": "Sun",
 "notes": "Manager KA5DON",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 163
+"seed": 1164
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "MS",
 "name": "Miss. Section Phone Net",
 "abbrev": "",
@@ -6725,12 +6740,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Alt. 7.238; Manager KA5DON",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 164
+"seed": 1165
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "MS",
 "name": "K5TAL American Legion Net",
 "abbrev": "",
@@ -6740,12 +6755,12 @@ true
 "zone": "UTC",
 "days": "Wed",
 "notes": "Manager KA5DON",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 165
+"seed": 1166
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "OK",
 "name": "Oklahoma Training Net",
 "abbrev": "",
@@ -6755,12 +6770,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 166
+"seed": 1167
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "OK",
 "name": "Oklahoma Sooner Traffic Net",
 "abbrev": "",
@@ -6770,12 +6785,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 167
+"seed": 1168
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TN",
 "name": "Tennessee Phone Net",
 "abbrev": "",
@@ -6785,12 +6800,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager WD4LAR",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 168
+"seed": 1169
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TN",
 "name": "Tennessee Phone Net",
 "abbrev": "",
@@ -6800,12 +6815,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager WD4LAR",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 169
+"seed": 1170
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TN",
 "name": "Tennessee Phone Net",
 "abbrev": "",
@@ -6815,12 +6830,12 @@ true
 "zone": "Central",
 "days": "Sun Sat",
 "notes": "Manager WD4LAR",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 170
+"seed": 1171
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TN",
 "name": "Tennessee Phone Net",
 "abbrev": "",
@@ -6830,12 +6845,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager WD4LAR",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 171
+"seed": 1172
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TX",
 "name": "Texas Traffic Net",
 "abbrev": "",
@@ -6844,13 +6859,13 @@ true
 "time": "0830",
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri Sat",
-"notes": "Manager W5RWP",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager KI5BGW",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 172
+"seed": 1173
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TX",
 "name": "7290 Traffic Net",
 "abbrev": "",
@@ -6860,12 +6875,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 173
+"seed": 1174
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TX",
 "name": "7290 Traffic Net",
 "abbrev": "",
@@ -6875,27 +6890,27 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 174
+"seed": 1175
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TX",
 "name": "Texas Traffic Net",
 "abbrev": "",
-"freq": "3.873",
+"freq": "7.285",
 "mode": "SSB",
 "time": "1830",
 "zone": "Central",
-"days": "Daily",
-"notes": "Manager WE5TXS",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"days": "Mon Tue Wed Thu Fri Sat",
+"notes": "Alt. 3.873; Manager KI5BGW",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 175
+"seed": 1176
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TX",
 "name": "Dallas/Ft. Worth Traffic Net",
 "abbrev": "",
@@ -6905,12 +6920,42 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager KC5FAZ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 176
+"seed": 1177
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
+"state": "TX",
+"name": "Houston Local Traffic Net",
+"abbrev": "",
+"freq": "146.940 PL 167.9",
+"mode": "FM",
+"time": "1830",
+"zone": "Central",
+"days": "Mon",
+"notes": "Manager KA9IKK",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1178
+},
+{
+"region": "5RN / CAN",
+"state": "TX",
+"name": "Houston Local Traffic Net",
+"abbrev": "",
+"freq": "147.000 PL 103.5",
+"mode": "FM",
+"time": "1830",
+"zone": "Central",
+"days": "Thu",
+"notes": "Manager KA9IKK",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1179
+},
+{
+"region": "5RN / CAN",
 "state": "TX",
 "name": "Texas State CW Net",
 "abbrev": "",
@@ -6920,12 +6965,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Alt. 3.593; Manager W5DY",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 177
+"seed": 1180
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TX",
 "name": "Travis Co. ARES",
 "abbrev": "",
@@ -6935,12 +6980,12 @@ true
 "zone": "Central",
 "days": "Sun",
 "notes": "Manager K5GM",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 178
+"seed": 1181
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TX",
 "name": "Texas Slow Net",
 "abbrev": "",
@@ -6950,12 +6995,12 @@ true
 "zone": "Central",
 "days": "Tue Thu Fri",
 "notes": "Manager KD5RQB",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 179
+"seed": 1182
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TX",
 "name": "Texas Slow Net",
 "abbrev": "",
@@ -6965,12 +7010,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 180
+"seed": 1183
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TX",
 "name": "Texas State CW Net",
 "abbrev": "",
@@ -6980,12 +7025,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Alt. 3.593; Manager W5DY",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 181
+"seed": 1184
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "TX",
 "name": "Dallas/Ft. Worth Traffic Net",
 "abbrev": "",
@@ -6995,12 +7040,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager KC5FAZ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 182
+"seed": 1185
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "",
 "name": "Fifth Region Net",
 "abbrev": "",
@@ -7010,12 +7055,12 @@ true
 "zone": "Central",
 "days": "Mon Wed Fri",
 "notes": "Manager WA4VGZ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 183
+"seed": 1186
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "",
 "name": "Fifth Region Net",
 "abbrev": "",
@@ -7025,12 +7070,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Alt. 3.595 & 7.108",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 184
+"seed": 1187
 },
 {
-"region": "CAN/5RN",
+"region": "5RN / CAN",
 "state": "",
 "name": "Fifth Region Net",
 "abbrev": "",
@@ -7040,12 +7085,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Alt. 3.595 & 7.108",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 185
+"seed": 1188
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "IL",
 "name": "North Central Phone Net",
 "abbrev": "",
@@ -7055,12 +7100,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager WB9EDL",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 186
+"seed": 1189
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "IL",
 "name": "Illinois Phone Net",
 "abbrev": "",
@@ -7070,12 +7115,12 @@ true
 "zone": "Central",
 "days": "Sun",
 "notes": "Manager AI9F",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 187
+"seed": 1190
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "IL",
 "name": "Illinois Phone Net",
 "abbrev": "",
@@ -7085,12 +7130,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager AI9F",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 188
+"seed": 1191
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "IL",
 "name": "Illinois Sideband Net",
 "abbrev": "",
@@ -7100,12 +7145,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager WB9QPM",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 189
+"seed": 1192
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "IL",
 "name": "Madison County Traffic Net",
 "abbrev": "",
@@ -7115,12 +7160,12 @@ true
 "zone": "Central",
 "days": "Sun",
 "notes": "Madison Co, IL; Manager AA9FQ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 190
+"seed": 1193
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "IL",
 "name": "Illinois Net",
 "abbrev": "",
@@ -7130,12 +7175,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Alt. 7.048 & 1.838; Manager WC9P",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 191
+"seed": 1194
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "IN",
 "name": "Indiana CW Traffic Net",
 "abbrev": "",
@@ -7145,12 +7190,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager K0TQ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 192
+"seed": 1195
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "IN",
 "name": "Indiana Traffic Net",
 "abbrev": "",
@@ -7160,12 +7205,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager WA5LOU",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 193
+"seed": 1196
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "IN",
 "name": "Indiana Radio Teletype Net",
 "abbrev": "",
@@ -7175,12 +7220,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "45 baud rtty; Manager W9BGJ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 194
+"seed": 1197
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "IN",
 "name": "Indiana Traffic Net",
 "abbrev": "",
@@ -7190,12 +7235,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager WA5LOU",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 195
+"seed": 1198
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "IN",
 "name": "Indiana Slow CW Net",
 "abbrev": "",
@@ -7205,12 +7250,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager WA9VBG",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 196
+"seed": 1199
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "IN",
 "name": "Indiana CW Traffic Net",
 "abbrev": "",
@@ -7220,12 +7265,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager K0TQ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 197
+"seed": 1200
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "IN",
 "name": "Indiana ARES Digital Net",
 "abbrev": "",
@@ -7235,12 +7280,42 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Olivia 8/500, 1500 HZ waterfall; Manager WB9FHP",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 198
+"seed": 1201
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
+"state": "KY",
+"name": "Kentucky Phone Net",
+"abbrev": "",
+"freq": "3.838",
+"mode": "SSB",
+"time": "0830",
+"zone": "Eastern",
+"days": "Mon Tue Wed Thu Fri",
+"notes": "",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1202
+},
+{
+"region": "9RN / CAN",
+"state": "KY",
+"name": "Kentucky Phone Net",
+"abbrev": "",
+"freq": "3.840",
+"mode": "SSB",
+"time": "0830",
+"zone": "Eastern",
+"days": "Sun Sat",
+"notes": "",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1203
+},
+{
+"region": "9RN / CAN",
 "state": "KY",
 "name": "Kentucky CW Traffic Net",
 "abbrev": "KYN",
@@ -7250,27 +7325,27 @@ true
 "zone": "Eastern",
 "days": "Sat",
 "notes": "Manager WB4ZDU",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 199
+"seed": 1204
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "KY",
-"name": "Madison County ARES",
+"name": "Kentucky Phone Net",
 "abbrev": "",
-"freq": "146.865 PL 192.8",
-"mode": "FM",
-"time": "1900",
+"freq": "3.816",
+"mode": "SSB",
+"time": "1800",
 "zone": "Eastern",
-"days": "Mon",
+"days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 200
+"seed": 1205
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "KY",
 "name": "Kentucky Emergency Net",
 "abbrev": "",
@@ -7280,177 +7355,27 @@ true
 "zone": "Eastern",
 "days": "Mon",
 "notes": "Manager KC4BQK",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 201
+"seed": 1206
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "KY",
-"name": "Jefferson County ARES",
+"name": "Kentucky Digital Emergency Net",
 "abbrev": "",
-"freq": "146.880 PL 100.0",
-"mode": "FM",
-"time": "1930",
-"zone": "Eastern",
-"days": "Tue",
-"notes": "Manager K4TXJ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 202
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Trimble Co./Oldham Co.",
-"abbrev": "",
-"freq": "147.390 PL 151.4",
-"mode": "FM",
-"time": "2000",
-"zone": "Eastern",
-"days": "Mon",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 203
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Woodford County ARES",
-"abbrev": "",
-"freq": "145.330",
-"mode": "FM",
-"time": "2000",
-"zone": "Eastern",
-"days": "Thu",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 204
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Kentucky District 7 ARES",
-"abbrev": "",
-"freq": "147.375 PL 123.0",
-"mode": "FM",
-"time": "2000",
-"zone": "Eastern",
-"days": "Thu",
-"notes": "Walton, KY; Manager AG4BC",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 205
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Po Boy Net",
-"abbrev": "",
-"freq": "146.610",
-"mode": "FM",
+"freq": "3.587",
+"mode": "Digital",
 "time": "2030",
 "zone": "Eastern",
 "days": "Mon",
-"notes": "Corbin, KY",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "THOR22; Manager KC4BQK",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 206
+"seed": 1207
 },
 {
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Anderson County ARES",
-"abbrev": "",
-"freq": "146.835 PL 107.2",
-"mode": "FM",
-"time": "2030",
-"zone": "Eastern",
-"days": "Thu",
-"notes": "Manager KI4TLY",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 207
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Harlan County ARES & Skywarn",
-"abbrev": "",
-"freq": "147.105 PL 103.5",
-"mode": "FM",
-"time": "2030",
-"zone": "Eastern",
-"days": "Sun",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 208
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Somerset ARES",
-"abbrev": "",
-"freq": "146.880 PL 77.0",
-"mode": "FM",
-"time": "2030",
-"zone": "Eastern",
-"days": "Tue",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 209
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Wilderness Trail Emergency Net",
-"abbrev": "",
-"freq": "146.715 PL 100.0",
-"mode": "FM",
-"time": "2030",
-"zone": "Eastern",
-"days": "Wed",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 210
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "PARC (Clark County)",
-"abbrev": "",
-"freq": "145.430 PL 203.5",
-"mode": "FM",
-"time": "2045",
-"zone": "Eastern",
-"days": "Thu",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 211
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Perry County ARES & Skywarn",
-"abbrev": "",
-"freq": "146.670 PL 103.5",
-"mode": "FM",
-"time": "2045",
-"zone": "Eastern",
-"days": "Sun",
-"notes": "Manager KA4AOU",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 212
-},
-{
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "KY",
 "name": "Kentucky CW Traffic Net",
 "abbrev": "KYN",
@@ -7460,132 +7385,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager WB4ZDU",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 213
+"seed": 1208
 },
 {
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Letcher County ARES & Skywarn",
-"abbrev": "",
-"freq": "145.350 PL 186.2",
-"mode": "FM",
-"time": "2100",
-"zone": "Eastern",
-"days": "Mon",
-"notes": "Manager N4QBE",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 214
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Kentucky Wide Area Net (I-75 Corridor)",
-"abbrev": "",
-"freq": "444.050 PL 100.0",
-"mode": "FM",
-"time": "2100",
-"zone": "Eastern",
-"days": "Thu",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 215
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Pike County ARES",
-"abbrev": "",
-"freq": "",
-"mode": "",
-"time": "2100",
-"zone": "Eastern",
-"days": "Thu",
-"notes": "E. KY pike; Manager WB4WAU",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 216
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Region 11 Skywarn",
-"abbrev": "",
-"freq": "146.925 PL 79.7",
-"mode": "FM",
-"time": "2100",
-"zone": "Eastern",
-"days": "Tue",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 217
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "East Kentucky ARES",
-"abbrev": "",
-"freq": "",
-"mode": "",
-"time": "2100",
-"zone": "Eastern",
-"days": "Tue",
-"notes": "E. KY floyd; Manager WB4CLW",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 218
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Stubblefield Repeater Club Net",
-"abbrev": "",
-"freq": "147.000 PL 173.8",
-"mode": "FM",
-"time": "2100",
-"zone": "Eastern",
-"days": "Wed",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 219
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Fayette County ARES",
-"abbrev": "",
-"freq": "147.120 PL 141.3",
-"mode": "FM",
-"time": "2100",
-"zone": "Eastern",
-"days": "Wed",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 220
-},
-{
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Kentucky Digital Emergency Net",
-"abbrev": "",
-"freq": "3.585",
-"mode": "Digital",
-"time": "2130",
-"zone": "Eastern",
-"days": "Mon",
-"notes": "PSK31; Manager KC4BQK",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 221
-},
-{
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "KY",
 "name": "KY",
 "abbrev": "KY",
@@ -7595,27 +7400,12 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 222
+"seed": 1209
 },
 {
-"region": "CAN/9RN",
-"state": "KY",
-"name": "Frankfort Emergency Net",
-"abbrev": "",
-"freq": "147.105 PL 107.2",
-"mode": "FM",
-"time": "",
-"zone": "Eastern",
-"days": "",
-"notes": "Alt. 147.240/100.0",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 223
-},
-{
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "WI",
 "name": "Badger Weather Net",
 "abbrev": "",
@@ -7625,12 +7415,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager W9IXG",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 224
+"seed": 1210
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "WI",
 "name": "Wisconsin ARES/RACES Net",
 "abbrev": "",
@@ -7640,12 +7430,12 @@ true
 "zone": "Central",
 "days": "Sun",
 "notes": "Manager WB9WKO",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 225
+"seed": 1211
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "WI",
 "name": "Badger Emergency Net",
 "abbrev": "",
@@ -7655,12 +7445,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Alt. 7.268; Manager NX9K",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 226
+"seed": 1212
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "WI",
 "name": "Wisconsin Sideband Net",
 "abbrev": "",
@@ -7670,12 +7460,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Alt. 3.982.5; Manager KN9P",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 227
+"seed": 1213
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "WI",
 "name": "Wisconsin Novice Net",
 "abbrev": "",
@@ -7685,12 +7475,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager KB9ROB",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 228
+"seed": 1214
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "WI",
 "name": "Wisconsin Slow Speed Net",
 "abbrev": "",
@@ -7700,12 +7490,12 @@ true
 "zone": "Central",
 "days": "Sun Tue Thu Fri",
 "notes": "Manager KB9ROB",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 229
+"seed": 1215
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "WI",
 "name": "Wisconsin Intrastate Net",
 "abbrev": "",
@@ -7715,12 +7505,27 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager WB9ICH",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 230
+"seed": 1216
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
+"state": "WI",
+"name": "Adams/Juneau CO ARES Net",
+"abbrev": "",
+"freq": "146.850 PL 123.0",
+"mode": "FM",
+"time": "1900",
+"zone": "Central",
+"days": "Wed",
+"notes": "Manager WD9HXC",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1217
+},
+{
+"region": "9RN / CAN",
 "state": "WI",
 "name": "Wisconsin Intrastate Net",
 "abbrev": "",
@@ -7730,12 +7535,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager W9RTP",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 231
+"seed": 1218
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "",
 "name": "Ninth Region Net",
 "abbrev": "",
@@ -7745,12 +7550,12 @@ true
 "zone": "Central",
 "days": "Mon Wed Fri",
 "notes": "Manager N9TU",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 232
+"seed": 1219
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "",
 "name": "Ninth Region Net",
 "abbrev": "",
@@ -7760,12 +7565,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager N9CK",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 233
+"seed": 1220
 },
 {
-"region": "CAN/9RN",
+"region": "9RN / CAN",
 "state": "",
 "name": "Ninth Region Net",
 "abbrev": "",
@@ -7775,12 +7580,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager N9CK",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 234
+"seed": 1221
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "IA",
 "name": "Iowa 75 Meter Net",
 "abbrev": "",
@@ -7790,12 +7595,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager KB0L",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 235
+"seed": 1222
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "IA",
 "name": "Iowa 75 Meter Net",
 "abbrev": "",
@@ -7805,12 +7610,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager K0DPL",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 236
+"seed": 1223
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "IA",
 "name": "Iowa Traffic and Emergency Net",
 "abbrev": "",
@@ -7820,12 +7625,12 @@ true
 "zone": "Central",
 "days": "Sun",
 "notes": "Manager WA0UIG",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 237
+"seed": 1224
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "IA",
 "name": "Iowa Tall Corn Net - Tlcn",
 "abbrev": "CW",
@@ -7835,12 +7640,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager WB0B",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 238
+"seed": 1225
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "IA",
 "name": "Iowa ARES Digital Net",
 "abbrev": "",
@@ -7850,12 +7655,12 @@ true
 "zone": "Central",
 "days": "Tue",
 "notes": "Olivia 8/500, 1500 HZ waterfall; Manager AE5EI",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 239
+"seed": 1226
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "IA",
 "name": "Iowa Tall Corn Net - Tlcn",
 "abbrev": "CW",
@@ -7865,12 +7670,12 @@ true
 "zone": "Central",
 "days": "Mon Wed Fri",
 "notes": "Manager AE5EI",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 240
+"seed": 1227
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "KS",
 "name": "Kansas Phone Net",
 "abbrev": "",
@@ -7880,12 +7685,12 @@ true
 "zone": "Central",
 "days": "Mon Wed Fri",
 "notes": "Manager K0RCJ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 241
+"seed": 1228
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "KS",
 "name": "Kansas Phone Net",
 "abbrev": "",
@@ -7895,12 +7700,12 @@ true
 "zone": "Central",
 "days": "Sun Sat",
 "notes": "Manager K0RCJ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 242
+"seed": 1229
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "KS",
 "name": "Kansas Sideband Net",
 "abbrev": "",
@@ -7910,12 +7715,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager K0RCJ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 243
+"seed": 1230
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "KS",
 "name": "Kansas CW Net",
 "abbrev": "",
@@ -7925,12 +7730,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager NB0Z",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 244
+"seed": 1231
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "KS",
 "name": "Kansas CW Net",
 "abbrev": "",
@@ -7940,12 +7745,42 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager NB0Z",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 245
+"seed": 1232
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
+"state": "MB",
+"name": "Manitoba Weather Net",
+"abbrev": "",
+"freq": "3.743",
+"mode": "SSB",
+"time": "0830",
+"zone": "Central",
+"days": "Daily",
+"notes": "",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1233
+},
+{
+"region": "10RN / CAN",
+"state": "MB",
+"name": "Manitoba Weather Net",
+"abbrev": "",
+"freq": "3.747",
+"mode": "SSB",
+"time": "1900",
+"zone": "Central",
+"days": "Daily",
+"notes": "",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1234
+},
+{
+"region": "10RN / CAN",
 "state": "MN",
 "name": "Pico Net",
 "abbrev": "",
@@ -7955,12 +7790,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 246
+"seed": 1235
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "MN",
 "name": "Minnesota Noon Phone Net",
 "abbrev": "",
@@ -7970,12 +7805,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager N0YR",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 247
+"seed": 1236
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "MN",
 "name": "Pico Net (Winters Only)",
 "abbrev": "",
@@ -7985,12 +7820,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 248
+"seed": 1237
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "MN",
 "name": "Minnesota Section Phone Net",
 "abbrev": "",
@@ -8000,12 +7835,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager WO0A",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 249
+"seed": 1238
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "MN",
 "name": "Minnesota Section CW Net",
 "abbrev": "",
@@ -8015,12 +7850,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager K0WPK",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 250
+"seed": 1239
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "MO",
 "name": "Missouri Traffic Net",
 "abbrev": "",
@@ -8030,12 +7865,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager KF4MXF",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 251
+"seed": 1240
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "MO",
 "name": "Missouri Section Net",
 "abbrev": "",
@@ -8045,12 +7880,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager K9ZTV",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 252
+"seed": 1241
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "MO",
 "name": "Missouri Section Net",
 "abbrev": "",
@@ -8060,12 +7895,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager K9ZTV",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 253
+"seed": 1242
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "ND",
 "name": "North Dakota Road & Weather Net",
 "abbrev": "",
@@ -8075,12 +7910,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager ND0CW",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 254
+"seed": 1243
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "ND",
 "name": "Dakota Amateur Traffic Association",
 "abbrev": "",
@@ -8090,12 +7925,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "17:00 IN winter; Manager ND0CW",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 255
+"seed": 1244
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "NE",
 "name": "West Nebraska Net",
 "abbrev": "",
@@ -8105,12 +7940,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager K0RRL",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 256
+"seed": 1245
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "NE",
 "name": "Nebraska Morning Phone Net",
 "abbrev": "",
@@ -8120,12 +7955,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager KA0DOC",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 257
+"seed": 1246
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "NE",
 "name": "Nebraska Cornhusker Net",
 "abbrev": "",
@@ -8135,12 +7970,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager K0CWW",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 258
+"seed": 1247
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "NE",
 "name": "Nebraska 40 Meter Sideband Net",
 "abbrev": "",
@@ -8150,12 +7985,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager N6RSH",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 259
+"seed": 1248
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "NE",
 "name": "Nebraska Storm Net",
 "abbrev": "",
@@ -8165,12 +8000,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager AG0L",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 260
+"seed": 1249
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "NE",
 "name": "Nebraska CW Traffic Net",
 "abbrev": "",
@@ -8180,12 +8015,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager AA0W",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 261
+"seed": 1250
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "SD",
 "name": "South Dakota Nqj Noon Net",
 "abbrev": "",
@@ -8195,12 +8030,12 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "Manager W0CLS",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 262
+"seed": 1251
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "SD",
 "name": "South Dakota Neo Evening Net",
 "abbrev": "",
@@ -8210,12 +8045,42 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Manager WA0ZWZ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 263
+"seed": 1252
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
+"state": "SK",
+"name": "Saskatchewan Weather Net",
+"abbrev": "",
+"freq": "3.753",
+"mode": "SSB",
+"time": "0900",
+"zone": "Central",
+"days": "Daily",
+"notes": "",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1253
+},
+{
+"region": "10RN / CAN",
+"state": "SK",
+"name": "Saskatchewan Weather Net",
+"abbrev": "",
+"freq": "3.735",
+"mode": "SSB",
+"time": "1900",
+"zone": "Central",
+"days": "Daily",
+"notes": "",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1254
+},
+{
+"region": "10RN / CAN",
 "state": "",
 "name": "Tenth Region Net",
 "abbrev": "",
@@ -8225,12 +8090,12 @@ true
 "zone": "Central",
 "days": "Mon Wed Fri",
 "notes": "Manager KC0YNS",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 264
+"seed": 1255
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "",
 "name": "Tenth Region Net",
 "abbrev": "",
@@ -8240,12 +8105,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 265
+"seed": 1256
 },
 {
-"region": "CAN/TEN",
+"region": "10RN / CAN",
 "state": "",
 "name": "Tenth Region Net",
 "abbrev": "",
@@ -8255,9 +8120,9 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 266
+"seed": 1257
 },
 {
 "region": "CAN",
@@ -8270,9 +8135,9 @@ true
 "zone": "Central",
 "days": "Mon Tue Wed Thu Fri Sat",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 267
+"seed": 1258
 },
 {
 "region": "CAN",
@@ -8285,9 +8150,9 @@ true
 "zone": "Central",
 "days": "Mon Wed Fri",
 "notes": "Alt. 14.340, 14.325 & 7.243; Manager N9TU",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 268
+"seed": 1259
 },
 {
 "region": "CAN",
@@ -8300,12 +8165,12 @@ true
 "zone": "Central",
 "days": "Daily",
 "notes": "Alt. 7.052, 3.595 & 7.108",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 269
+"seed": 1260
 },
 {
-"region": "WAN/6RN",
+"region": "6RN / WAN",
 "state": "CA",
 "name": "Golden Bear Traffic Net",
 "abbrev": "",
@@ -8315,12 +8180,12 @@ true
 "zone": "UTC",
 "days": "Daily",
 "notes": "Winter at 03:00 z",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 270
+"seed": 1261
 },
 {
-"region": "WAN/6RN",
+"region": "6RN / WAN",
 "state": "CA",
 "name": "Contra Costa Co. Emcomm Preparedness Net",
 "abbrev": "",
@@ -8330,12 +8195,12 @@ true
 "zone": "Pacific",
 "days": "Thu",
 "notes": "Alt. 3.888; Manager NI6A",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 271
+"seed": 1262
 },
 {
-"region": "WAN/6RN",
+"region": "6RN / WAN",
 "state": "CA",
 "name": "Northern California Net",
 "abbrev": "",
@@ -8345,12 +8210,12 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Manager WB6UZX",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 272
+"seed": 1263
 },
 {
-"region": "WAN/6RN",
+"region": "6RN / WAN",
 "state": "CA",
 "name": "Southern California Net",
 "abbrev": "",
@@ -8360,12 +8225,12 @@ true
 "zone": "Pacific",
 "days": "Mon Tue Wed Thu Fri",
 "notes": "Manager KI6BHB",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 273
+"seed": 1264
 },
 {
-"region": "WAN/6RN",
+"region": "6RN / WAN",
 "state": "CA",
 "name": "San Diego County Traffic Net",
 "abbrev": "",
@@ -8375,12 +8240,12 @@ true
 "zone": "Pacific",
 "days": "Tue Thu Sat",
 "notes": "San Diego, CA; Manager KD6YJB",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 274
+"seed": 1265
 },
 {
-"region": "WAN/6RN",
+"region": "6RN / WAN",
 "state": "CA",
 "name": "Los Angeles Net",
 "abbrev": "",
@@ -8390,12 +8255,12 @@ true
 "zone": "Pacific",
 "days": "Tue Thu",
 "notes": "LA Section; Email net mgr for freqs; Manager K6HTN",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 275
+"seed": 1266
 },
 {
-"region": "WAN/6RN",
+"region": "6RN / WAN",
 "state": "CA",
 "name": "Northern California Net",
 "abbrev": "",
@@ -8405,12 +8270,12 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Manager WB6UZX",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 276
+"seed": 1267
 },
 {
-"region": "WAN/6RN",
+"region": "6RN / WAN",
 "state": "CA",
 "name": "Southern California Net",
 "abbrev": "",
@@ -8420,12 +8285,12 @@ true
 "zone": "Pacific",
 "days": "Mon Wed Fri",
 "notes": "Manager KI6BHB",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 277
+"seed": 1268
 },
 {
-"region": "WAN/6RN",
+"region": "6RN / WAN",
 "state": "",
 "name": "Sixth Region Net",
 "abbrev": "",
@@ -8435,12 +8300,12 @@ true
 "zone": "Pacific",
 "days": "Tue Thu",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 278
+"seed": 1269
 },
 {
-"region": "WAN/6RN",
+"region": "6RN / WAN",
 "state": "",
 "name": "Sixth Region Net",
 "abbrev": "",
@@ -8450,12 +8315,12 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Manager K6HTN",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 279
+"seed": 1270
 },
 {
-"region": "WAN/6RN",
+"region": "6RN / WAN",
 "state": "",
 "name": "Sixth Region Net",
 "abbrev": "",
@@ -8465,12 +8330,12 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Manager K6HTN",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 280
+"seed": 1271
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "AK",
 "name": "Snipers Net",
 "abbrev": "",
@@ -8480,12 +8345,12 @@ true
 "zone": "UTC",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 281
+"seed": 1272
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "AK",
 "name": "The Interior Net",
 "abbrev": "",
@@ -8495,12 +8360,12 @@ true
 "zone": "UTC",
 "days": "Thu",
 "notes": "Fairbanks, AK; Alt. 146.940/103.5",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 282
+"seed": 1273
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "AK",
 "name": "Alaska Bush Net",
 "abbrev": "",
@@ -8510,12 +8375,12 @@ true
 "zone": "UTC",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 283
+"seed": 1274
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "AK",
 "name": "Alaska-Pacific Emergency Preparedness Net",
 "abbrev": "",
@@ -8525,12 +8390,12 @@ true
 "zone": "UTC",
 "days": "Mon Tue Wed Thu Fri",
 "notes": "16:30 IN summer; Manager KL7IQQ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 284
+"seed": 1275
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "AK",
 "name": "Alaska-PACNW CW Traffic Watch",
 "abbrev": "",
@@ -8540,27 +8405,57 @@ true
 "zone": "UTC",
 "days": "Daily",
 "notes": "Will QSY 10.115, 18.115 OR 21.115 on request; Manager AL7N",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 285
+"seed": 1276
 },
 {
-"region": "WAN/7RN",
-"state": "ID/MT",
-"name": "Idaho Farm Net",
+"region": "7RN / WAN",
+"state": "BC",
+"name": "British Columbia Emergency Net",
 "abbrev": "",
-"freq": "3.937",
+"freq": "3.652",
 "mode": "SSB",
 "time": "0200",
 "zone": "UTC",
 "days": "Daily",
-"notes": "Manager N7KFL",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager VE7XLH",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 286
+"seed": 1277
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
+"state": "BC",
+"name": "British Columbia Yukon Section Traffic Net",
+"abbrev": "",
+"freq": "3.720",
+"mode": "SSB",
+"time": "0230",
+"zone": "UTC",
+"days": "Daily",
+"notes": "Manager VE7GN",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1278
+},
+{
+"region": "7RN / WAN",
+"state": "BC",
+"name": "Surrey Emergency Program Amateur Radio",
+"abbrev": "",
+"freq": "147.360 PL 110.9",
+"mode": "FM",
+"time": "1930",
+"zone": "Pacific",
+"days": "Tue",
+"notes": "Surrey, Bc",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1279
+},
+{
+"region": "7RN / WAN",
 "state": "ID/MT",
 "name": "Idaho-Montana Net (Slow)",
 "abbrev": "",
@@ -8570,12 +8465,12 @@ true
 "zone": "UTC",
 "days": "Daily",
 "notes": "Manager WB6N",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 287
+"seed": 1280
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "ID/MT",
 "name": "Idaho Montana Net",
 "abbrev": "",
@@ -8585,12 +8480,12 @@ true
 "zone": "UTC",
 "days": "Daily",
 "notes": "Manager AI7H",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 288
+"seed": 1281
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "MT",
 "name": "Montana Traffic Net",
 "abbrev": "",
@@ -8600,12 +8495,12 @@ true
 "zone": "UTC",
 "days": "Daily",
 "notes": "Manager N7CMJ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 289
+"seed": 1282
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "OR",
 "name": "Beaver State Net",
 "abbrev": "",
@@ -8615,12 +8510,12 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "OR Section; Rri, arrl ARES net; Manager KK7TN",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 290
+"seed": 1283
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "OR",
 "name": "Oregon Emergency Net",
 "abbrev": "",
@@ -8630,27 +8525,12 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Independent net; Manager AG7K",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 291
+"seed": 1284
 },
 {
-"region": "WAN/7RN",
-"state": "OR",
-"name": "Northwest Oregon Traffic and Training Net",
-"abbrev": "",
-"freq": "145.270",
-"mode": "FM",
-"time": "1805",
-"zone": "Pacific",
-"days": "Daily",
-"notes": "Pdx Area; Rri, arrl local net; Manager W7EES",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 292
-},
-{
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "OR",
 "name": "Oregon Section Net",
 "abbrev": "",
@@ -8660,12 +8540,12 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "OR Section; Rri, arrl section net; Manager WS7L",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 293
+"seed": 1285
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "WA",
 "name": "Washington State Net",
 "abbrev": "",
@@ -8675,42 +8555,57 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Alt. 7.038 & 1.818; Manager N7YRT",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 294
+"seed": 1286
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
+"state": "WA",
+"name": "Washington Amateur Radio Traffic Sys.",
+"abbrev": "WARTS",
+"freq": "3.975",
+"mode": "SSB",
+"time": "1730",
+"zone": "Pacific",
+"days": "Daily",
+"notes": "Manager KG7SXF",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1287
+},
+{
+"region": "7RN / WAN",
 "state": "WA",
 "name": "Puget Sound Traffic System Net",
 "abbrev": "",
-"freq": "146.820 PL 103.4",
+"freq": "146.820 PL 103.5",
 "mode": "FM",
 "time": "1730",
 "zone": "Pacific",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 295
+"seed": 1288
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "WA",
-"name": "Washington State Arts",
+"name": "Columbia Basin Net",
 "abbrev": "",
-"freq": "3.975",
+"freq": "3.960",
 "mode": "SSB",
 "time": "1800",
 "zone": "Pacific",
 "days": "Daily",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager W7LEA",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 296
+"seed": 1289
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "WA",
 "name": "Washington State Net",
 "abbrev": "",
@@ -8720,27 +8615,12 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Alt. 7.038 & 1.818; Manager N7YRT",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 297
+"seed": 1290
 },
 {
-"region": "WAN/7RN",
-"state": "WA",
-"name": "Columbia Basin Net",
-"abbrev": "",
-"freq": "3.960",
-"mode": "SSB",
-"time": "1900",
-"zone": "Pacific",
-"days": "Daily",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 298
-},
-{
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "WA",
 "name": "Washington State Net",
 "abbrev": "",
@@ -8750,12 +8630,12 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Alt. 7.038 & 1.818",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 299
+"seed": 1291
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "WA/OR",
 "name": "Nw Single Sideband Net",
 "abbrev": "",
@@ -8765,12 +8645,12 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 300
+"seed": 1292
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "",
 "name": "Seventh Region Net",
 "abbrev": "",
@@ -8780,12 +8660,12 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Rri, NTS, alt. 7.235; Manager NW3D",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 301
+"seed": 1293
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "",
 "name": "Seventh Region Net",
 "abbrev": "",
@@ -8795,57 +8675,57 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Rri, NTS, alt. 3.925; Manager NW3D",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 302
+"seed": 1294
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "",
 "name": "Seventh Region Net",
 "abbrev": "",
-"freq": "3.569",
+"freq": "3.560",
 "mode": "CW",
-"time": "1830",
+"time": "1930",
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Alt. 7.042/1.860; Manager W7IZ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 303
+"seed": 1295
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "",
 "name": "Seventh Region Net",
 "abbrev": "",
 "freq": "3.565",
 "mode": "CW",
-"time": "2120",
+"time": "2130",
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Alt. 7.048",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 304
+"seed": 1296
 },
 {
-"region": "WAN/7RN",
+"region": "7RN / WAN",
 "state": "",
 "name": "Seventh Region Net",
 "abbrev": "",
-"freq": "3.569",
+"freq": "3.560",
 "mode": "CW",
 "time": "2200",
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Alt. 7.042/1.860; Manager W7IZ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 305
+"seed": 1297
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "AZ",
 "name": "Arizona Traffic & Emergency Net",
 "abbrev": "",
@@ -8855,12 +8735,12 @@ true
 "zone": "Mountain",
 "days": "Daily",
 "notes": "Winter at 17:30 MST; Manager KF7GC",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 306
+"seed": 1298
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "AZ/NM",
 "name": "Saguaro NTS Net",
 "abbrev": "",
@@ -8870,12 +8750,12 @@ true
 "zone": "UTC",
 "days": "Daily",
 "notes": "Manager W7FSC",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 307
+"seed": 1299
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "AZ/NM",
 "name": "Saguaro NTS Net",
 "abbrev": "",
@@ -8885,12 +8765,12 @@ true
 "zone": "Mountain",
 "days": "Daily",
 "notes": "See www . eaars . com; Manager W7FSC",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 308
+"seed": 1300
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "CO",
 "name": "Colorado ARES Hf Net",
 "abbrev": "",
@@ -8900,12 +8780,12 @@ true
 "zone": "Mountain",
 "days": "Sun",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 309
+"seed": 1301
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "CO",
 "name": "Colorado Traffic Net",
 "abbrev": "",
@@ -8915,12 +8795,12 @@ true
 "zone": "Mountain",
 "days": "Daily",
 "notes": "Alt. 147.540/156.7, 441.225/156.7, 3.989, 7.230; Manager WA3QLW",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 310
+"seed": 1302
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "CO",
 "name": "Colorado Columbine Net",
 "abbrev": "",
@@ -8930,12 +8810,12 @@ true
 "zone": "Mountain",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 311
+"seed": 1303
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "NM",
 "name": "New Mexico Breakfast Club Net",
 "abbrev": "",
@@ -8945,12 +8825,12 @@ true
 "zone": "Mountain",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 312
+"seed": 1304
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "NM",
 "name": "New Mexico Roadrunner Net",
 "abbrev": "",
@@ -8959,13 +8839,13 @@ true
 "time": "0100",
 "zone": "UTC",
 "days": "Daily",
-"notes": "Manager KF5MEF",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager KJ5KL",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 313
+"seed": 1305
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "UT",
 "name": "Beehive Utah Net",
 "abbrev": "",
@@ -8974,28 +8854,28 @@ true
 "time": "1230",
 "zone": "Mountain",
 "days": "Daily",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager NA7G",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 314
+"seed": 1306
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "UT",
 "name": "Utah Code Net (Slow)",
 "abbrev": "",
-"freq": "3.570",
+"freq": "3.565",
 "mode": "CW",
 "time": "1930",
 "zone": "Mountain",
 "days": "Daily",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager NA7G",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 315
+"seed": 1307
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "WY",
 "name": "Wyoming Cowboy Net",
 "abbrev": "",
@@ -9005,12 +8885,12 @@ true
 "zone": "UTC",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 316
+"seed": 1308
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "",
 "name": "Twelfth Region Net",
 "abbrev": "",
@@ -9020,12 +8900,12 @@ true
 "zone": "Mountain",
 "days": "Daily",
 "notes": "Manager WB7S",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 317
+"seed": 1309
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "",
 "name": "High Noon Net",
 "abbrev": "",
@@ -9035,84 +8915,69 @@ true
 "zone": "Mountain",
 "days": "Daily",
 "notes": "Manager N5FLD",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 318
+"seed": 1310
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "",
 "name": "Twelfth Region Net",
 "abbrev": "",
-"freq": "7.233",
+"freq": "7.240",
 "mode": "SSB",
 "time": "1600",
-"zone": "Mountain",
-"days": "Mon Tue Wed Thu Fri Sat",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 319
-},
-{
-"region": "WAN/TWN",
-"state": "",
-"name": "Twelfth Region Net",
-"abbrev": "",
-"freq": "7.228",
-"mode": "SSB",
-"time": "1600",
-"zone": "Mountain",
-"days": "Sun",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
-"status": "",
-"seed": 320
-},
-{
-"region": "WAN/TWN",
-"state": "",
-"name": "Twelfth Region Net",
-"abbrev": "",
-"freq": "7.0625",
-"mode": "CW",
-"time": "2030",
 "zone": "Mountain",
 "days": "Daily",
-"notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Manager K7BWO",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 321
+"seed": 1311
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
+"state": "",
+"name": "Mountain States Net",
+"abbrev": "",
+"freq": "3.565",
+"mode": "CW",
+"time": "2000",
+"zone": "Mountain",
+"days": "Daily",
+"notes": "Manager K7JHM",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
+"status": "",
+"seed": 1312
+},
+{
+"region": "12RN / WAN",
 "state": "",
 "name": "Twelfth Region Net",
 "abbrev": "",
-"freq": "3.570",
+"freq": "3.565",
 "mode": "CW",
 "time": "2030",
 "zone": "Mountain",
 "days": "Daily",
 "notes": "Alt. 7.063; Manager NA7G",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 322
+"seed": 1313
 },
 {
-"region": "WAN/TWN",
+"region": "12RN / WAN",
 "state": "",
 "name": "Twelfth Region Net",
 "abbrev": "",
-"freq": "3.570",
+"freq": "3.565",
 "mode": "CW",
 "time": "2200",
 "zone": "Mountain",
 "days": "Daily",
 "notes": "Alt. 7.063; Manager NA7G",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 323
+"seed": 1314
 },
 {
 "region": "WAN",
@@ -9125,9 +8990,9 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 324
+"seed": 1315
 },
 {
 "region": "WAN",
@@ -9140,9 +9005,9 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Alt. 7.265; Manager W7TVA",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 325
+"seed": 1316
 },
 {
 "region": "WAN",
@@ -9155,9 +9020,9 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "Alt. 7.265; Manager KV7L",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 326
+"seed": 1317
 },
 {
 "region": "WAN",
@@ -9170,9 +9035,9 @@ true
 "zone": "Pacific",
 "days": "Mon Wed Fri",
 "notes": "Manager K0MEL",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 327
+"seed": 1318
 },
 {
 "region": "WAN",
@@ -9185,9 +9050,9 @@ true
 "zone": "Pacific",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 328
+"seed": 1319
 },
 {
 "region": "WAN",
@@ -9199,10 +9064,10 @@ true
 "time": "2030",
 "zone": "Pacific",
 "days": "Daily",
-"notes": "Alt. 7.052; Manager K6YR",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Alt. 7.052 (summer); Manager K6YR",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 329
+"seed": 1320
 },
 {
 "region": "Independent",
@@ -9214,10 +9079,10 @@ true
 "time": "0100",
 "zone": "UTC",
 "days": "Daily",
-"notes": "Covers EAN & CAN",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"notes": "Covers EAN & CAN; Manager N3STP",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 330
+"seed": 1321
 },
 {
 "region": "Independent",
@@ -9230,9 +9095,9 @@ true
 "zone": "UTC",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 331
+"seed": 1322
 },
 {
 "region": "Independent",
@@ -9245,9 +9110,9 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager K4ZQ",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 332
+"seed": 1323
 },
 {
 "region": "Independent",
@@ -9260,9 +9125,9 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager W9UCR",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 333
+"seed": 1324
 },
 {
 "region": "Independent",
@@ -9275,9 +9140,9 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 334
+"seed": 1325
 },
 {
 "region": "Independent",
@@ -9290,9 +9155,9 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 335
+"seed": 1326
 },
 {
 "region": "Independent",
@@ -9305,9 +9170,9 @@ true
 "zone": "Eastern",
 "days": "Daily",
 "notes": "Manager K4EDX",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 336
+"seed": 1327
 },
 {
 "region": "Independent",
@@ -9320,9 +9185,9 @@ true
 "zone": "Eastern",
 "days": "Tue Thu",
 "notes": "",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 337
+"seed": 1328
 },
 {
 "region": "IATN",
@@ -9335,9 +9200,9 @@ true
 "zone": "",
 "days": "Daily",
 "notes": "Nights",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 338
+"seed": 1329
 },
 {
 "region": "IATN",
@@ -9350,9 +9215,9 @@ true
 "zone": "",
 "days": "Daily",
 "notes": "Nights",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 339
+"seed": 1330
 },
 {
 "region": "IATN",
@@ -9365,9 +9230,9 @@ true
 "zone": "",
 "days": "Daily",
 "notes": "Nights",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 340
+"seed": 1331
 },
 {
 "region": "IATN",
@@ -9380,9 +9245,9 @@ true
 "zone": "",
 "days": "Daily",
 "notes": "Nights",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 341
+"seed": 1332
 },
 {
 "region": "IATN",
@@ -9395,9 +9260,9 @@ true
 "zone": "",
 "days": "Daily",
 "notes": "All day",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 342
+"seed": 1333
 },
 {
 "region": "IATN",
@@ -9410,9 +9275,9 @@ true
 "zone": "",
 "days": "Daily",
 "notes": "Days",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 343
+"seed": 1334
 },
 {
 "region": "IATN",
@@ -9425,9 +9290,9 @@ true
 "zone": "",
 "days": "Daily",
 "notes": "Days",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 344
+"seed": 1335
 },
 {
 "region": "IATN",
@@ -9440,9 +9305,9 @@ true
 "zone": "",
 "days": "Daily",
 "notes": "Days",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 345
+"seed": 1336
 },
 {
 "region": "IATN",
@@ -9455,9 +9320,9 @@ true
 "zone": "",
 "days": "Daily",
 "notes": "Days",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 346
+"seed": 1337
 },
 {
 "region": "IATN",
@@ -9470,9 +9335,9 @@ true
 "zone": "",
 "days": "Daily",
 "notes": "Days",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 347
+"seed": 1338
 },
 {
 "region": "IATN",
@@ -9485,12 +9350,12 @@ true
 "zone": "",
 "days": "Daily",
 "notes": "Days",
-"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Oct 1 2024",
+"source": "RRI Affiliated & Non-Affiliated Traffic Nets list, Nov 6 2026",
 "status": "",
-"seed": 348
+"seed": 1339
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "WV",
 "name": "West Virginia Midday Net",
 "abbrev": "",
@@ -9505,7 +9370,7 @@ true
 "seed": 349
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "MI",
 "name": "Michigan Amateur Communications System",
 "abbrev": "MACS",
@@ -9535,7 +9400,7 @@ true
 "seed": 351
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "",
 "name": "8 Region Traffic Net SSB",
 "abbrev": "8RN",
@@ -9550,7 +9415,7 @@ true
 "seed": 352
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "",
 "name": "8th Region Net - Early",
 "abbrev": "8RN",
@@ -9565,7 +9430,7 @@ true
 "seed": 353
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "",
 "name": "8th Region Net - Late",
 "abbrev": "8RN",
@@ -9580,7 +9445,7 @@ true
 "seed": 354
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "WV",
 "name": "West Virginia Fone Net",
 "abbrev": "WVFN",
@@ -9595,7 +9460,7 @@ true
 "seed": 355
 },
 {
-"region": "EAN/8RN",
+"region": "8RN / EAN",
 "state": "WV",
 "name": "West Virginia CW Net - Early",
 "abbrev": "",
@@ -9608,6 +9473,201 @@ true
 "source": "Your note \"Traffic Nets Found\"",
 "status": "",
 "seed": 356
+},
+{
+"region": "11RN / EAN",
+"state": "ON",
+"name": "Ontario Phone Net",
+"abbrev": "OPN",
+"freq": "3.742",
+"mode": "SSB",
+"time": "1900",
+"zone": "Eastern",
+"days": "Daily",
+"notes": "Ontario Section NTS net; passes formal NTS traffic in and out of Ontario",
+"source": "Ontario Phone Net website (ontariophonenet.wordpress.com)",
+"status": "",
+"seed": 2001
+},
+{
+"region": "11RN / EAN",
+"state": "ON",
+"name": "Ontario Amateur Radio Service Net",
+"abbrev": "ONTARS",
+"freq": "3.755",
+"mode": "SSB",
+"time": "0700",
+"zone": "Eastern",
+"days": "Daily",
+"notes": "Runs 7 AM to 6 PM",
+"source": "RAC Canadian amateur radio nets list (rac.ca/Nets), Dec 2026",
+"status": "",
+"seed": 2002
+},
+{
+"region": "11RN / EAN",
+"state": "ON",
+"name": "CANAM Net",
+"abbrev": "",
+"freq": "7.135",
+"mode": "SSB",
+"time": "0915",
+"zone": "Eastern",
+"days": "Daily",
+"notes": "Traffic net",
+"source": "RAC Canadian amateur radio nets list (rac.ca/Nets), Dec 2026",
+"status": "",
+"seed": 2003
+},
+{
+"region": "11RN / EAN",
+"state": "QC",
+"name": "Quebec Net (French)",
+"abbrev": "",
+"freq": "3.780",
+"mode": "SSB",
+"time": "1900",
+"zone": "Eastern",
+"days": "Daily",
+"notes": "",
+"source": "RAC Canadian amateur radio nets list (rac.ca/Nets), Dec 2026",
+"status": "",
+"seed": 2004
+},
+{
+"region": "11RN / EAN",
+"state": "NS",
+"name": "Maritime HF Net",
+"abbrev": "",
+"freq": "3.750",
+"mode": "SSB",
+"time": "1900",
+"zone": "Atlantic",
+"days": "Daily",
+"notes": "Maritime provinces",
+"source": "RAC Canadian amateur radio nets list (rac.ca/Nets), Dec 2026",
+"status": "",
+"seed": 2005
+},
+{
+"region": "11RN / EAN",
+"state": "NS",
+"name": "Atlantic Provinces Net",
+"abbrev": "APN",
+"freq": "3.654",
+"mode": "CW",
+"time": "1900",
+"zone": "Eastern",
+"days": "Daily",
+"notes": "Older list; not confirmed on a current list",
+"source": "VE3GNA traffic nets page (ve3gna.tripod.com)",
+"status": "",
+"seed": 2006
+},
+{
+"region": "11RN / EAN",
+"state": "NL",
+"name": "VO Evening Traffic Net",
+"abbrev": "",
+"freq": "3.740",
+"mode": "SSB",
+"time": "2230",
+"zone": "UTC",
+"days": "",
+"notes": "7:00 PM Newfoundland time; LSB",
+"source": "RAC Canadian amateur radio nets list (rac.ca/Nets), Dec 2026",
+"status": "",
+"seed": 2007
+},
+{
+"region": "11RN / EAN",
+"state": "NL",
+"name": "Cod Jigger Net",
+"abbrev": "",
+"freq": "7.085",
+"mode": "SSB",
+"time": "1300",
+"zone": "UTC",
+"days": "",
+"notes": "9:30 AM Newfoundland time; alt. 3.740 LSB",
+"source": "RAC Canadian amateur radio nets list (rac.ca/Nets), Dec 2026",
+"status": "",
+"seed": 2008
+},
+{
+"region": "Independent",
+"state": "",
+"name": "Trans-Provincial Net",
+"abbrev": "",
+"freq": "7.100",
+"mode": "SSB",
+"time": "0800",
+"zone": "Eastern",
+"days": "Mon Tue Wed Thu Fri",
+"notes": "Canada-wide; runs 8 AM to 5 PM Eastern",
+"source": "RAC Canadian amateur radio nets list (rac.ca/Nets), Dec 2026",
+"status": "",
+"seed": 2009
+},
+{
+"region": "Independent",
+"state": "",
+"name": "Canadian Amateur Radio Aurora Net",
+"abbrev": "",
+"freq": "7.100",
+"mode": "SSB",
+"time": "2300",
+"zone": "UTC",
+"days": "Daily",
+"notes": "Canada-wide; US check-ins on CW; evening session on Sundays",
+"source": "RAC Canadian amateur radio nets list (rac.ca/Nets), Dec 2026; K7BFL Western nets list",
+"status": "",
+"seed": 2010
+},
+{
+"region": "7RN / WAN",
+"state": "AB",
+"name": "Alberta Traffic Net",
+"abbrev": "ATN",
+"freq": "3.685",
+"mode": "CW",
+"time": "1730",
+"zone": "Mountain",
+"days": "Daily",
+"notes": "Off during summer; manager VE6CPP",
+"source": "K7BFL Western traffic nets list (www.qsl.net/nwnets)",
+"status": "",
+"seed": 2011
+},
+{
+"region": "7RN / WAN",
+"state": "AB",
+"name": "Alberta Public Service Net",
+"abbrev": "",
+"freq": "3.700",
+"mode": "SSB",
+"time": "1830",
+"zone": "Mountain",
+"days": "Daily",
+"notes": "Manager VE7GBO",
+"source": "K7BFL Western traffic nets list (www.qsl.net/nwnets)",
+"status": "",
+"seed": 2012
+},
+{
+"region": "7RN / WAN",
+"state": "BC",
+"name": "BC Public Service Corps Net",
+"abbrev": "",
+"freq": "3.729",
+"mode": "SSB",
+"time": "1730",
+"zone": "Pacific",
+"days": "Daily",
+"notes": "0130 UTC in summer",
+"source": "RAC Canadian amateur radio nets list (rac.ca/Nets), Dec 2026",
+"status": "",
+"seed": 2013
 }
 ]
 }

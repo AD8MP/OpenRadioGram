@@ -15,7 +15,7 @@
 
 using namespace py;
 
-const QString APP_TITLE = QStringLiteral("OpenRadioGram Ver 1.70.0");
+const QString APP_TITLE = QStringLiteral("OpenRadioGram Ver 1.70.1");
 const QString DB_FILE_NAME = QStringLiteral("arrl_radiograms.db");
 // (settings file keeps its earlier name so the saved data file location is not lost)
 const QString CONFIG_PATH = QDir::homePath() + QStringLiteral("/.open_radio_gram_editor.json");

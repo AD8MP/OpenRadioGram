@@ -457,6 +457,7 @@ struct NetsTab {
         fill(f_mode, "All modes", modes);
         update_net_names();
         show_rows();
+        size_fields();
     }
 
     bool matches(const Rec &r) {
@@ -1378,6 +1379,47 @@ struct NetsTab {
         app->setStatus(QString("Check sources: %1 updated, %2 added, %3 noted").arg(nu).arg(na).arg(nd + ng));
     }
 
+    // ---- widths: each list column and box fits its longest entry plus 25%; Notes gets the rest
+    void size_fields() {
+        auto longest = [this](std::initializer_list<const char *> keys, int at_least) {
+            int n = at_least;
+            for (const Rec &r : rows)
+                for (const char *k : keys) n = std::max<int>(n, r.value(k).size());
+            return n;
+        };
+        auto chars = [](QWidget *w, int n, int extra) {
+            QFontMetrics fm(w->font());
+            int px = int(std::ceil(n * 1.25 * fm.averageCharWidth())) + extra;
+            w->setFixedWidth(px);
+        };
+        // the form
+        chars(region, longest({"region"}, 10), 34);
+        chars(state, longest({"state"}, 5), 34);
+        chars(abbrev, longest({"abbrev"}, 6), 12);
+        chars(name, longest({"name"}, 20), 12);
+        chars(freq, longest({"freq"}, 10), 12);
+        chars(mode, longest({"mode"}, 7), 34);
+        chars(time, 5, 12);
+        int zl = 0;
+        for (const auto &z : ZONES) zl = std::max<int>(zl, z.first.size());
+        chars(zone, zl, 34);
+        int sl = 0;
+        for (int i = 0; i < status->count(); ++i) sl = std::max<int>(sl, status->itemText(i).size());
+        chars(status, std::max(sl, longest({"status"}, 0)), 34);
+        chars(contacted, 10, 12);
+        chars(source, longest({"source"}, 20), 12);
+        chars(link, longest({"link"}, 30), 12);
+        // the list: header or longest cell, plus 25%
+        QFontMetrics fm(table->font());
+        QFontMetrics hm(table->horizontalHeader()->font());
+        for (int c = 0; c < table->columnCount() - 1; ++c) {   // the last column (Notes) stretches
+            int w = hm.horizontalAdvance(table->horizontalHeaderItem(c)->text()) + 24;
+            for (int i = 0; i < table->rowCount(); ++i)
+                if (QTableWidgetItem *it = table->item(i, c)) w = std::max(w, int(fm.horizontalAdvance(it->text()) * 1.25) + 12);
+            table->setColumnWidth(c, w);
+        }
+    }
+
     void selected() {
         int row = table->currentRow();
         if (row < 0 || !table->item(row, 0) || !table->item(row, 0)->isSelected()) return;
@@ -1396,7 +1438,7 @@ QWidget *labelled(const QString &text, QWidget *w, QGridLayout *g, int row, int 
     auto *l = new QLabel(text);
     l->setBuddy(w);
     g->addWidget(l, row, col, Qt::AlignRight);
-    g->addWidget(w, row, col + 1, 1, span);
+    g->addWidget(w, row, col + 1, 1, span, Qt::AlignLeft);
     return w;
 }
 } // namespace
@@ -1464,7 +1506,14 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     split->addWidget(t->table);
 
     auto *box = new QGroupBox("Net");
-    auto *g = new QGridLayout(box);
+    auto *boxcol = new QVBoxLayout(box);
+    auto *formrow = new QHBoxLayout;
+    boxcol->addLayout(formrow, 1);
+    auto *left = new QWidget;
+    left->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Preferred);
+    auto *g = new QGridLayout(left);
+    g->setContentsMargins(0, 0, 0, 0);
+    formrow->addWidget(left, 0, Qt::AlignTop);
     t->region = new QComboBox;
     t->region->setEditable(true);
     t->region->setMinimumContentsLength(12);
@@ -1501,8 +1550,10 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     t->your_time = new QLabel;
     t->status = new QComboBox;
     t->status->setEditable(true);
-    t->status->addItems({"", "Confirmed", "Not heard"});
-    t->status->setToolTip("Confirmed: you heard or checked in to it at this time and frequency. Not heard: you listened and it was not there");
+    t->status->addItems({"", "Confirmed", "NTS Confirmed", "Not heard", "Non-NTS Net"});
+    t->status->setToolTip("Confirmed: you heard or checked in to it at this time and frequency. NTS Confirmed: confirmed, "
+                          "and it handles NTS traffic. Not heard: you listened and it was not there. Non-NTS Net: it meets, "
+                          "but is not part of the NTS");
     t->contacted = new QLineEdit;
     t->contacted->setMaximumWidth(110);
     t->contacted->setToolTip("The last date you checked in, mm/dd/yyyy");
@@ -1515,22 +1566,31 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     t->log_info = new QLabel;
     t->notes = new QPlainTextEdit;
     t->notes->setTabChangesFocus(true);
-    t->notes->setMaximumHeight(70);
+    t->notes->setMinimumHeight(60);
 
-    labelled("Region", t->region, g, 0, 0);
-    labelled("State", t->state, g, 0, 2);
-    labelled("Acronym", t->abbrev, g, 0, 4);
-    labelled("Net name", t->name, g, 1, 0, 5);
-    labelled("Frequency", t->freq, g, 2, 0);
-    labelled("Mode", t->mode, g, 2, 2);
-    auto *trow = new QHBoxLayout;
-    trow->addWidget(t->time);
-    trow->addWidget(t->zone);
-    trow->addWidget(t->your_time, 1);
-    auto *tw = new QWidget;
-    tw->setLayout(trow);
-    trow->setContentsMargins(0, 0, 0, 0);
-    labelled("Start time", tw, g, 3, 0, 5);
+    // one row per line: label, then its boxes at their own widths
+    auto line = [](std::initializer_list<QPair<QString, QWidget *>> parts, bool stretch = true) {
+        auto *w = new QWidget;
+        auto *h = new QHBoxLayout(w);
+        h->setContentsMargins(0, 0, 0, 0);
+        bool first = true;
+        for (const auto &[lbl, wid] : parts) {
+            if (!lbl.isEmpty()) {
+                if (!first) h->addSpacing(12);
+                auto *l = new QLabel(lbl);
+                l->setBuddy(wid);
+                h->addWidget(l);
+            }
+            h->addWidget(wid);
+            first = false;
+        }
+        if (stretch) h->addStretch(1);
+        return w;
+    };
+    labelled("Region", line({{"", t->region}, {"State", t->state}, {"Acronym", t->abbrev}}), g, 0, 0);
+    labelled("Net name", t->name, g, 1, 0);
+    labelled("Frequency", line({{"", t->freq}, {"Mode", t->mode}}), g, 2, 0);
+    labelled("Start time", line({{"", t->time}, {"", t->zone}, {"", t->your_time}}), g, 3, 0);
     auto *drow = new QHBoxLayout;
     drow->setContentsMargins(0, 0, 0, 0);
     t->daily = new QCheckBox("Daily");
@@ -1543,51 +1603,28 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     drow->addStretch(1);
     auto *dw = new QWidget;
     dw->setLayout(drow);
-    labelled("Days", dw, g, 4, 0, 5);
-    auto *crow = new QHBoxLayout;
-    crow->setContentsMargins(0, 0, 0, 0);
-    crow->addWidget(t->star);
-    crow->addSpacing(16);
-    crow->addWidget(new QLabel("Status"));
-    crow->addWidget(t->status);
-    crow->addSpacing(16);
-    crow->addWidget(new QLabel("Checked in"));
-    crow->addWidget(t->contacted);
+    labelled("Days", dw, g, 4, 0);
     auto *today = new QPushButton("Today");
     today->setToolTip("Put today's date in Checked in");
-    crow->addWidget(today);
-    crow->addSpacing(16);
-    crow->addWidget(new QLabel("Source"));
-    crow->addWidget(t->source, 1);
-    auto *cw = new QWidget;
-    cw->setLayout(crow);
-    labelled("", cw, g, 5, 0, 5);
-    auto *lrow = new QHBoxLayout;
-    lrow->setContentsMargins(0, 0, 0, 0);
-    lrow->addWidget(t->link, 1);
+    labelled("Status", line({{"", t->status}, {"", t->star}, {"Checked in", t->contacted}, {"", today}}), g, 5, 0);
+    labelled("Source", t->source, g, 6, 0);
     auto *b_open = new QPushButton("Open");
     b_open->setToolTip("Open the web page in your browser");
-    lrow->addWidget(b_open);
-    auto *lw = new QWidget;
-    lw->setLayout(lrow);
-    labelled("Web page", lw, g, 6, 0, 5);
-    auto *krow = new QHBoxLayout;
-    krow->setContentsMargins(0, 0, 0, 0);
+    labelled("Web page", line({{"", t->link}, {"", b_open}}), g, 7, 0);
     t->b_log = new QPushButton("Log check-in...");
     t->b_log->setToolTip("Record a check-in to this net: date, time and the messages sent and received");
     t->b_history = new QPushButton("Check-in log...");
     t->b_history->setToolTip("See, change or delete this net's check-ins");
-    krow->addWidget(t->b_log);
-    krow->addWidget(t->b_history);
-    krow->addSpacing(10);
-    krow->addWidget(t->log_info, 1);
-    auto *kw = new QWidget;
-    kw->setLayout(krow);
-    labelled("Check-ins", kw, g, 7, 0, 5);
-    labelled("Notes", t->notes, g, 8, 0, 5);
-    g->setColumnStretch(1, 3);
-    g->setColumnStretch(3, 1);
-    g->setColumnStretch(5, 0);
+    labelled("Check-ins", line({{"", t->b_log}, {"", t->b_history}, {"", t->log_info}}), g, 8, 0);
+    // Notes beside the boxes, taking all the room they leave
+    auto *ncol = new QVBoxLayout;
+    auto *nl = new QLabel("Notes");
+    nl->setBuddy(t->notes);
+    ncol->addWidget(nl);
+    ncol->addWidget(t->notes, 1);
+    formrow->addSpacing(8);
+    formrow->addLayout(ncol, 1);
+    g->setColumnStretch(1, 1);
     auto *btns = new QHBoxLayout;
     auto *b_new = new QPushButton("New net");
     auto *b_save = new QPushButton("Save");
@@ -1607,7 +1644,7 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
     auto *b_exp = new QPushButton("Export...");
     b_exp->setToolTip("Write the selected nets, the nets shown in the list, or all nets to a CSV file or a PDF");
     btns->addWidget(b_exp);
-    g->addLayout(btns, 9, 0, 1, 6);
+    boxcol->addLayout(btns);
     split->addWidget(box);
     split->setStretchFactor(0, 3);
     split->setStretchFactor(1, 1);

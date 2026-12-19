@@ -1,4 +1,4 @@
-OpenRadioGram 1.70.0 - C++ / Qt 6 edition
+OpenRadioGram 1.70.1 - C++ / Qt 6 edition
 =======================================
 A port of openradiogram.py (Python / Tkinter) to C++17 with Qt 6 Widgets. Same features,
 same data file (arrl_radiograms.db, SQLite) and same settings file

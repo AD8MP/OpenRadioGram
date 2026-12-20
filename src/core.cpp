@@ -15,7 +15,7 @@
 
 using namespace py;
 
-const QString APP_TITLE = QStringLiteral("OpenRadioGram Ver 1.70.2");
+const QString APP_TITLE = QStringLiteral("OpenRadioGram Ver 1.71.0");
 const QString DB_FILE_NAME = QStringLiteral("arrl_radiograms.db");
 // (settings file keeps its earlier name so the saved data file location is not lost)
 const QString CONFIG_PATH = QDir::homePath() + QStringLiteral("/.open_radio_gram_editor.json");
@@ -1519,4 +1519,32 @@ QStringList py::wrap(const QString &text, int width, const QString &initial, con
     }
     if (curHasWord) lines << cur;
     return lines;
+}
+
+QRegularExpression wildcard_regex(const QString &term) {
+    QString pat;
+    for (const QChar ch : term) {
+        if (ch == '%') pat += ".*?";
+        else if (ch == '?') pat += ".";
+        else pat += QRegularExpression::escape(QString(ch));
+    }
+    return QRegularExpression(pat, QRegularExpression::CaseInsensitiveOption |
+                                       QRegularExpression::DotMatchesEverythingOption |
+                                       QRegularExpression::UseUnicodePropertiesOption);
+}
+
+bool wild_contains(const QString &text, const QString &term) {
+    if (term.isEmpty()) return true;
+    if (!term.contains('%') && !term.contains('?')) return text.contains(term, Qt::CaseInsensitive);
+    return wildcard_regex(term).match(text).hasMatch();
+}
+
+QString wildcard_like(const QString &term) {
+    QString out = "%";
+    for (const QChar ch : term) {
+        if (ch == '\\' || ch == '_') out += QString("\\") + ch;
+        else if (ch == '?') out += '_';
+        else out += ch;
+    }
+    return out + "%";
 }

@@ -733,11 +733,11 @@ void RadiogramApp::show_arl() {
     frm->addWidget(text, 1);
     auto rows = arl_rows();
     auto show = [text, term, count, rows]() {
-        QString want = term->get().trimmed().toUpper();
+        QString want = term->get().trimmed();
         QString html = "<table cellspacing=0 cellpadding=2><tr><td><b>ARL number</b></td><td><b>Message</b></td></tr>";
         int shown = 0;
         for (const auto &[left, right] : rows) {
-            if (!want.isEmpty() && !(left + " " + right).toUpper().contains(want)) continue;
+            if (!wild_contains(left + " " + right, want)) continue;
             ++shown;
             bool reserved = right.startsWith("(Reserved");
             QString style = reserved ? " style='color:#888888'" : "";
@@ -962,9 +962,10 @@ void RadiogramApp::show_help(const QString &topic) {
         QTextCursor first;
         if (!want.isEmpty()) {
             QTextCursor c(text->document());
+            QRegularExpression rx = wildcard_regex(want);
             while (true) {
-                c = text->document()->find(want, c);
-                if (c.isNull()) break;
+                c = text->document()->find(rx, c);
+                if (c.isNull() || !c.hasSelection()) break;
                 QTextEdit::ExtraSelection sel;
                 sel.cursor = c;
                 sel.format.setBackground(QColor("#ffe066"));
@@ -989,11 +990,11 @@ void RadiogramApp::show_help(const QString &topic) {
     auto matches = [](const QString &want, const QStringList &parts) {
         if (want.isEmpty()) return true;
         for (const auto &p : parts)
-            if (p.toLower().contains(want)) return true;
+            if (wild_contains(p, want)) return true;
         return false;
     };
     auto fill = [=]() {
-        QString want = term->get().trimmed().toLower();
+        QString want = term->get().trimmed();
         tree->clear();
         int found = 0;
         QTreeWidgetItem *first = nullptr;

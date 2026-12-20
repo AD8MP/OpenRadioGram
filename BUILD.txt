@@ -1,4 +1,4 @@
-OpenRadioGram 1.70.2 - C++ / Qt 6 edition
+OpenRadioGram 1.71.0 - C++ / Qt 6 edition
 =======================================
 A port of openradiogram.py (Python / Tkinter) to C++17 with Qt 6 Widgets. Same features,
 same data file (arrl_radiograms.db, SQLite) and same settings file
@@ -34,6 +34,8 @@ Linux AppImage (Ubuntu 24.04, system Qt 6.4.2; runs on glibc 2.39+ distros):
   get linuxdeploy-x86_64.AppImage and linuxdeploy-plugin-qt-x86_64.AppImage (github.com/linuxdeploy)
   openradiogram.desktop: Name=OpenRadioGram, Exec=OpenRadioGram, Icon=openradiogram,
     Type=Application, Categories=Office;HamRadio;   icon: openradiogram.png (256 px, from resources/ORGLarge.png)
+  (linuxdeploy keeps a program already in AppDir/usr/bin: copy the new build there first, or start
+   from an empty AppDir)
   APPIMAGE_EXTRACT_AND_RUN=1 QMAKE=/usr/lib/qt6/bin/qmake ./linuxdeploy-x86_64.AppImage --appdir AppDir
     -e build-linux/OpenRadioGram -d openradiogram.desktop -i openradiogram.png --plugin qt --output appimage
   Inside the AppImage, program_dir() (core.cpp) is the folder holding the .AppImage ($APPIMAGE),

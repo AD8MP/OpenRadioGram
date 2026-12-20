@@ -509,7 +509,7 @@ QList<Rec> Database::list_from(const QString &table, const QString &term, const 
     QVariantList args;
     if (!term.isEmpty()) {
         QStringList parts;
-        for (const auto &f : fields) { parts << f + " LIKE ?"; args << "%" + term + "%"; }
+        for (const auto &f : fields) { parts << f + " LIKE ? ESCAPE '\\'"; args << wildcard_like(term); }
         where = " WHERE " + parts.join(" OR ");
     }
     return query("SELECT * FROM " + table + where + " ORDER BY created DESC, crc DESC", args);
@@ -613,8 +613,8 @@ QList<Rec> Database::note_list(const QString &term) {
     QString where;
     QVariantList args;
     if (!term.isEmpty()) {
-        where = " WHERE title LIKE ? OR body LIKE ?";
-        args = {"%" + term + "%", "%" + term + "%"};
+        where = " WHERE title LIKE ? ESCAPE '\\' OR body LIKE ? ESCAPE '\\'";
+        args = {wildcard_like(term), wildcard_like(term)};
     }
     return query("SELECT * FROM notes" + where + " ORDER BY updated DESC, id DESC", args);
 }

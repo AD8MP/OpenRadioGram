@@ -478,7 +478,7 @@ struct NetsTab {
         if (term.isEmpty()) return true;
         for (const char *k : {"region", "state", "name", "abbrev", "freq", "mode", "days", "status", "remarks", "source",
                               "link"})
-            if (r.value(k).contains(term, Qt::CaseInsensitive)) return true;
+            if (wild_contains(r.value(k), term)) return true;
         return false;
     }
 

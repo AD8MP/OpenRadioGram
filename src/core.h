@@ -5,6 +5,7 @@
 #include <QDateTime>
 #include <QTimeZone>
 #include <QSet>
+#include <QRegularExpression>
 #include <tuple>
 
 extern const QString APP_TITLE;
@@ -95,6 +96,11 @@ QString ics_md(const QString &text);               // an ICS date without its ye
 QString ics_with_year(const QString &text, const QString &year);   // "12/05/2026"
 QDate date_with_year(const QString &text, const QString &year);
 QString guess_year(const QString &date_text, const QString &created);   // for records saved before years were kept
+// Search boxes: "%" matches zero or more characters and "?" one character; the rest is found
+// anywhere in the text, ignoring case.
+QRegularExpression wildcard_regex(const QString &term);
+bool wild_contains(const QString &text, const QString &term);
+QString wildcard_like(const QString &term);   // the same search as an SQL LIKE pattern (ESCAPE '\\')
 QPair<QString, QString> split_log_date_time(const QString &text);
 QString tidy_time(const QString &text);
 bool time_ok(const QString &text);

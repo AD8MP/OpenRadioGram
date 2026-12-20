@@ -36,3 +36,4 @@ This C++ edition started from the Python program, OpenRadioGram 1.51, so it begi
 | 1.70.0 | 2026-12-19 | Feature | Nets tab: Check sources gets the newest net list (download/nets.json on GitHub), shows the changes, updates boxes you never changed, adds new nets, and adds a dated line to each changed net's notes |
 | 1.70.1 | 2026-12-19 | Change | Nets tab: Status adds NTS Confirmed and Non-NTS Net; list columns and boxes fit their longest entry +25%, Notes (now beside the boxes) gets the rest |
 | 1.70.2 | 2026-12-20 | Small | Linux download (download/OpenRadioGram-Linux.zip, an AppImage); its data file is kept beside the AppImage |
+| 1.71.0 | 2026-12-20 | Feature | Wildcards in every search box (RadioGrams, ICS 213 and Notes lists, Nets Find, User Guide, ARL Numbered Texts): % = zero or more characters, ? = one character |

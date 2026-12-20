@@ -4,6 +4,8 @@ OpenRadioGram writes, stores and sends ARRL radiograms, ICS 213 General Messages
 
 ## Download and run
 
+### Windows
+
 You need 64-bit Windows 10 or 11. There is nothing to install.
 
 1. Download **[OpenRadioGram-Windows.zip](https://github.com/AD8MP/OpenRadioGram/raw/main/download/OpenRadioGram-Windows.zip)** (about 13 MB). It holds only what you need to run the program: `OpenRadioGram.exe`, a short `README.txt` and the license.
@@ -15,9 +17,20 @@ The program is not signed, so Windows may show "Windows protected your PC" the f
 
 Choose **Help > User Guide** in the program for the full guide.
 
+### Linux
+
+You need a 64-bit PC with a recent Linux: Ubuntu 24.04 or newer, Linux Mint 22+, Debian 13 or Fedora 40+ (glibc 2.39 or newer).
+
+1. Download **[OpenRadioGram-Linux.zip](https://github.com/AD8MP/OpenRadioGram/raw/main/download/OpenRadioGram-Linux.zip)** (about 30 MB). It holds `OpenRadioGram-x86_64.AppImage`, a short `README.txt` and the license.
+2. Unzip it into a folder of your own, such as `~/OpenRadioGram`. The data file (`arrl_radiograms.db`) is kept beside the AppImage.
+3. Run `OpenRadioGram-x86_64.AppImage`. It is one file, with nothing to install. If it won't start, make it executable first: `chmod +x OpenRadioGram-x86_64.AppImage`.
+4. If you see an error about FUSE, install `libfuse2` (on Ubuntu 24.04: `sudo apt install libfuse2t64`), or run it with `--appimage-extract-and-run`.
+
+The same `arrl_radiograms.db` works on Windows and Linux.
+
 ### Updating
 
-Close OpenRadioGram and replace `OpenRadioGram.exe` with the new one. Your messages are in `arrl_radiograms.db` and are not touched.
+Close OpenRadioGram and replace `OpenRadioGram.exe` (or the AppImage) with the new one. Your messages are in `arrl_radiograms.db` and are not touched.
 
 ## What it does
 
@@ -55,7 +68,7 @@ See [`BUILD.txt`](BUILD.txt) for details, including the one-file static Windows 
 | `resources` | Icon, splash picture and Windows version details |
 | `third_party/sqlite` | SQLite, built into the program |
 | `tools` | Scripts that make the built-in splash picture, map data and starting nets list (`parse_rri.py`, `merge.py`) |
-| `download` | The ready-built Windows program, zipped (not needed to change the program) |
+| `download` | The ready-built Windows and Linux programs, zipped (not needed to change the program) |
 | `tests` | Checks of the C++ rules and formats against the Python program |
 | [`Version history.md`](Version%20history.md) | What changed in each version |
 

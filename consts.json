@@ -1,5 +1,5 @@
 {
-"APP_TITLE": "OpenRadioGram Ver 1.70.1",
+"APP_TITLE": "OpenRadioGram Ver 1.70.2",
 "DB_FILE_NAME": "arrl_radiograms.db",
 "BASE_PRECEDENCES": [
 "R",
@@ -3534,7 +3534,7 @@ true
 [
 [
 "About this program",
-"OpenRadioGram writes, stores and sends ARRL radiograms, ICS 213 General Messages and notes, and turns each into a PDF, plain text, WinLink text or a voice script.\n\n**Running it.** This is the C++ edition: run `OpenRadioGram.exe` (one file, nothing to install). The opening picture is built in and shows for 5 seconds as the program opens (click it to close it sooner). Your messages are kept in one data file, `arrl_radiograms.db`, in the program's folder unless you choose another (see Notes, data files and backup)."
+"OpenRadioGram writes, stores and sends ARRL radiograms, ICS 213 General Messages and notes, and turns each into a PDF, plain text, WinLink text or a voice script.\n\n**Running it.** This is the C++ edition: on Windows run `OpenRadioGram.exe`, on Linux `OpenRadioGram-x86_64.AppImage` (one file, nothing to install). The opening picture is built in and shows for 5 seconds as the program opens (click it to close it sooner). Your messages are kept in one data file, `arrl_radiograms.db`, in the program's folder unless you choose another (see Notes, data files and backup)."
 ],
 [
 "The window",

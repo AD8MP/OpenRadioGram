@@ -15,12 +15,18 @@
 
 using namespace py;
 
-const QString APP_TITLE = QStringLiteral("OpenRadioGram Ver 1.70.1");
+const QString APP_TITLE = QStringLiteral("OpenRadioGram Ver 1.70.2");
 const QString DB_FILE_NAME = QStringLiteral("arrl_radiograms.db");
 // (settings file keeps its earlier name so the saved data file location is not lost)
 const QString CONFIG_PATH = QDir::homePath() + QStringLiteral("/.open_radio_gram_editor.json");
 
-QString program_dir() { return QCoreApplication::applicationDirPath(); }
+// The program's folder. A Linux AppImage runs from a read-only mount, so there it is the folder
+// that holds the .AppImage file (where the data file is kept, as beside OpenRadioGram.exe).
+QString program_dir() {
+    QString appimage = qEnvironmentVariable("APPIMAGE");
+    if (!appimage.isEmpty()) return QFileInfo(appimage).absolutePath();
+    return QCoreApplication::applicationDirPath();
+}
 
 QString default_db_path() {
     QString folder = program_dir();

@@ -974,7 +974,7 @@ static QStringList note_wrap(const QString &line, double width, const std::funct
     while (lead < line.size() && line[lead] == ' ') ++lead;
     QString first = line.left(lead), rest = line.mid(lead);
     QString hang = first;
-    auto m = QRegularExpression(R"(^(•|-|\*|\d{1,3}[.)])( +))").match(rest);
+    auto m = py::cached_re(R"(^(•|-|\*|\d{1,3}[.)])( +))").match(rest);
     if (m.hasMatch()) {
         first += m.captured(0);
         hang += QString(m.capturedLength(0), ' ');
@@ -1177,7 +1177,7 @@ void NotesPanel::hang_indents() {
     for (QTextBlock b = doc->begin(); b.isValid(); b = b.next()) {
         QString text = b.text();
         auto m = NOTE_MARK.match(text);
-        int n = m.hasMatch() ? m.capturedLength(0) : QRegularExpression("^[ \\t]*").match(text).capturedLength(0);
+        int n = m.hasMatch() ? m.capturedLength(0) : py::cached_re("^[ \\t]*").match(text).capturedLength(0);
         double w = n ? fm.horizontalAdvance(expand_tabs(text.left(n), tab_width)) : 0;
         QTextBlockFormat f = b.blockFormat();
         if (qAbs(f.leftMargin() - w) < 0.5 && qAbs(f.textIndent() + w) < 0.5) continue;
@@ -1234,7 +1234,7 @@ void NotesPanel::toggle_list(bool numbered) {
         QString text = b.text();
         if (selection && text.trimmed().isEmpty()) continue;
         auto m = NOTE_MARK.match(text);
-        int indent = QRegularExpression("^[ \t]*").match(text).capturedLength(0);
+        int indent = py::cached_re("^[ \t]*").match(text).capturedLength(0);
         // remove an old mark
         c.setPosition(b.position() + indent);
         if (m.hasMatch()) c.setPosition(b.position() + m.capturedLength(0), QTextCursor::KeepAnchor);

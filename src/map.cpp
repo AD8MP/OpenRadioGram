@@ -119,10 +119,6 @@ public:
         setFocusPolicy(Qt::StrongFocus);
         for (int i = 0; i < SHAPE_COUNT; ++i) shapes << rings_path(SHAPES[i].ring_first, SHAPES[i].ring_count);
         for (int i = 0; i < REGION_COUNT; ++i) regions << rings_path(REGIONS[i].ring_first, REGIONS[i].ring_count);
-        for (int i = 0; i < COUNTY_COUNT; ++i) {
-            counties << rings_path(COUNTIES[i].ring_first, COUNTIES[i].ring_count, COUNTY_POINTS, COUNTY_RINGS);
-            county_box << counties.last().boundingRect();
-        }
         // Fit the states and provinces; the far-north territories may run off the top.
         for (int i = 0; i < SHAPE_COUNT; ++i)
             if (SHAPES[i].kind < 2 || QString(SHAPES[i].code) == "YT") home = home.united(shapes[i].boundingRect());
@@ -184,6 +180,7 @@ protected:
         bool show_counties = t.m11() >= COUNTY_SCALE;
         QRectF seen = t.inverted().mapRect(QRectF(rect()));
         if (show_counties) {
+            ensure_counties();
             // See-through dark (or light, on night themes) lines show on every region colour.
             QPen county_pen(dk ? QColor(255, 255, 255, 130) : QColor(0, 0, 0, 150), 0.7);
             county_pen.setCosmetic(true);
@@ -498,7 +495,19 @@ private:
             if (!std::strcmp(SHAPES[i].code, code)) return i;
         return -1;
     }
+    // The county outlines (over 3,000) are made the first time they are needed, not at start-up.
+    void ensure_counties() const {
+        if (!counties.isEmpty()) return;
+        auto *self = const_cast<MapView *>(this);
+        self->counties.reserve(COUNTY_COUNT);
+        self->county_box.reserve(COUNTY_COUNT);
+        for (int i = 0; i < COUNTY_COUNT; ++i) {
+            self->counties << rings_path(COUNTIES[i].ring_first, COUNTIES[i].ring_count, COUNTY_POINTS, COUNTY_RINGS);
+            self->county_box << self->counties.last().boundingRect();
+        }
+    }
     int county_at(const QPointF &pos) const {
+        ensure_counties();
         QPointF d = view().inverted().map(pos);
         for (int i = 0; i < COUNTY_COUNT; ++i)
             if (county_box[i].contains(d) && counties[i].contains(d)) return i;

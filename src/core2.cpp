@@ -303,7 +303,7 @@ QStringList voice_text_lines(const QStringList &words, int per_phrase) {
 }
 
 static QStringList tokens_of(const QString &s) {
-    return s.split(QRegularExpression("[\\s,]+"), Qt::SkipEmptyParts);
+    return s.split(py::cached_re("[\\s,]+"), Qt::SkipEmptyParts);
 }
 
 static QPair<QStringList, QString> split_state(const QStringList &tokens) {
@@ -453,7 +453,7 @@ static QStringList voice_address(const Rec &rec) {
     }
     if (!rec.value("to_phone").isEmpty()) {
         QStringList groups;
-        auto it = QRegularExpression("\\d+").globalMatch(rec.value("to_phone"));
+        auto it = py::cached_re("\\d+").globalMatch(rec.value("to_phone"));
         while (it.hasNext()) groups << voice_chars(it.next().captured());
         lines << QString(has_zip ? "FIGURES" : "TELEPHONE FIGURES") + " " + groups.join(" .. ");
     }

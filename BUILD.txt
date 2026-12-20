@@ -1,4 +1,4 @@
-OpenRadioGram 1.71.0 - C++ / Qt 6 edition
+OpenRadioGram 1.71.1 - C++ / Qt 6 edition
 =======================================
 A port of openradiogram.py (Python / Tkinter) to C++17 with Qt 6 Widgets. Same features,
 same data file (arrl_radiograms.db, SQLite) and same settings file
@@ -47,7 +47,8 @@ download/OpenRadioGram-Linux.zip (OpenRadioGram-x86_64.AppImage, README.txt, LIC
 zip it on Linux so the AppImage keeps its executable bit). The commit message starts with the version.
 Version numbers follow the rules in "Version history.md".
 
-Splash picture: resources/ORGLarge.png is built in (python3 tools/embed.py
+Splash picture: resources/ORGLarge.png (a 900-pixel copy of David's 1254-pixel ORGLarge.png, to keep
+the program smaller; main.cpp shows it at the same size as before) is built in (python3 tools/embed.py
 resources/ORGLarge.png src/splash_data.cpp SPLASH_PNG). Icon: resources/AD8MPSmall.ico.
 Constant tables (help text, ARL texts, HX codes...) come from consts.json, embedded as
 src/consts_data.cpp.

@@ -3,17 +3,17 @@
 IDI_ICON1 ICON "AD8MPSmall.ico"
 #endif
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 1,71,0,0
-PRODUCTVERSION 1,71,0,0
+FILEVERSION 1,71,1,0
+PRODUCTVERSION 1,71,1,0
 BEGIN
   BLOCK "StringFileInfo"
   BEGIN
     BLOCK "040904b0"
     BEGIN
       VALUE "FileDescription", "OpenRadioGram (C++)"
-      VALUE "FileVersion", "1.71.0"
+      VALUE "FileVersion", "1.71.1"
       VALUE "ProductName", "OpenRadioGram"
-      VALUE "ProductVersion", "1.71.0"
+      VALUE "ProductVersion", "1.71.1"
       VALUE "OriginalFilename", "OpenRadioGram.exe"
     END
   END

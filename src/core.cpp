@@ -15,7 +15,7 @@
 
 using namespace py;
 
-const QString APP_TITLE = QStringLiteral("OpenRadioGram Ver 1.71.0");
+const QString APP_TITLE = QStringLiteral("OpenRadioGram Ver 1.71.1");
 const QString DB_FILE_NAME = QStringLiteral("arrl_radiograms.db");
 // (settings file keeps its earlier name so the saved data file location is not lost)
 const QString CONFIG_PATH = QDir::homePath() + QStringLiteral("/.open_radio_gram_editor.json");
@@ -248,7 +248,7 @@ QStringList hx_codes(const QString &text) {
 
 HxPairs hx_box_pairs(const QString &text) {
     HxPairs pairs;
-    for (const QString &t : text.toUpper().trimmed().split(QRegularExpression("[\\s,]+"))) {
+    for (const QString &t : text.toUpper().trimmed().split(py::cached_re("[\\s,]+"))) {
         if (t.isEmpty()) continue;
         if (full("[0-9/]+", t)) {
             if (!pairs.isEmpty() && pairs.last().second.isEmpty()) pairs.last().second = t;
@@ -294,7 +294,7 @@ QPair<QString, QString> hx_box_store(const QString &text) {
 
 bool hx_box_typing_ok(const QString &text) {
     int codes = 0;
-    for (const QString &t : text.toUpper().split(QRegularExpression("[\\s,]+"), Qt::SkipEmptyParts)) {
+    for (const QString &t : text.toUpper().split(py::cached_re("[\\s,]+"), Qt::SkipEmptyParts)) {
         if (t == "H" || t == "HX") codes += 1;
         else if (full("[0-9/]+", t)) {
         } else {
@@ -483,8 +483,8 @@ Spelled spell_punct(const QString &s, const QString &mode, const QString &contex
     }
     QString text = out.join(QString());
     if (mode != "at") {
-        text.replace(QRegularExpression("(?<=\\S) {2,}(?=\\S)"), " ");
-        if (mode == "phone") text = lstrip(text.replace(QRegularExpression(" {2,}"), " "));
+        text.replace(py::cached_re("(?<=\\S) {2,}(?=\\S)"), " ");
+        if (mode == "phone") text = lstrip(text.replace(py::cached_re(" {2,}"), " "));
     }
     return {text, end, subst};
 }
@@ -769,7 +769,21 @@ QStringList time_zone_names() {
 }
 const QString SYSTEM_ZONE = QStringLiteral("System");
 
+// Asking the system for its zone's name is slow (the Nets list needs it for every net), so it is
+// looked up once an hour: the name only changes when summer time starts or ends, on the hour.
+static QString system_zone_abbrev_now();
 QString system_zone_abbrev() {
+    static QString cached;
+    static qint64 hour = -1;
+    qint64 h = QDateTime::currentSecsSinceEpoch() / 3600;
+    if (h != hour) {
+        cached = system_zone_abbrev_now();
+        hour = h;
+    }
+    return cached;
+}
+
+static QString system_zone_abbrev_now() {
     QDateTime now = QDateTime::currentDateTime();
     QString name = now.timeZoneAbbreviation();
     if (name.isEmpty() || name.startsWith("UTC") || name.startsWith("GMT")) {
@@ -1006,7 +1020,7 @@ QString plain_english(const QString &body) {
         i += 1 + nu.second;
         QString tmpl = sub("\\s*\\[Note:[^\\]]*\\]", "", arl.value(nu.first)).trimmed();
         int blanks = 0;
-        { auto it = QRegularExpression("_{3,}").globalMatch(tmpl); while (it.hasNext()) { it.next(); ++blanks; } }
+        { auto it = py::cached_re("_{3,}").globalMatch(tmpl); while (it.hasNext()) { it.next(); ++blanks; } }
         QStringList fills;
         for (int b = 0; b < blanks; ++b) {
             if (i >= tokens.size()) break;
@@ -1528,7 +1542,7 @@ QRegularExpression wildcard_regex(const QString &term) {
         else if (ch == '?') pat += ".";
         else pat += QRegularExpression::escape(QString(ch));
     }
-    return QRegularExpression(pat, QRegularExpression::CaseInsensitiveOption |
+    return cached_re(pat, QRegularExpression::CaseInsensitiveOption |
                                        QRegularExpression::DotMatchesEverythingOption |
                                        QRegularExpression::UseUnicodePropertiesOption);
 }

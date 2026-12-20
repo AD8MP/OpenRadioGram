@@ -3,15 +3,30 @@
 #include <QString>
 #include <QStringList>
 #include <QRegularExpression>
+#include <QHash>
 #include <QMap>
 #include <QList>
 #include <functional>
 
 namespace py {
 
+// A pattern is turned into a QRegularExpression once and kept, so code that runs often
+// (every word of a message, every net in a list) does not rebuild the same pattern each time.
+inline QRegularExpression cached_re(const QString &pattern, QRegularExpression::PatternOptions o = {}) {
+    thread_local QHash<QString, QRegularExpression> cache[2];
+    auto &c = cache[o == QRegularExpression::NoPatternOption ? 0 : 1];
+    auto it = c.constFind(pattern);
+    if (it != c.constEnd() && it->patternOptions() == o) return *it;
+    if (c.size() > 400) c.clear();   // only fixed patterns are expected; keep it small anyway
+    QRegularExpression re(pattern, o);
+    c.insert(pattern, re);
+    return re;
+}
+
 // str.split() with no argument: split on runs of whitespace, no empty parts
 inline QStringList split(const QString &s) {
-    return s.split(QRegularExpression(QStringLiteral("\\s+")), Qt::SkipEmptyParts);
+    static const QRegularExpression ws(QStringLiteral("\\s+"));
+    return s.split(ws, Qt::SkipEmptyParts);
 }
 // " ".join(...)
 inline QString join(const QStringList &l, const QString &sep = QStringLiteral(" ")) {
@@ -62,27 +77,24 @@ inline QStringList lsliceFrom(const QStringList &l, qsizetype a) { return lslice
 // re.fullmatch
 inline QRegularExpressionMatch fullmatch(const QString &pattern, const QString &s,
                                          QRegularExpression::PatternOptions o = {}) {
-    QRegularExpression re(QRegularExpression::anchoredPattern(pattern), o);
-    return re.match(s);
+    return cached_re(QRegularExpression::anchoredPattern(pattern), o).match(s);
 }
 inline bool full(const QString &pattern, const QString &s) { return fullmatch(pattern, s).hasMatch(); }
 // re.match (anchored at the start only)
 inline QRegularExpressionMatch match(const QString &pattern, const QString &s) {
-    QRegularExpression re(QStringLiteral("\\A(?:") + pattern + QStringLiteral(")"));
-    return re.match(s);
+    return cached_re(QStringLiteral("\\A(?:") + pattern + QStringLiteral(")")).match(s);
 }
 // re.search
 inline QRegularExpressionMatch search(const QString &pattern, const QString &s) {
-    QRegularExpression re(pattern);
-    return re.match(s);
+    return cached_re(pattern).match(s);
 }
 inline QString sub(const QString &pattern, const QString &repl, QString s) {
-    return s.replace(QRegularExpression(pattern), repl);
+    return s.replace(cached_re(pattern), repl);
 }
 // re.sub with a function
 inline QString subf(const QString &pattern, const QString &s,
                     const std::function<QString(const QRegularExpressionMatch &)> &f) {
-    QRegularExpression re(pattern);
+    QRegularExpression re = cached_re(pattern);
     QString out;
     qsizetype last = 0;
     auto it = re.globalMatch(s);

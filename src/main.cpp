@@ -28,10 +28,14 @@ static void show_splash(QWidget *app) {
     if (img.isNull()) return;
     QScreen *scr = app->screen() ? app->screen() : QGuiApplication::primaryScreen();
     int screen_h = scr ? scr->geometry().height() : 900;
-    // shrink a large picture to fit within about 60% of the screen height
+    // Shown at the same size as before the built-in picture was stored smaller (900 instead of
+    // 1254 pixels): the 1254-pixel size divided by a whole number, within about 60% of the screen height.
+    constexpr int SHOWN_FROM = 1254;
     int limit = std::max(200, int(screen_h * 0.6));
-    int factor = (std::max(img.width(), img.height()) + limit - 1) / limit;   // rounded up
-    if (factor > 1) img = img.scaled(img.width() / factor, img.height() / factor, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    int factor = (SHOWN_FROM + limit - 1) / limit;   // rounded up
+    int target = SHOWN_FROM / std::max(1, factor);
+    if (std::max(img.width(), img.height()) > target)
+        img = img.scaled(target, target, Qt::KeepAspectRatio, Qt::SmoothTransformation);
     auto *splash = new QSplashScreen(scr, img, Qt::WindowStaysOnTopHint);   // a click closes it
     splash->setAttribute(Qt::WA_DeleteOnClose);
     if (scr) {
@@ -65,7 +69,7 @@ static void show_splash(QWidget *app) {
 int main(int argc, char *argv[]) {
     QApplication a(argc, argv);
     QApplication::setApplicationName("OpenRadioGram");
-    QApplication::setApplicationVersion("1.71.0");
+    QApplication::setApplicationVersion("1.71.1");
     // the three font families of View > Fonts, on every computer
     QFont::insertSubstitutions("Helvetica", {"Arial", "Liberation Sans", "DejaVu Sans"});
     QFont::insertSubstitutions("Times", {"Times New Roman", "Liberation Serif", "DejaVu Serif"});

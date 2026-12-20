@@ -304,7 +304,7 @@ struct NetsTab {
             if (!r.value("zone").isEmpty() || r.value("times").isEmpty()) continue;
             QString t = r.value("times").trimmed().toUpper();
             QString z = t.endsWith('Z') ? "UTC" : local_label(app->time_zone_setting());
-            QString hhmm = parse_time(t.remove(QRegularExpression("[ZL]$")));
+            QString hhmm = parse_time(t.remove(py::cached_re("[ZL]$")));
             if (hhmm.isEmpty()) continue;
             Rec nr = r;
             nr["times"] = hhmm;
@@ -1707,7 +1707,7 @@ void build_nets_tab(RadiogramApp *app, QWidget *page) {
         if (t->loading || !t->region->currentText().trimmed().isEmpty()) return;
         QString st = s.trimmed().toUpper().left(2);
         for (const auto &r : REGIONS)
-            if (r.first.contains('/') && r.second.split(QRegularExpression("[^A-Z]+")).contains(st)) {
+            if (r.first.contains('/') && r.second.split(py::cached_re("[^A-Z]+")).contains(st)) {
                 t->region->setCurrentText(r.first);
                 return;
             }

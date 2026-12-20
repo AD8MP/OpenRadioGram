@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.19)
-project(OpenRadioGram VERSION 1.71.0 LANGUAGES C CXX)
+project(OpenRadioGram VERSION 1.71.1 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
@@ -7,6 +7,12 @@ find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
 add_library(sqlite3 STATIC third_party/sqlite/sqlite3.c)
 target_include_directories(sqlite3 PUBLIC third_party/sqlite)
 target_compile_definitions(sqlite3 PRIVATE SQLITE_THREADSAFE=0 SQLITE_OMIT_LOAD_EXTENSION)
+
+# Smaller program: each function gets its own section so the linker can drop the unused ones.
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-ffunction-sections -fdata-sections)
+  add_link_options(-Wl,--gc-sections)
+endif()
 
 file(GLOB ORG_SOURCES src/*.cpp)
 if(WIN32)

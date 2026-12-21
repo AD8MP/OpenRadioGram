@@ -31,6 +31,13 @@ public:
     static bool ics_same_content(const Rec &a, const Rec &b) { return norm(a, ICS_COLUMNS) == norm(b, ICS_COLUMNS); }
 
     void backup_to(const QString &dest);   // throws DbError
+    // Restore: replace everything in this data file with the contents of a backup (any
+    // OpenRadioGram .db). The backup is read only and never changed.
+    void restore_from(const QString &src);   // throws DbError
+    // How many radiograms, ICS 213 messages and notes a data file holds (read only).
+    // A missing table counts 0. false if the file cannot be read as a data file.
+    struct Counts { int radiograms = 0, ics213 = 0, notes = 0; };
+    static bool count_records(const QString &file, Counts &out);
 
     // Import / Export of one kind of record: table is "radiograms", "ics213" or "notes".
     // Export writes a new data file holding only that table's records (the other tables are

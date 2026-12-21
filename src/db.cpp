@@ -472,6 +472,60 @@ void Database::backup_to(const QString &dest) {
     backup_conn(conn, dest);
 }
 
+void Database::restore_from(const QString &src) {
+    if (QFileInfo(src).canonicalFilePath() == QFileInfo(path).canonicalFilePath())
+        throw DbError("That is the data file now in use; choose a backup.");
+    commit();
+    sqlite3 *in = nullptr;
+    if (sqlite3_open_v2(QFileInfo(src).absoluteFilePath().toUtf8().constData(), &in, SQLITE_OPEN_READONLY, nullptr) !=
+        SQLITE_OK) {
+        QString m = in ? errmsg(in) : QString("cannot open");
+        if (in) sqlite3_close(in);
+        throw DbError(m.toStdString());
+    }
+    // copy every page of the backup over this file, on this file's own connection
+    sqlite3_backup *b = sqlite3_backup_init(conn, "main", in, "main");
+    if (!b) {
+        QString m = errmsg(conn);
+        sqlite3_close(in);
+        throw DbError(m.toStdString());
+    }
+    int rc = sqlite3_backup_step(b, -1);
+    sqlite3_backup_finish(b);
+    sqlite3_close(in);
+    if (rc != SQLITE_DONE) throw DbError(errmsg(conn).toStdString());
+}
+
+bool Database::count_records(const QString &file, Counts &out) {
+    out = Counts();
+    if (!QFileInfo(file).isFile()) return false;
+    sqlite3 *in = nullptr;
+    if (sqlite3_open_v2(QFileInfo(file).absoluteFilePath().toUtf8().constData(), &in, SQLITE_OPEN_READONLY, nullptr) !=
+        SQLITE_OK) {
+        if (in) sqlite3_close(in);
+        return false;
+    }
+    auto count = [in](const char *table, bool &ok) {
+        int n = 0;
+        sqlite3_stmt *st = nullptr;
+        QByteArray sql = QByteArray("SELECT COUNT(*) FROM ") + table;
+        if (sqlite3_prepare_v2(in, sql.constData(), -1, &st, nullptr) == SQLITE_OK) {
+            if (sqlite3_step(st) == SQLITE_ROW) n = sqlite3_column_int(st, 0);
+            else ok = false;
+        } else {
+            ok = false;
+        }
+        sqlite3_finalize(st);
+        return n;
+    };
+    bool has_rg = true, ignore = true;
+    out.radiograms = count("radiograms", has_rg);
+    out.ics213 = count("ics213", ignore);
+    out.notes = count("notes", ignore);
+    sqlite3_close(in);
+    return has_rg;
+}
+
 QString Database::now() { return QDateTime::currentDateTime().toString("yyyy-MM-ddTHH:mm:ss"); }
 
 qint64 Database::store_in(const QString &table, const QStringList &columns, const Rec &rec, std::optional<qint64> old_key) {

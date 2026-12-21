@@ -38,3 +38,4 @@ This C++ edition started from the Python program, OpenRadioGram 1.51, so it begi
 | 1.70.2 | 2026-12-20 | Small | Linux download (download/OpenRadioGram-Linux.zip, an AppImage); its data file is kept beside the AppImage |
 | 1.71.0 | 2026-12-20 | Feature | Wildcards in every search box (RadioGrams, ICS 213 and Notes lists, Nets Find, User Guide, ARL Numbered Texts): % = zero or more characters, ? = one character |
 | 1.71.1 | 2026-12-20 | Small | Faster and smaller: system time-zone name looked up once an hour (Nets list), search patterns built once, map county outlines made on first zoom, built-in splash stored at 900 px (shown at the same size), unused code dropped at link time. Start-up about twice as fast |
+| 1.72.0 | 2026-12-21 | Feature | Files > Restore Backup...: pick a backup from the Auto Backup and Backup folders (or Browse), with its date, kind and record counts; your current data is saved first as a "Before restore" backup |

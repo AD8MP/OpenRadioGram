@@ -100,6 +100,7 @@ private:
     void new_database();
     void choose_file_location();
     void backup_data();
+    void restore_backup();
     void export_records(const QString &table);
     void import_records(const QString &table);
     QString auto_backup_prefix();

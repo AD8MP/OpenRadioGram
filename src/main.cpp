@@ -69,7 +69,7 @@ static void show_splash(QWidget *app) {
 int main(int argc, char *argv[]) {
     QApplication a(argc, argv);
     QApplication::setApplicationName("OpenRadioGram");
-    QApplication::setApplicationVersion("1.71.1");
+    QApplication::setApplicationVersion("1.72.0");
     // the three font families of View > Fonts, on every computer
     QFont::insertSubstitutions("Helvetica", {"Arial", "Liberation Sans", "DejaVu Sans"});
     QFont::insertSubstitutions("Times", {"Times New Roman", "Liberation Serif", "DejaVu Serif"});

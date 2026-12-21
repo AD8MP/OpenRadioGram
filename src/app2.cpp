@@ -23,6 +23,8 @@
 #include <QTabWidget>
 #include <QTextBrowser>
 #include <QTextBlock>
+#include <QHeaderView>
+#include <QTreeWidget>
 #include <algorithm>
 
 using namespace py;
@@ -176,6 +178,192 @@ void RadiogramApp::backup_data() {
     save_config(cfg);
     setStatus("Backup saved to " + native(path));
     mb::showinfo("Backup", "Backup saved to:\n" + native(path));
+}
+
+// Files > Restore Backup: pick one of the backups found in the Auto Backup folder and the
+// folder of the last manual Backup (or Browse for any other), then it replaces the data in the
+// data file now in use. A copy of the current data is saved first, so a restore can be undone.
+namespace {
+struct BackupInfo {
+    QString path;
+    QDateTime when;
+    QString kind;
+    Database::Counts counts;
+};
+
+BackupInfo backup_info(const QString &path) {
+    BackupInfo b;
+    b.path = abs_path(path);
+    QString name = QFileInfo(path).completeBaseName();
+    static const QRegularExpression stamp_re("(\\d{8}_\\d{6})");
+    auto m = stamp_re.match(name);
+    if (m.hasMatch()) b.when = QDateTime::fromString(m.captured(1), "yyyyMMdd_HHmmss");
+    if (!b.when.isValid()) b.when = QFileInfo(path).lastModified();
+    if (name.contains("_before_restore_")) b.kind = "Before restore";
+    else if (name.contains("_auto_")) {
+        if (name.endsWith("_open")) b.kind = "Auto at open";
+        else if (name.endsWith("_close")) b.kind = "Auto at close";
+        else if (name.endsWith("_now")) b.kind = "Auto (Back up now)";
+        else b.kind = "Auto";
+    } else {
+        b.kind = "Manual";
+    }
+    Database::count_records(path, b.counts);
+    return b;
+}
+
+QString counts_text(const Database::Counts &c) {
+    return QString("%1 RadioGram%2, %3 ICS 213 message%4, %5 note%6")
+        .arg(c.radiograms).arg(c.radiograms == 1 ? "" : "s")
+        .arg(c.ics213).arg(c.ics213 == 1 ? "" : "s")
+        .arg(c.notes).arg(c.notes == 1 ? "" : "s");
+}
+} // namespace
+
+void RadiogramApp::restore_backup() {
+    if (!confirm_discard_all("Save the current message before restoring a backup?")) return;
+    QJsonObject cfg = load_config();
+    QStringList folders;
+    for (const QString &key : {QString("auto_backup_dir"), QString("backup_dir")}) {
+        QString f = cfg.value(key).toString().trimmed();
+        if (f.isEmpty() || !QFileInfo(f).isDir()) continue;
+        bool dup = false;
+        for (const QString &g : folders) dup = dup || same_path(f, g);
+        if (!dup) folders << abs_path(f);
+    }
+    QList<BackupInfo> found;
+    for (const QString &f : folders)
+        for (const QString &name : QDir(f).entryList({"*.db"}, QDir::Files)) {
+            QString p = QDir(f).filePath(name);
+            if (same_path(p, db->path) || !is_radiogram_db(p)) continue;
+            found << backup_info(p);
+        }
+    std::sort(found.begin(), found.end(), [](const BackupInfo &a, const BackupInfo &b) { return a.when > b.when; });
+
+    QVBoxLayout *frm;
+    QDialog *win = popup(this, "restore", "Restore Backup", &frm);
+    if (!win) return;
+    win->setModal(true);
+    frm->addWidget(dimLabel("Choose the backup to restore. Everything in the data file now in use is replaced by "
+                            "what is in that backup. A copy of your current data is saved first, so you can restore "
+                            "it again if you pick the wrong one.",
+                            nullptr, 640));
+    frm->addSpacing(6);
+    auto *tree = new QTreeWidget;
+    tree->setRootIsDecorated(false);
+    tree->setUniformRowHeights(true);
+    tree->setAlternatingRowColors(true);
+    tree->setSelectionMode(QAbstractItemView::SingleSelection);
+    tree->setHeaderLabels({"Date and time", "Kind", "RadioGrams", "ICS 213", "Notes", "File"});
+    tree->setMinimumSize(820, 300);
+    frm->addWidget(tree, 1);
+    auto add_row = [tree](const BackupInfo &b) {
+        auto *it = new QTreeWidgetItem(tree);
+        it->setText(0, b.when.toString("MMM d yyyy  HH:mm:ss").toUpper());
+        it->setText(1, b.kind);
+        it->setText(2, QString::number(b.counts.radiograms));
+        it->setText(3, QString::number(b.counts.ics213));
+        it->setText(4, QString::number(b.counts.notes));
+        it->setText(5, native(b.path));
+        it->setToolTip(5, native(b.path));
+        for (int c = 2; c <= 4; ++c) it->setTextAlignment(c, Qt::AlignRight | Qt::AlignVCenter);
+        it->setData(0, Qt::UserRole, b.path);
+        return it;
+    };
+    for (const auto &b : found) add_row(b);
+    for (int c = 0; c < 5; ++c) tree->resizeColumnToContents(c);
+    if (tree->topLevelItemCount()) tree->setCurrentItem(tree->topLevelItem(0));
+
+    QString where = folders.isEmpty() ? QString("No backup folder is set yet (Files > Backup, or Options > Auto Backup).")
+                                      : "Looked in: " + [&]() {
+                                            QStringList n;
+                                            for (const auto &f : folders) n << native(f);
+                                            return n.join("   ");
+                                        }();
+    if (!folders.isEmpty() && found.isEmpty()) where += "\nNo backups were found there. Use Browse to pick one.";
+    frm->addWidget(dimLabel(where + "\nData file in use: " + native(db->path) + "  (" + [this]() {
+                                Database::Counts c;
+                                Database::count_records(db->path, c);
+                                return counts_text(c);
+                            }() + ")",
+                            nullptr, 820));
+
+    auto *btns = buttonRow(frm, false);
+    btns->addWidget(pbutton("Browse...", [this, win, tree, add_row, folders]() {
+        QString start = folders.isEmpty() ? QFileInfo(db->path).absolutePath() : folders.first();
+        QString p = QFileDialog::getOpenFileName(win, "Choose a backup to restore", start,
+                                                 "Database files (*.db);;All files (*.*)");
+        if (p.isEmpty()) return;
+        if (same_path(p, db->path)) {
+            mb::showerror("Restore Backup", "That is the data file in use; choose a backup.", win);
+            return;
+        }
+        if (!is_radiogram_db(p)) {
+            mb::showerror("Restore Backup", "That file is not an OpenRadioGram data file:\n" + native(p), win);
+            return;
+        }
+        for (int i = 0; i < tree->topLevelItemCount(); ++i)
+            if (same_path(tree->topLevelItem(i)->data(0, Qt::UserRole).toString(), p)) {
+                tree->setCurrentItem(tree->topLevelItem(i));
+                return;
+            }
+        QTreeWidgetItem *it = add_row(backup_info(p));
+        tree->takeTopLevelItem(tree->indexOfTopLevelItem(it));
+        tree->insertTopLevelItem(0, it);
+        tree->setCurrentItem(it);
+    }));
+    btns->addStretch(1);
+    auto do_restore = [this, win, tree]() {
+        QTreeWidgetItem *it = tree->currentItem();
+        if (!it) {
+            mb::showerror("Restore Backup", "Choose a backup in the list first.", win);
+            return;
+        }
+        QString src = it->data(0, Qt::UserRole).toString();
+        BackupInfo b = backup_info(src);
+        if (!mb::askyesno("Restore Backup",
+                          "Replace everything in the data file now in use with this backup?\n\n" + b.kind + " backup of " +
+                              b.when.toString("MMM d yyyy  HH:mm:ss").toUpper() + "\n" + counts_text(b.counts) + "\n" +
+                              native(src) + "\n\nYour current data is saved as a backup first.",
+                          win))
+            return;
+        // safety copy of the current data, kept apart from the auto backups so it is not pruned
+        QJsonObject c = load_config();
+        QString folder = c.value("auto_backup_dir").toString().trimmed();
+        if (folder.isEmpty() || !QDir().mkpath(folder)) folder = c.value("backup_dir").toString().trimmed();
+        if (folder.isEmpty() || !QFileInfo(folder).isDir()) folder = QFileInfo(db->path).absolutePath();
+        QString safety = QDir(folder).filePath(QFileInfo(db->path).completeBaseName() + "_before_restore_" +
+                                               QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss") + ".db");
+        try {
+            db->backup_to(safety);
+        } catch (const std::exception &exc) {
+            mb::showerror("Restore Backup", "Your current data could not be saved first, so nothing was restored:\n" +
+                                                QString::fromUtf8(exc.what()),
+                          win);
+            return;
+        }
+        QString data_path = db->path;
+        try {
+            db->restore_from(src);
+        } catch (const std::exception &exc) {
+            mb::showerror("Restore Backup", "The backup could not be restored:\n" + QString::fromUtf8(exc.what()) +
+                                                "\n\nYour data before the restore was saved to:\n" + native(safety),
+                          win);
+            return;
+        }
+        win->close();
+        // open the file again, so an older backup is brought up to date and every tab reloads
+        if (!use_database(data_path, "Restore Backup")) return;
+        setStatus("Restored backup " + native(src));
+        mb::showinfo("Restore Backup", "The backup was restored:\n" + native(src) + "\n" + counts_text(b.counts) +
+                                           "\n\nYour data from before the restore was saved to:\n" + native(safety) +
+                                           "\n(it shows in this list as \"Before restore\").");
+    };
+    auto *restore = pbutton("Restore", do_restore);
+    btns->addWidget(restore);
+    btns->addWidget(pbutton("Cancel", [win]() { win->close(); }));
+    QObject::connect(tree, &QTreeWidget::itemDoubleClicked, win, [do_restore]() { do_restore(); });
+    win->show();
 }
 
 // ---------------------------------------------------------------- import / export

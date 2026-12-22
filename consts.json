@@ -1,5 +1,5 @@
 {
-"APP_TITLE": "OpenRadioGram Ver 1.71.1",
+"APP_TITLE": "OpenRadioGram Ver 1.72.0",
 "DB_FILE_NAME": "arrl_radiograms.db",
 "BASE_PRECEDENCES": [
 "R",
@@ -3905,7 +3905,7 @@ true
 ],
 [
 "Your data file",
-"Radiograms, ICS 213 messages and notes are all kept in one data file (`arrl_radiograms.db` to start with). Everything in it is saved the moment you click Save. The Files menu manages it:\n\n| Files menu | What it does |\n| Open Database... | Switch to another data file. Only radiogram data files are accepted |\n| New Database... | Start an empty data file under a name you choose. An existing file is never overwritten |\n| File Location | Move to another folder: your data is copied there (or a data file already there is used, if you say so). The old file is left in place |\n| Backup | Save a complete copy of the data file wherever you choose, e.g. a USB stick. The folder is remembered for next time |\n| Import | Add RadioGrams, ICS 213 Messages or Notes from another data file (see Import and Export) |\n| Export | Save RadioGrams, ICS 213 Messages or Notes to a file of their own (see Import and Export) |\n\nEach command asks first about unsaved work on any tab. The program remembers which data file you use, your station for the received-at box, your Options choices and your backup folder, in a small settings file in your home folder."
+"Radiograms, ICS 213 messages and notes are all kept in one data file (`arrl_radiograms.db` to start with). Everything in it is saved the moment you click Save. The Files menu manages it:\n\n| Files menu | What it does |\n| Open Database... | Switch to another data file. Only radiogram data files are accepted |\n| New Database... | Start an empty data file under a name you choose. An existing file is never overwritten |\n| File Location | Move to another folder: your data is copied there (or a data file already there is used, if you say so). The old file is left in place |\n| Backup | Save a complete copy of the data file wherever you choose, e.g. a USB stick. The folder is remembered for next time |\n| Restore Backup... | Put back a backup: choose one from the list and everything in the data file in use is replaced by it (see Restoring a backup) |\n| Import | Add RadioGrams, ICS 213 Messages or Notes from another data file (see Import and Export) |\n| Export | Save RadioGrams, ICS 213 Messages or Notes to a file of their own (see Import and Export) |\n\nEach command asks first about unsaved work on any tab. The program remembers which data file you use, your station for the received-at box, your Options choices and your backup folder, in a small settings file in your home folder."
 ],
 [
 "Import and Export",
@@ -3914,6 +3914,10 @@ true
 [
 "Older data files and backups",
 "If you open a data file made by an older version of the program, it is updated automatically. A copy of the file as it was is kept first, named like `arrl_radiograms.db.before_crc.bak`, and a message tells you where.\n\n**Tip:** make a Backup before an exercise or a net session, and keep the PDFs folder (next to the data file) with it."
+],
+[
+"Restoring a backup",
+"**Files > Restore Backup...** puts back a backup made with Files > Backup or by Auto Backup (Options > Auto Backup).\n\nThe window lists the backups found in your Auto Backup folder and in the folder of your last Backup, newest first. For each one it shows the date and time it was made, the kind (Manual, Auto at open, Auto at close, Auto (Back up now) or Before restore) and how many RadioGrams, ICS 213 messages and Notes are in it, so you can pick the right one. Below the list it shows what the data file in use holds now. For a backup kept somewhere else, e.g. on a USB stick, click **Browse...** and choose it; it goes to the top of the list.\n\nPick one and click **Restore** (or double-click it). The program asks once more, showing the backup's date and counts. Then:\n\n- Your current data is saved first as a backup named like `arrl_radiograms_before_restore_20261221_093000.db`, in the Auto Backup folder (or the Backup folder, or next to the data file if neither is set). It shows in the list as **Before restore**, so if you picked the wrong one you can restore that and be back where you started. Auto Backup never removes these copies.\n- Everything in the data file in use is replaced by the backup: RadioGrams, ICS 213 messages, Notes, Nets and the check-in log. The data file keeps its name and place.\n- A backup from an older version of the program is brought up to date as it is opened.\n\nThe backup itself is only read, never changed. To add only the items that are missing instead of replacing everything, use Files > Import."
 ]
 ]
 ],

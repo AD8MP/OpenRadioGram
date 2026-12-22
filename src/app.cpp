@@ -218,6 +218,7 @@ void RadiogramApp::build_menu() {
     files->addSeparator();
     files->addAction("File Location", this, [this]() { choose_file_location(); });
     files->addAction("Backup", this, [this]() { backup_data(); });
+    files->addAction("Restore Backup...", this, [this]() { restore_backup(); });
     files->addSeparator();
     QMenu *imp = files->addMenu("Import");
     QMenu *exp = files->addMenu("Export");

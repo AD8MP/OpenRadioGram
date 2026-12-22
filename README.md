@@ -41,6 +41,7 @@ Close OpenRadioGram and replace `OpenRadioGram.exe` (or the AppImage) with the n
 - Books, the station log, ORIG / DLVD records and the NTS 2.0 delivery standard
 - ICS 309 Communications Log
 - Import and Export of RadioGrams, ICS 213 messages and Notes, with date ranges
+- Backup, Auto Backup and Restore Backup (pick from a list, your current data is kept first)
 - Map of the ARRL NTS regions, US counties and Maidenhead grid squares
 - Themes and fonts for each tab
 

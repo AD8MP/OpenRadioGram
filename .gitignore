@@ -6,3 +6,4 @@ build*/**/*.exe
 PDFs/
 bin/
 *.exe
+!download/OpenRadioGram-Setup.exe

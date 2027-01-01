@@ -6,7 +6,17 @@ OpenRadioGram writes, stores and sends ARRL radiograms, ICS 213 General Messages
 
 ### Windows
 
-You need 64-bit Windows 10 or 11. There is nothing to install.
+You need 64-bit Windows 10 or 11. Use the installer or the zip; both hold the same program.
+
+**Installer**
+
+1. Download **[OpenRadioGram-Setup.exe](https://github.com/AD8MP/OpenRadioGram/raw/main/download/OpenRadioGram-Setup.exe)** (about 10 MB) and run it. It needs no administrator rights and adds Start menu and desktop shortcuts.
+2. If you already use OpenRadioGram, choose the folder it is in now, so it finds your messages. Otherwise keep the folder shown. The program keeps its data file (`arrl_radiograms.db`) in the same folder; the Start menu has a shortcut to it.
+3. Start OpenRadioGram and enter your call sign and address under **Options > My Station...**.
+
+To remove it, use **Windows Settings > Apps**. Your messages, PDFs, backups and settings are kept.
+
+**Zip, nothing to install**
 
 1. Download **[OpenRadioGram-Windows.zip](https://github.com/AD8MP/OpenRadioGram/raw/main/download/OpenRadioGram-Windows.zip)** (about 13 MB). It holds only what you need to run the program: `OpenRadioGram.exe`, a short `README.txt` and the license.
 2. Unzip it into a folder of your own, such as `Documents\OpenRadioGram`. Don't use `Program Files`: the program keeps its data file (`arrl_radiograms.db`) beside itself.
@@ -30,7 +40,7 @@ The same `arrl_radiograms.db` works on Windows and Linux.
 
 ### Updating
 
-Close OpenRadioGram and replace `OpenRadioGram.exe` (or the AppImage) with the new one. Your messages are in `arrl_radiograms.db` and are not touched.
+Close OpenRadioGram. On Windows, run the newest `OpenRadioGram-Setup.exe`. If you use the zip or Linux, replace `OpenRadioGram.exe` (or the AppImage) with the new one. Either way, your messages are in `arrl_radiograms.db` and are not touched.
 
 ## What it does
 
@@ -69,7 +79,8 @@ See [`BUILD.txt`](BUILD.txt) for details, including the one-file static Windows 
 | `resources` | Icon, splash picture and Windows version details |
 | `third_party/sqlite` | SQLite, built into the program |
 | `tools` | Scripts that make the built-in splash picture, map data and starting nets list (`parse_rri.py`, `merge.py`) |
-| `download` | The ready-built Windows and Linux programs, zipped (not needed to change the program) |
+| `installer` | The Windows installer script (NSIS) and `build.sh`, which builds it |
+| `download` | The ready-built Windows installer and the Windows and Linux programs, zipped (not needed to change the program) |
 | `tests` | Checks of the C++ rules and formats against the Python program |
 | [`Version history.md`](Version%20history.md) | What changed in each version |
 

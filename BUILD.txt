@@ -41,7 +41,16 @@ Linux AppImage (Ubuntu 24.04, system Qt 6.4.2; runs on glibc 2.39+ distros):
   Inside the AppImage, program_dir() (core.cpp) is the folder holding the .AppImage ($APPIMAGE),
   so arrl_radiograms.db sits beside it as it does beside OpenRadioGram.exe.
 
-Releases: each version replaces download/OpenRadioGram-Windows.zip (OpenRadioGram.exe,
+Windows installer (NSIS 3, works on Linux):
+  sudo apt install nsis unzip
+  installer/build.sh     (after download/OpenRadioGram-Windows.zip is the new version)
+  It puts the OpenRadioGram.exe from that zip into download/OpenRadioGram-Setup.exe. It installs for
+  the current user, by default in %LOCALAPPDATA%\Programs\OpenRadioGram, because the data file sits
+  beside the program and Program Files is not writable. It never touches files it did not install.
+  Silent install: OpenRadioGram-Setup.exe /S /D=C:\Some Folder   (/D last, no quotes)
+
+Releases: each version replaces download/OpenRadioGram-Setup.exe (see above),
+download/OpenRadioGram-Windows.zip (OpenRadioGram.exe,
 README.txt and LICENSE.txt; the exe itself is not kept in the source) and
 download/OpenRadioGram-Linux.zip (OpenRadioGram-x86_64.AppImage, README.txt, LICENSE.txt;
 zip it on Linux so the AppImage keeps its executable bit). The commit message starts with the version.
